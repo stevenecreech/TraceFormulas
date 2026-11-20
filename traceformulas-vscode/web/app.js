@@ -205,9 +205,120 @@ function formalView(c) {
   if(c.formal.status==='not-started'&&!c.formal.summary&&!c.formal.url&&!c.formal.declarations&&!c.formal.sources.length)return emptyView('Connect the formal argument.','Lean source, declarations, and a description of the scope of formalization will appear here.','code','lean',['Source links','Declaration names','Scope & assumptions']);
   return '<section class="formal-panel"><p class="eyebrow">'+esc(formalStatusLabel(c.formal.status))+'</p><h2>The formalization</h2>'+(c.formal.summary?prose(c.formal.summary):'<p>The scope and conventions of this formalization are in preparation.</p>')+(c.formal.url?'<div style="margin-top:20px">'+externalLink(c.formal.url,'Open formal source')+'</div>':'')+'<div class="declaration-list">'+c.formal.declarations.split('\n').map(x=>x.trim()).filter(Boolean).map(name=>'<code>'+esc(name)+'</code>').join('')+'</div></section>'+c.formal.sources.map(s=>'<section class="formal-panel" id="'+s.sectionId+'"><p class="eyebrow">'+esc(formalStatusLabel(s.status))+'</p><h2>'+esc(s.title)+'</h2>'+sourceLink(s.source,'Download Lean source')+'<pre class="lean-source"><code>'+esc(s.code)+'</code></pre></section>').join('')+'<p class="reference-note">This page displays author-supplied source links and status. It does not run Lean or certify that a declaration matches the written statement.</p>';
 }
+function comparisonResultBlocks(markup) {
+  const template=document.createElement('template');template.innerHTML=markup||'';
+  const kinds=['theorem','proposition','lemma','corollary','definition'];
+  return Array.from(template.content.querySelectorAll('.theorem-block')).filter(block=>
+    kinds.some(kind=>block.classList.contains(kind))
+  ).map(block=>{
+    const headingNode=block.querySelector('strong'),heading=headingNode?.textContent.trim()||'Statement';
+    const title=(headingNode?.nextSibling?.textContent||'').match(/\(([^)]+)\)/)?.[1]||'';
+    const kind=kinds.find(candidate=>block.classList.contains(candidate))||'statement';
+    const copy=block.cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+    return {id:block.id||'',kind,label:(heading+' '+title).trim(),text:block.textContent,html:copy.outerHTML};
+  });
+}
+function comparisonLeanDeclarations(source) {
+  const starts=[],pattern=/^[ \t]*(?:(?:private|protected|noncomputable)\s+)*(theorem|lemma|def|abbrev)\s+([A-Za-z_][A-Za-z0-9_'.]*)/gm;
+  let match;
+  while((match=pattern.exec(source||'')))starts.push({start:match.index,kind:match[1],name:match[2]});
+  return starts.map((item,index)=>{
+    const end=starts[index+1]?.start??(source||'').length;
+    const declaration=(source||'').slice(item.start,end),assignment=declaration.indexOf(':=');
+    if(assignment<0)return null;
+    const cleanDeclaration=declaration.replace(/(?:\nend(?:\s+[A-Za-z0-9_.]+)?\s*)+$/,'').trim();
+    const cleanAssignment=cleanDeclaration.indexOf(':=');
+    return {kind:item.kind,name:item.name,signature:cleanDeclaration.slice(0,cleanAssignment).trim(),body:cleanDeclaration.slice(cleanAssignment+2).trim(),source:cleanDeclaration};
+  }).filter(Boolean);
+}
+function comparisonWords(value) {
+  const stop=new Set(['the','of','and','for','from','with','into','onto','under','over','on','in','by','to','a','an','is','are','as','at','that','this','its','after','before','all','every','when','which','whose','exactly','basic','elementary']);
+  return String(value||'').replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().split(/[^a-z0-9]+/).filter(word=>word.length>1&&!stop.has(word));
+}
+function relatedLeanScores(block,declarations) {
+  const semantic=block.id.split('.').pop().replace(/-/g,'_').toLowerCase();
+  const semanticWords=comparisonWords(semantic),label=String(block.label||'').replace(/^[^ ]+\s+[^ ]+\s*/,'');
+  const titleWords=comparisonWords(label);
+  return declarations.map((declaration,index)=>{
+    const names=new Set(comparisonWords(declaration.name));
+    const labelHits=semanticWords.filter(word=>names.has(word)).length;
+    const titleHits=titleWords.filter(word=>names.has(word)).length;
+    const exactName=comparisonWords(declaration.name).join('_')===semantic;
+    return {index,score:(exactName?1000:labelHits*4+(labelHits===semanticWords.length&&labelHits?4:0)+titleHits)};
+  }).sort((a,b)=>b.score-a.score);
+}
+function suggestedLeanIndex(block,declarations) {
+  const allowed=block.kind==='definition'?new Set(['def','abbrev']):new Set(['theorem','lemma']);
+  const candidates=declarations.map((declaration,index)=>({declaration,index})).filter(item=>allowed.has(item.declaration.kind));
+  const scores=relatedLeanScores(block,candidates.map(item=>item.declaration)).map(item=>({index:candidates[item.index].index,score:item.score}));
+  return scores[0]?.score>=8&&(scores.length===1||scores[0].score>scores[1].score)?scores[0].index:-1;
+}
+function relatedLeanIndices(selected, declarations) {
+  if (!selected) return [];
+  const names = new Set((selected.signature + '\n' + selected.body).match(/[A-Za-z_][A-Za-z0-9_']*/g) || []);
+  return declarations.flatMap((item, index) => item !== selected && names.has(item.name) ? [index] : []);
+}
+function leanDeclarationHTML(declaration,showDefinition=false) {
+  const code=showDefinition&&['def','abbrev'].includes(declaration.kind)?declaration.source:declaration.signature;
+  return '<div class="lean-statement-name"><code>'+esc(declaration.name)+'</code></div><pre class="lean-statement-code"><code>'+esc(code)+'</code></pre>';
+}
+function relatedDeclarationsHTML(indices,declarations) {
+  if(!indices.length)return '';
+  return '<details class="related-declarations"><summary>Related Lean declarations ('+indices.length+')</summary><div class="related-declaration-list">'+indices.map(index=>{
+    const declaration=declarations[index],code=['def','abbrev'].includes(declaration.kind)?declaration.source:declaration.signature;
+    return '<article class="related-declaration"><p><code>'+esc(declaration.name)+'</code><span>'+esc(declaration.kind)+'</span></p><pre><code>'+esc(code)+'</code></pre></article>';
+  }).join('')+'</div></details>';
+}
+function statementPairHTML(block, declarations, note, links) {
+  const isDefinition = block.kind === 'definition';
+  const bookLabel = isDefinition ? 'Natural-language definition' : 'Natural-language statement';
+  let leanLabel = isDefinition ? 'Lean definition' : 'Lean statement';
+  let content;
+  let selected;
+  let citedIndices = [];
+
+  if (note) {
+    leanLabel = 'Formal reference';
+    // Odd pieces are literal Lean names between paired backticks.
+    const pieces = note.split(/`([^`]+)`/g);
+    const localNames = pieces.filter((_, index) => index % 2 === 1);
+    citedIndices = localNames.map(name => declarations.findIndex(item => item.name === name))
+      .filter(index => index >= 0);
+    selected = declarations[citedIndices[0]];
+    const body = pieces.map((piece, index) => {
+      if (index % 2 === 0) return esc(piece);
+      const code = '<code>' + esc(piece) + '</code>';
+      const url = links.has(piece) ? contentURL(links.get(piece)) : '';
+      return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + code + '</a>' : code;
+    }).join('');
+    content = '<p class="formal-reference-note">' + body + '</p>';
+    if (selected) content += leanDeclarationHTML(selected, true);
+  } else {
+    selected = declarations[suggestedLeanIndex(block, declarations)];
+    const empty = isDefinition ? 'A formal reference for this definition has yet to be recorded.' : 'A formal reference for this result has yet to be recorded.';
+    content = selected
+      ? leanDeclarationHTML(selected, true) + '<p class="suggestion-note">Suggested from the manuscript label and Lean declaration name.</p>'
+      : '<p class="statement-empty">' + empty + '</p>';
+  }
+
+  const related = [...new Set([...citedIndices.slice(1), ...relatedLeanIndices(selected, declarations)])];
+  return '<article class="comparison-pair" aria-label="Statement comparison">' +
+    '<section class="statement-box natural-statement"><p class="eyebrow">' + bookLabel + '</p>' + prose(block.html) + '</section>' +
+    '<section class="statement-box lean-statement"><p class="eyebrow">' + leanLabel + '</p>' +
+    content + relatedDeclarationsHTML(related, declarations) + '</section></article>';
+}
 function compareView(c) {
-  if(!c.comparisons.length)return emptyView('Put the two arguments together.','The written section and its Lean source will appear here as they are developed.','columns','compare',['Written argument','Lean source','Alignment notes']);
-  return c.comparisons.map(row=>'<article class="comparison" id="'+row.sectionId+'"><h2>'+esc(row.title)+'</h2><div class="comparison-columns"><section class="comparison-column"><p class="eyebrow">In the book</p>'+sourceLink(row.texSource,'Download LaTeX source')+(row.book?prose(row.book):'<p>The exposition is in preparation.</p>')+'</section><section class="comparison-column"><p class="eyebrow">In the formalization · '+esc(formalStatusLabel(row.status))+'</p>'+sourceLink(row.leanSource,'Download Lean source')+(row.lean?'<pre><code>'+esc(row.lean)+'</code></pre>':'<p>No Lean source has been written for this section.</p>')+'</section></div>'+(row.notes?'<section class="comparison-notes"><p class="eyebrow">Alignment notes</p>'+prose(row.notes)+'</section>':'')+'</article>').join('')+'<p class="reference-note">These are the section’s manuscript and Lean source. Displaying a file does not certify its proofs or agreement with the written statement.</p>';
+  if(!c.comparisons.length)return emptyView('Put the two arguments together.','The written section and its Lean source will appear here as they are developed.','columns','compare',['Written statements','Lean statements','Alignment notes']);
+  return c.comparisons.map(row=>{
+    const blocks=comparisonResultBlocks(row.book),declarations=comparisonLeanDeclarations(row.lean);
+    const notes = new Map(Object.entries(row.referenceNotes || row.mathlibNotes || {}));
+    const links = new Map(Object.entries(row.referenceLinks || {}));
+    const pairs = blocks.length
+      ? blocks.map(block => statementPairHTML(block, declarations, notes.get(block.id), links)).join('')
+      : '<p class="statement-empty">No theorem, proposition, lemma, corollary, or definition blocks were found in this section.</p>';
+    const sourcePanels='<details class="comparison-source"><summary>Full written section</summary>'+prose(row.book||'<p>The exposition is in preparation.</p>')+'</details><details class="comparison-source"><summary>Full Lean source</summary>'+(row.lean?'<pre class="lean-source"><code>'+esc(row.lean)+'</code></pre>':'<p class="statement-empty">No Lean source has been written for this section.</p>')+'</details>';
+    return '<article class="comparison" id="'+row.sectionId+'"><header class="comparison-heading"><div><p class="eyebrow">'+esc(formalStatusLabel(row.status))+'</p><h2>'+esc(row.title)+'</h2></div><div class="comparison-downloads">'+sourceLink(row.texSource,'LaTeX source')+sourceLink(row.leanSource,'Lean source')+'</div></header><p class="comparison-guidance">Open a declaration name to read its Lean source. Each reference describes how much of the manuscript statement it covers.</p><div class="comparison-pairs">'+pairs+'</div>'+(row.notes?'<section class="comparison-notes"><p class="eyebrow">Alignment notes</p>'+prose(row.notes)+'</section>':'')+sourcePanels+'</article>';
+  }).join('')+'<p class="reference-note">The displayed statements and source links do not certify proof validity or agreement between the manuscript and Lean. Human correspondence review remains separate.</p>';
 }
 function dependencyNode(id) {
   const n=nodes.get(id);return n?'<a class="dep-node" href="'+nodeLink(id)+'">'+esc(n.label)+'</a>':'';
@@ -249,7 +360,7 @@ function globalMapView() {
 }
 function aboutView() {
   const acknowledgments=published.acknowledgments?'<section class="about-panel acknowledgments" id="acknowledgments" aria-labelledby="acknowledgments-title"><h2 id="acknowledgments-title">Acknowledgments</h2>'+prose(published.acknowledgments)+'</section>':'';
-  return '<div class="page">'+pageHeading('The connected textbook','One argument, several perspectives.','A series on trace formulas by Steven Creech: automorphic forms, automorphic representations, and the dictionaries between them.')+'<div class="about-grid"><section class="about-panel"><h2>The written argument</h2><p>Each section’s LaTeX manuscript supplies both this website and the natural-language PDF edition. Unwritten material is marked as in preparation.</p></section><section class="about-panel"><h2>The formal argument</h2><p>Compare displays the manuscript alongside its companion Lean source. Formalization status remains separate from the existence of a source file or a successful website build.</p></section><section class="about-panel"><h2>Lectures</h2><p>Conceptual explanations and proof walkthroughs accompany the chapters. Unrecorded scripts are labeled explicitly.</p></section><section class="about-panel"><h2>The series</h2><p>Begin with SL₂(ℤ), then congruence subgroups with nebentypus, half-integral weight, and quaternionic forms. Each setting has parts a, b, and c.</p><a href="#/series">Browse all volumes</a></section></div>'+acknowledgments+'</div>';
+  return '<div class="page">'+pageHeading('The connected textbook','One argument, several perspectives.','A series on trace formulas by Steven Creech: automorphic forms, automorphic representations, and the dictionaries between them.')+'<div class="about-grid"><section class="about-panel"><h2>The written argument</h2><p>Each section’s LaTeX manuscript supplies both this website and the natural-language PDF edition. Unwritten material is marked as in preparation.</p></section><section class="about-panel"><h2>The formal argument</h2><p>Compare places manuscript statements and definitions beside suggested Lean declarations, with related local declarations and full source available on demand. Formalization status remains separate from the existence of a source file or a successful website build.</p></section><section class="about-panel"><h2>Lectures</h2><p>Conceptual explanations and proof walkthroughs accompany the chapters. Unrecorded scripts are labeled explicitly.</p></section><section class="about-panel"><h2>The series</h2><p>Begin with SL₂(ℤ), then congruence subgroups with nebentypus, half-integral weight, and quaternionic forms. Each setting has parts a, b, and c.</p><a href="#/series">Browse all volumes</a></section></div>'+acknowledgments+'</div>';
 }
 function render() {
   const r=route(), page=r[0]||'series';
@@ -346,7 +457,10 @@ document.addEventListener('click',event=>{
     sidebarExpanded.set(button.dataset.sidebarKey,expanded);
   }
 });
-document.addEventListener('change',event=>{if(event.target.id==='volume-select'){const volume=series.volumes.find(v=>v.id===event.target.value);if(volume)location.href=volumeURL(volume);}if(event.target.id==='map-focus'){mapTarget=event.target.value;render();}});
+document.addEventListener('change',event=>{
+  if(event.target.id==='volume-select'){const volume=series.volumes.find(v=>v.id===event.target.value);if(volume)location.href=volumeURL(volume);}
+  if(event.target.id==='map-focus'){mapTarget=event.target.value;render();}
+});
 document.addEventListener('keydown',event=>{
   const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)||document.activeElement?.isContentEditable;
   if((event.key==='/'&&!typing)||((event.metaKey||event.ctrlKey)&&event.key==='k')){if(document.querySelector('dialog[open]'))return;event.preventDefault();showSearch();}

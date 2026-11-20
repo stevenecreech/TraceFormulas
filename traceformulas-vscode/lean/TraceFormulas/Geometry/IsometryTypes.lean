@@ -1,17 +1,67 @@
 import TraceFormulas.Geometry.DiskGeometry
+import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
 
 /-!
 # Algebraic ingredients for the three types of real Möbius transformations
 
 The discriminant uses the actual matrix trace. Fixed-point statements concern
 Mathlib's genuine upper-half-plane action. Normal-form displacement calculations
-use the previously defined point-pair invariant; they are not definitions of
-translation length. Boundary fixed-point classification, full conjugacy normal
-forms, and infima of hyperbolic distances remain separate obligations.
+use the point-pair invariant. Translation length is the infimum of displacement
+in Mathlib's hyperbolic metric. Boundary fixed-point classification and the
+full conjugacy normal forms remain open.
 -/
 noncomputable section
 open UpperHalfPlane
 namespace TraceFormulas.Hyperbolic
+
+/-- The infimum of hyperbolic displacement over the upper half-plane. -/
+def translationLength (g : RealGroup) : ℝ := ⨅ z : ℍ, dist z (g • z)
+
+theorem translationLength_neg (g : RealGroup) : translationLength (-g) = translationLength g := by
+  unfold translationLength
+  apply iInf_congr
+  intro z
+  rw [← neg_one_mul g, mul_smul, (action_kernel_iff (-1)).2 (Or.inr rfl)]
+
+theorem translationLength_nonneg (g : RealGroup) : 0 ≤ translationLength g :=
+  le_ciInf fun _ => dist_nonneg
+
+theorem translationLength_of_fixedPoint (g : RealGroup) (p : ℍ) (hp : g • p = p) :
+    translationLength g = 0 := by
+  apply le_antisymm _ (translationLength_nonneg g)
+  have hb : BddBelow (Set.range fun z : ℍ => dist z (g • z)) := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨z, rfl⟩
+    exact dist_nonneg
+  simpa [hp] using ciInf_le hb p
+
+theorem conjugate_displacement (g h : RealGroup) (z : ℍ) :
+    dist (h • z) ((h * g * h⁻¹) • (h • z)) = dist z (g • z) := by
+  simp only [mul_smul, inv_smul_smul, dist_smul]
+
+theorem translationLength_conjugate (g h : RealGroup) :
+    translationLength (h * g * h⁻¹) = translationLength g := by
+  unfold translationLength
+  symm
+  apply Function.Surjective.iInf_congr (fun z : ℍ => h • z)
+  · intro w
+    exact ⟨h⁻¹ • w, smul_inv_smul h w⟩
+  · exact conjugate_displacement g h
+
+theorem translationLength_conjugate_minimizers (g h : RealGroup) :
+    (fun z : ℍ => h • z) '' {z | dist z (g • z) = translationLength g} =
+      {w | dist w ((h * g * h⁻¹) • w) = translationLength (h * g * h⁻¹)} := by
+  ext w
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    change dist _ _ = _
+    rw [conjugate_displacement, translationLength_conjugate]
+    exact hz
+  · intro hw
+    refine ⟨h⁻¹ • w, ?_, smul_inv_smul h w⟩
+    change dist _ _ = _
+    rw [← conjugate_displacement g h (h⁻¹ • w), smul_inv_smul, ← translationLength_conjugate g h]
+    exact hw
 
 /-- The characteristic-polynomial discriminant of a real determinant-one matrix. -/
 def typeDiscriminant (g : RealGroup) : ℝ :=

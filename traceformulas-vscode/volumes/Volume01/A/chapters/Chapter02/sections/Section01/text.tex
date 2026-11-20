@@ -1,0 +1,53 @@
+At a \hyperref[modular.cusp-width]{cusp of width $h$}, translation by $h$ identifies the endpoints of a horizontal interval. Fixing a height $y$ therefore gives a periodic function of $x$. Integrating over one period after multiplication by a suitable exponential isolates one horizontal frequency. We first do this on a circle, with the period visible in both the measure and the exponential.
+
+\begin{definition}[Fourier coefficients on a circle]\label{fourier.circle-coefficients}
+Let $h>0$. Write $\mathbb T_h=\mathbb R/h\mathbb Z$, with probability measure $dx/h$ induced from Lebesgue measure on $[0,h)$. Use the \hyperref[modular.cusp-parameter]{exponential notation} $e(t)=\exp(2\pi i t)$ and put $e_n(x)=e(nx/h)$ for $n\in\mathbb Z$. For complex $f\in L^1(\mathbb T_h,dx/h)$ its $n$th Fourier coefficient is
+\begin{equation}\label{eq:circle-coefficient}
+ c_n(f)=\frac1h\int_0^h f(x)e(-nx/h)\,dx .
+\end{equation}
+The constant coefficient $c_0(f)$ is the mean of $f$. Any interval of length $h$ gives the same integral by periodicity.
+\end{definition}
+
+The scalar field throughout is $\mathbb C$. As in \hyperref[finite-orthonormal-coefficients]{Chapter 0}, our inner product is linear in its first argument. On the circle it is $\langle f,g\rangle_{L^2(\mathbb T_h,dx/h)}=h^{-1}\int_0^h f(x)\overline{g(x)}\,dx$. Since the measure has mass one, Cauchy--Schwarz gives $L^2(\mathbb T_h,dx/h)\subset L^1(\mathbb T_h,dx/h)$. Thus the coefficient integral \eqref{eq:circle-coefficient} gives $c_n(f)=\langle f,e_n\rangle_{L^2(\mathbb T_h,dx/h)}$ for every $f$ in this Hilbert space.
+
+\begin{lemma}[Extraction of a single mode]\label{fourier.mode-extraction}
+For integers $m,n$, the coefficient $c_n(e_m)$ is $1$ if $m=n$ and $0$ otherwise. Consequently, for a finite sum $P(x)=\sum_m a_m e_m(x)$ one has $c_n(P)=a_n$, with $a_n=0$ off the summation set.
+\end{lemma}
+\begin{proof}
+The integrand for $c_n(e_m)$ is $e((m-n)x/h)$. For $m=n$ its normalized integral is one. For $m\ne n$ its antiderivative is $h e((m-n)x/h)/(2\pi i(m-n))$, with equal values at $0$ and $h$. Linearity then gives the finite-sum assertion.
+\end{proof}
+
+\begin{example}[Reading coefficients at a fixed height]\label{fourier.cusp-coefficient-example}
+For $z=x+iy$ with $y>0$, consider $F(z)=1/(1-e(z/h))$. Put $r=\exp(-2\pi y/h)$. Since $0<r<1$, the geometric series gives $F(x+iy)=\sum_{m\geq0}r^m e_m(x)$, uniformly in $x$ by the Weierstrass test. Its integral against $e_{-n}$ is therefore the limit of the corresponding finite integrals. By \hyperref[fourier.mode-extraction]{single-mode extraction}, $c_n(F(\,\cdot\,+iy))=r^n$ for $n\geq0$ and vanishes for $n<0$. The coefficient of the $n$th power in the geometric series in $e(z/h)$ is $1$ for $n\geq0$. Its horizontal Fourier coefficient at height $y$ includes the factor $\exp(-2\pi n y/h)$. This distinction will recur in the \hyperref[v1a-ch03-s3]{Fourier expansions of modular forms}.
+\end{example}
+
+\begin{theorem}[Mean-square Fourier expansion]\label{fourier.circle-mean-square}
+For $f\in L^2(\mathbb T_h,dx/h)$ the polynomials $S_N f=\sum_{|n|\leq N}c_n(f)e_n$ converge to $f$ in $L^2(\mathbb T_h,dx/h)$.
+\end{theorem}
+\begin{proof}
+Trigonometric polynomials are dense in the continuous functions on $\mathbb T_h$ in uniform norm by \hyperref[analysis.fejer-approximation]{Fejér approximation}. To see that the continuous functions are dense in $L^2(\mathbb T_h,dx/h)$, first truncate the magnitude of an $L^2$ function and then round its real and imaginary parts on a fine grid. Dominated convergence for the truncation and the finite total measure for the rounding error give approximation by simple functions. For an indicator of a measurable set $E$, regularity of circle Lebesgue measure gives a compact $K\subset E$ and an open $U\supset E$ with arbitrarily small measure of $U\setminus K$. There is a continuous function with values in $[0,1]$ equal to one on $K$ and zero off $U$. When both closed sets $K$ and $\mathbb T_h\setminus U$ are nonempty, divide the distance to $\mathbb T_h\setminus U$ by the sum of the distances to the two sets. The constant functions handle the empty-set cases. The squared $L^2(\mathbb T_h,dx/h)$ error is at most the measure of $U\setminus K$. Linear combinations prove the density assertion. Finally, a uniform error on the circle bounds the $L^2(\mathbb T_h,dx/h)$ error because its measure has mass one.
+
+By \hyperref[fourier.mode-extraction]{orthogonality of the modes}, $f-S_N f$ is orthogonal to every polynomial $P$ in the span of the $e_n$ with $|n|\leq N$. Applying Pythagoras to $f-P=(f-S_N f)+(S_N f-P)$ shows that the error for $S_N f$ is at most the error for $P$. Given any positive tolerance, density gives such a $P$ within that tolerance, and every $N$ at least its degree satisfies the same bound.
+\end{proof}
+
+\begin{corollary}[Parseval's identity]\label{fourier.circle-parseval}
+For $f\in L^2(\mathbb T_h,dx/h)$ one has
+\[
+ \|f\|_{L^2(\mathbb T_h,dx/h)}^2=\sum_{n\in\mathbb Z}|c_n(f)|^2 .
+\]
+\end{corollary}
+\begin{proof}
+Pythagoras gives the squared norm of $f$ as $\sum_{|n|\leq N}|c_n(f)|^2+\|f-S_N f\|_{L^2(\mathbb T_h,dx/h)}^2$. The error tends to zero by the \hyperref[fourier.circle-mean-square]{mean-square expansion}.
+\end{proof}
+
+\begin{proposition}[Reconstruction of a smooth periodic function]\label{fourier.smooth-reconstruction}
+If $f\colon\mathbb R\to\mathbb C$ is $h$-periodic and twice continuously differentiable, then $\sum_{n\in\mathbb Z}c_n(f)e(nx/h)$ converges absolutely and uniformly to $f(x)$.
+\end{proposition}
+\begin{proof}
+For $n\ne0$, integrate twice by parts in the coefficient integral \eqref{eq:circle-coefficient}. Periodicity of $f$ and $f'$ cancels both endpoint terms. Hence
+\[
+ c_n(f)=\left(\frac{h}{2\pi i n}\right)^2c_n(f''),\qquad
+ |c_n(f)|\leq \frac{h^2}{4\pi^2 n^2}\,\frac1h\int_0^h |f''(x)|\,dx .
+\]
+The Weierstrass test yields absolute uniform convergence to a continuous function $g$. Uniform convergence also gives mean-square convergence to $g$. The \hyperref[fourier.circle-mean-square]{mean-square expansion} gives the same limit $f$, so $f=g$ almost everywhere. If the two continuous functions differed at any point, their difference would be bounded away from zero on some arc of positive measure. This proves equality everywhere.
+\end{proof}

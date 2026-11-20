@@ -1,8 +1,9 @@
 import TraceFormulas.Geometry.RealMobius
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 
 /-! Elementary Iwasawa motions and the orbit map, using the manuscript's parameters.
-Topological quotient identification and the angular parameter modulo 2π remain open.
+Rotation matrices are parametrized by angles modulo 2π. The topological quotient identification remains open.
 -/
 noncomputable section
 open scoped MatrixGroups
@@ -20,6 +21,22 @@ def rotation (θ : ℝ) : RealGroup :=
   ⟨!![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ], by
     simp only [Matrix.det_fin_two_of]
     nlinarith [Real.cos_sq_add_sin_sq θ]⟩
+
+/-- Two rotation matrices agree exactly when their real angles agree modulo 2π. -/
+theorem rotation_eq_iff_angle_eq (θ φ : ℝ) :
+    rotation θ = rotation φ ↔ (θ : Real.Angle) = (φ : Real.Angle) := by
+  constructor
+  · intro h
+    exact Real.Angle.cos_sin_inj (congrArg (fun g : RealGroup => g 0 0) h)
+      (congrArg (fun g : RealGroup => g 0 1) h)
+  · intro h
+    have hc : Real.cos θ = Real.cos φ := congrArg Real.Angle.cos h
+    have hs : Real.sin θ = Real.sin φ := congrArg Real.Angle.sin h
+    apply Matrix.SpecialLinearGroup.ext
+    intro i j
+    change !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] i j =
+      !![Real.cos φ, Real.sin φ; -Real.sin φ, Real.cos φ] i j
+    rw [hc, hs]
 
 theorem translation_action (x : ℝ) (z : ℍ) :
     ((translation x • z : ℍ) : ℂ) = (z : ℂ) + x := by

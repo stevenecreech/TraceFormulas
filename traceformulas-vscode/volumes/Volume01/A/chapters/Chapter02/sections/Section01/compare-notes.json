@@ -1,0 +1,7 @@
+{
+  "fourier.circle-coefficients": "Mathlib defines the probability measure in `AddCircle.haarAddCircle`. The period-scaled character is given by `fourier_coe_apply`, and `fourierCoeff_eq_intervalIntegral` proves the coefficient formula on every interval of length h with the factor 1/h.",
+  "fourier.mode-extraction": "Mathlib proves orthonormality of the circle characters in `orthonormal_fourier` and identifies the basis coordinates with Fourier coefficients in `fourierBasis_repr`. The book writes the inner product with the linear argument first. A section specialization would apply these identities and linearity to the finite polynomial.",
+  "fourier.circle-mean-square": "Mathlib’s `hasSum_fourier_series_L2` proves convergence in the complex L² space for probability Haar measure on a circle of positive period. Its sum runs over finite sets of integers. The manuscript takes the cofinal sequence of symmetric intervals.",
+  "fourier.circle-parseval": "Mathlib’s `tsum_sq_fourierCoeff` equates the sum of squared coefficient norms to the integral of the squared absolute value against the circle’s probability measure, precisely the squared L² norm here.",
+  "fourier.smooth-reconstruction": "Mathlib’s `fourierCoeffOn_of_hasDerivAt` gives one integration by parts with the endpoint contribution. Applying it twice and cancelling the periodic boundary terms supplies the coefficient decay needed by `hasSum_fourier_series_of_summable`, the uniform reconstruction theorem for continuous functions. The section has no separate Lean proof assembling those steps."
+}

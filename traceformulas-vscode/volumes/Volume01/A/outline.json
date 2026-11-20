@@ -1075,6 +1075,10 @@
         {
           "id": "v1a-app-a-s2",
           "title": "Haar measure: uniqueness and left/right invariance"
+        },
+        {
+          "id": "v1a-app-a-s3",
+          "title": "Fejér approximation and Fourier inversion"
         }
       ]
     },

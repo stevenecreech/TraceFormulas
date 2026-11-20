@@ -1,0 +1,19 @@
+At height $y$ in the modular cusp, the points $x+iy$ and $x+1+iy$ represent the same point. For a periodic function $F$, how much of the oscillation $e(mx)$ occurs at height $y$? A horizontal integral gives its coefficient. Here $e(t)=\exp(2\pi i t)$ as in the \hyperref[modular.cusp-parameter]{cusp parameter}. For example, if $F(x+iy)=e(nx)e^{-2\pi n y}$ with $n$ a positive integer, then
+\[
+ \int_0^1 F(x+iy)e(-mx)\,dx
+ =
+ \begin{cases}
+  e^{-2\pi n y},&m=n,\\
+  0,&m\ne n
+ \end{cases}
+ \qquad (m\in\mathbb Z).
+\]
+The horizontal average selects the index. A second integral in $y$, with weight $y^s\,dy/y$, measures the size of the surviving mode across scales. This is where the Gamma factor and the power of $2\pi n$ first enter.
+
+The first three sections develop these calculations. \hyperref[v1a-ch02-s1]{Section 2.1} extracts Fourier coefficients on a circle of arbitrary width. \hyperref[v1a-ch02-s2]{Section 2.2} forms a periodic function by adding translates of a function on the real line. Computing its Fourier coefficients produces Poisson summation, including the spacing of the dual frequencies. \hyperref[v1a-ch02-s3]{Section 2.3} uses the logarithm of height to turn Mellin inversion into Fourier inversion and evaluates the height integral of a single exponential mode.
+
+A strip of width one is a fundamental domain for the cusp translations. The modular fundamental region occupies only part of it. \hyperref[v1a-ch02-s4]{Section 2.4} shows how integrating a sum indexed by cusp cosets over the smaller region assembles an integral over the whole strip. \hyperref[v1a-ch02-s5]{Section 2.5} removes cutoffs and bounds the discarded integrals. Its last examples show why one must distinguish cutting off the seed at small height from cutting off the modular surface high in its cusp.
+
+We use Lebesgue integration, including the monotone and dominated convergence theorems, Tonelli's theorem for nonnegative functions and Fubini's theorem for absolutely integrable functions. The proofs of the Fourier approximation and inversion results used here are collected in \hyperref[v1a-app-a-s3]{Appendix A.3}. The modular forms whose full expansions are built from the individual modes of this chapter will be defined in \hyperref[v1a-ch03]{Chapter 3}.
+
+For the Fourier series results, see \href{https://math.mit.edu/classes/18.103/outline.pdf}{the MIT Fourier series notes, Theorems 3 and 5}. The transform and vertical-line conventions agree with the \href{https://dlmf.nist.gov/1.14.iv}{NIST Digital Library of Mathematical Functions, Section~1.14(iv)}. For an application of unfolding an incomplete Eisenstein series on the modular surface, see \href{https://www.numdam.org/article/PMIHES_1995__81__207_0.pdf}{Luo and Sarnak, Section~3}.

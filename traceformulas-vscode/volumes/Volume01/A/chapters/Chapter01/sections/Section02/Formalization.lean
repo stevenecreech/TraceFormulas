@@ -5,8 +5,8 @@ import TraceFormulas.Geometry.Iwasawa
 
 The formulas use the book's sqrt(y) diagonal parameter and its rotation sign.
 The x and y coordinates, inverse position action and uniqueness of x, y and the
-rotation matrix are included. The explicit angle formulas, angle classes modulo
-2π, topological quotient equivalence and angular derivative remain open.
+angle modulo 2π are included. The explicit angle formulas, topological quotient
+equivalence and angular derivative remain open.
 Haar measure is developed in Section 1.8 and is not claimed here.
 -/
 noncomputable section
@@ -60,7 +60,7 @@ theorem same_point_modulo_stabilizer (g h : RealGroup) :
       h⁻¹ * g ∈ MulAction.stabilizer RealGroup UpperHalfPlane.I :=
   same_point_iff_stabilizer g h
 
-/-! Factorization: hyperbolic.iwasawa. Uniqueness of angle classes remains open. -/
+/-! Factorization: hyperbolic.iwasawa. The angle is unique modulo 2π. -/
 theorem iwasawa_factorization_exists (g : RealGroup) :
     ∃ θ : ℝ, g = translation (g • UpperHalfPlane.I).re *
       dilation (g • UpperHalfPlane.I).im (g • UpperHalfPlane.I).im_pos * rotation θ :=
@@ -71,5 +71,13 @@ theorem unique_iwasawa_factors (x x' y y' : ℝ) (hy : 0 < y) (hy' : 0 < y') (θ
       translation x' * dilation y' hy' * rotation θ') :
     x = x' ∧ y = y' ∧ rotation θ = rotation θ' :=
   iwasawa_unique x x' y y' hy hy' θ θ' h
+
+/-- The three parameters of a decomposition are unique, with angles taken modulo 2π. -/
+theorem unique_iwasawa_coordinates (x x' y y' : ℝ) (hy : 0 < y) (hy' : 0 < y') (θ θ' : ℝ)
+    (h : translation x * dilation y hy * rotation θ =
+      translation x' * dilation y' hy' * rotation θ') :
+    x = x' ∧ y = y' ∧ (θ : Real.Angle) = (θ' : Real.Angle) := by
+  obtain ⟨hx, hy_eq, hk⟩ := unique_iwasawa_factors x x' y y' hy hy' θ θ' h
+  exact ⟨hx, hy_eq, (rotation_eq_iff_angle_eq θ θ').mp hk⟩
 
 end TraceFormulas.Volume01.A.Chapter01.Section02

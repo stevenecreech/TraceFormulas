@@ -44,6 +44,8 @@ def source_hashes(chapter: int = 0) -> dict[str, str]:
         sources += [section / name for name in (
             "text.tex", "Formalization.lean", "compare.tex", "section.json",
         )]
+        if (section / "compare-notes.json").is_file():
+            sources.append(section / "compare-notes.json")
     sources.append(Path(__file__).resolve())
     return {
         str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()

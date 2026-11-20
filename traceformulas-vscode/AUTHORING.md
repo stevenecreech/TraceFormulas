@@ -27,6 +27,7 @@ volumes/Volume01/A/
       Formalization.lean   # Optional until formalization work starts
       section.json         # Optional; defaults to no media and not-started
       compare.tex          # Optional; commentary, not a second theorem statement
+      compare-notes.json   # Formal references for individual Compare cards
       lecture.tex          # Optional focused section video, when explicitly planned
   appendices/A/
     chapter.json
@@ -159,10 +160,14 @@ Documentation remains Markdown; the preserved archive remains Markdown. Neither 
 | Read | Chapter `intro.tex` and each section's `text.tex` |
 | Watch | Chapter/section video metadata, with a `.tex` script or transcript |
 | Formalization | Chapter `formalization.tex` plus each actual `Formalization.lean` |
-| Compare | The same `text.tex` used by Read, beside the exact adjacent `Formalization.lean`; optional `compare.tex` notes |
+| Compare | Statement and definition cards from `text.tex`, Lean excerpts from `Formalization.lean`, per-card formal references from `compare-notes.json`, and section notes from `compare.tex` |
 | Map | Chapter and section prerequisites in `chapter.json` |
 
 A comparison appears when a section has prose or Lean source. Missing Lean source is explicitly indicated. Download links serve the original `.tex` and `.lean` files. The chapter metadata no longer accepts a manually copied `comparisons` array.
+
+For each theorem, proposition, lemma, corollary, or definition, use its manuscript label as a key in the section’s `compare-notes.json`. In the note, name the project or Mathlib declaration that formalizes it. For partial results, identify the hypotheses and conclusion that Lean covers and state the outstanding proof or identification. A definition or a related lemma can be cited as a prerequisite for an open theorem. Say explicitly which theorem still needs proof.
+
+Put Lean identifiers in backticks. The first cited declaration from the section companion appears directly on the card. Other cited section declarations and local declarations used by the displayed source appear under **Related Lean declarations**. Project links open the declaration in the Lean source shipped with the website. For Mathlib, add the cited name and its file and line to `scripts/mathlib-sources.json`, using the revision in `lake-manifest.json`. Recheck those locations when updating the pin. The build checks each note’s manuscript label and requires at least one resolvable declaration per note.
 
 `chapter.json` supports `videos`, `resources`, `exercises`, `explorations`, `formal`, `prerequisites`, and `sectionPrerequisites`. Section metadata supports `videos` and `formal`:
 

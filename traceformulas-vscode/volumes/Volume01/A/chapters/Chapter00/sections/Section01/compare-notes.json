@@ -1,0 +1,7 @@
+{
+  "linear-algebra.trace-eigenvalue-sum": "The section’s `trace_eigenvalue_sum` applies Mathlib’s `Matrix.trace_eq_sum_roots_charpoly` over the complex numbers. The sum counts each root with its algebraic multiplicity.",
+  "definition-the-trace": "Mathlib defines `Matrix.trace` as the sum of the diagonal entries. In this section, `trace_eq_diagonal_sum` recovers the book’s formula by unfolding that definition, including for the empty matrix.",
+  "linear-algebra.trace-cyclic": "The section’s `trace_cyclic` specializes Mathlib’s `Matrix.trace_mul_comm` to compatible rectangular matrices with complex entries.",
+  "linear-algebra.trace-similarity": "The proof of `trace_similarity` applies Mathlib’s `Matrix.trace_conj'`. Its hypothesis `IsUnit S` expresses the invertibility of the change-of-basis matrix.",
+  "linear-algebra.endomorphism-trace": "The section uses Mathlib’s `LinearMap.trace`. For any finite basis, `endomorphism_trace` applies `LinearMap.trace_eq_matrix_trace` to identify this trace with `Matrix.trace` of the representing matrix."
+}

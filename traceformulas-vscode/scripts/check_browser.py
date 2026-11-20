@@ -89,7 +89,7 @@ def check_sidebar_sections(page, base):
     assert page.get_by_role('button', name='Toggle sections in Chapter 1', exact=True).get_attribute('aria-expanded') == 'true'
     page.locator('.division-nav[data-sidebar-key="appendices"] > summary').click()
     page.get_by_role('button', name='Toggle sections in Appendix A', exact=True).click()
-    assert page.locator('#nav-sections-v1a-app-a .section-nav-number').all_text_contents() == ['A.1', 'A.2']
+    assert page.locator('#nav-sections-v1a-app-a .section-nav-number').all_text_contents() == ['A.1', 'A.2', 'A.3']
     assert page.locator('.chapter-nav-link[href$="/v1a-app-i/read"]').count() == 1
     assert page.get_by_role('button', name='Toggle sections in Appendix I', exact=True).count() == 0
     page.locator('#nav-sections-v1a-app-a a[href$="/v1a-app-a-s2"]').click()
@@ -114,6 +114,30 @@ def check_sidebar_sections(page, base):
     page.screenshot(path=str(ROOT / '.build/sidebar-sections-mobile.png'), animations='disabled')
     page.keyboard.press('Escape')
     page.set_viewport_size({'width': 1440, 'height': 1100})
+
+
+def check_comparison_sections(page, chapter, status):
+    page.locator('.comparison').first.wait_for()
+    assert page.locator('.comparison').count() == len(chapter['comparisons'])
+    for row in chapter['comparisons']:
+        section = page.locator('#' + row['sectionId'])
+        expected_status = status if row['leanSource'] else 'not started'
+        assert section.locator('.comparison-heading .eyebrow').inner_text().casefold() == expected_status
+        statements = section.locator('.comparison-source .theorem-block:is(.theorem,.proposition,.lemma,.corollary,.definition)')
+        cards = section.locator('.comparison-pair')
+        assert cards.count() == statements.count() > 0, row['sectionId']
+        missing = cards.filter(has_not=page.locator('.formal-reference-note a[href*="#L"]:visible'))
+        assert missing.count() == 0, (row['sectionId'], missing.locator('.natural-statement strong').all_text_contents())
+        if not row['leanSource']:
+            assert section.get_by_text('No Lean source has been written for this section.', exact=True).count() == 1
+            continue
+        source = section.locator('.comparison-source').filter(has=page.locator('.lean-source'))
+        code = source.locator('pre code')
+        assert code.is_hidden()
+        source.locator('summary').click()
+        expected = (ROOT / row['leanSource'].removeprefix('sources/')).read_text()
+        assert code.inner_text() == expected
+        source.locator('summary').click()
 
 
 def main():
@@ -188,13 +212,10 @@ def main():
                 page.go_forward()
                 page.locator('#v1a-ch00-s1 .prose').wait_for()
                 page.locator('a.tab[href$="/compare"]').click()
-                page.locator('#v1a-ch00-s1 pre code').wait_for()
-                chapter_data = json.loads((ROOT / 'dist/data/v1a/content.json').read_text())['chapters']['v1a-ch00']
-                for source in chapter_data['formal']['sources']:
-                    expected = (ROOT / source['source'].removeprefix('sources/')).read_text()
-                    assert page.locator('#' + source['sectionId'] + ' pre code').inner_text() == expected
-                    assert 'autoformalized · awaiting human review' in page.locator('#' + source['sectionId'] + ' .comparison-column').nth(1).inner_text().casefold()
-                assert page.locator('[id="linear-algebra.trace-cyclic"]').evaluate('el => el.matches(".proposition.theorem-block")')
+                chapters = json.loads((ROOT / 'dist/data/v1a/content.json').read_text())['chapters']
+                chapter_data = chapters['v1a-ch00']
+                check_comparison_sections(page, chapter_data, 'autoformalized · awaiting human review')
+                assert page.locator('.natural-statement .proposition.theorem-block').filter(has_text='Cyclicity for two factors').is_visible()
                 for path in page.locator('.comparison a[download]').evaluate_all('(nodes) => nodes.map(n => n.href)'):
                     assert page.request.get(path).status == 200
                 page.screenshot(path=str(ROOT / '.build/compare-desktop.png'), full_page=True)
@@ -235,9 +256,9 @@ def main():
                 page.wait_for_url('**/chapter/v1a-app-a/read/v1a-app-a-s2/measure.haar-uniqueness')
                 page.locator('[id="measure.haar-uniqueness"]').wait_for(state='visible')
                 page.evaluate('async () => { await MathJax.typesetPromise(); }')
-                assert page.locator('.section-number').all_text_contents() == ['SECTION A.1', 'SECTION A.2']
-                assert page.locator('.aside-number').all_text_contents() == ['A.1', 'A.2']
-                assert page.locator('.numbered-equation').count() == 3
+                assert page.locator('.section-number').all_text_contents() == ['SECTION A.1', 'SECTION A.2', 'SECTION A.3']
+                assert page.locator('.aside-number').all_text_contents() == ['A.1', 'A.2', 'A.3']
+                assert page.locator('.numbered-equation').count() == 5
                 check_math(page)
                 page.set_viewport_size({'width': 390, 'height': 844})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
@@ -245,18 +266,20 @@ def main():
                 page.screenshot(path=str(ROOT / '.build/haar-appendix-mobile.png'))
                 page.set_viewport_size({'width': 1440, 'height': 1100})
                 page.goto(base + '?volume=v1a#/chapter/v1a-app-a/compare')
-                page.locator('.comparison').first.wait_for()
-                assert page.locator('.comparison').count() == 2
-                appendix = json.loads((ROOT / 'dist/data/v1a/content.json').read_text())['chapters']['v1a-app-a']
-                for row in appendix['comparisons']:
-                    comparison = page.locator('#' + row['sectionId'])
-                    assert 'in progress' in comparison.locator('.comparison-column').nth(1).inner_text().casefold()
-                    assert comparison.locator('pre code').inner_text() == (ROOT / row['leanSource'].removeprefix('sources/')).read_text()
+                check_comparison_sections(page, chapters['v1a-app-a'], 'in progress')
+                assert page.locator('.comparison').count() == 3
                 assert 'Autoformalized' not in page.locator('main').inner_text()
                 page.goto(base + '?volume=v1a#/chapter/v1a-app-a/map')
                 page.locator('#map-focus').wait_for()
                 assert page.locator('#map-focus option').nth(1).inner_text().startswith('A.1 · ')
                 assert page.locator('#map-focus option').nth(2).inner_text().startswith('A.2 · ')
+                page.goto(base + '?volume=v1a#/chapter/v1a-ch02/read')
+                page.locator('[id="unfolding.cusp-average"]').wait_for()
+                page.evaluate('async () => { await MathJax.typesetPromise(); }')
+                check_math(page)
+                assert page.locator('.section-number').all_text_contents() == [f'SECTION 2.{i}' for i in range(1, 6)]
+                page.locator('a.tab[href$="/compare"]').click()
+                check_comparison_sections(page, chapters['v1a-ch02'], 'not started')
                 page.goto(base + '?volume=v1a#/chapter/v1a-ch01/read')
                 page.locator('#v1a-ch01-s1 .prose').wait_for()
                 page.evaluate('async () => { await MathJax.typesetPromise(); }')
@@ -338,19 +361,17 @@ def main():
                 page.wait_for_url('**?volume=v1a#/chapter/v1a-ch01/read/v1a-ch01-s5/modular.central-covolumes')
                 page.locator('[id="modular.central-covolumes"]').wait_for()
                 page.goto(base + '?volume=v1a#/chapter/v1a-ch01/compare')
-                page.locator('.comparison').first.wait_for()
+                check_comparison_sections(page, chapters['v1a-ch01'], 'in progress')
                 assert page.locator('.comparison').count() == 8
                 check_math(page)
                 assert page.get_by_text('No Lean source has been written for this section.', exact=True).count() == 0
-                for section_id in ('v1a-ch01-s1', 'v1a-ch01-s6', 'v1a-ch01-s2', 'v1a-ch01-s7', 'v1a-ch01-s8', 'v1a-ch01-s3', 'v1a-ch01-s4', 'v1a-ch01-s5'):
-                    comparison = page.locator('#' + section_id)
-                    assert 'in progress' in comparison.locator('.comparison-column').nth(1).inner_text().casefold()
-                    row = next(r for r in json.loads((ROOT / 'dist/data/v1a/content.json').read_text())['chapters']['v1a-ch01']['comparisons'] if r['sectionId'] == section_id)
-                    assert comparison.locator('pre code').inner_text() == (ROOT / row['leanSource'].removeprefix('sources/')).read_text()
                 assert 'Autoformalized' not in page.locator('main').inner_text()
-                assert page.locator('.numbered-equation').count() == 44
-                assert page.locator('#v1a-ch01-s7 a.equation-reference[href$="/eq%3Apoint-pair-distance"]').inner_text() == '(1.4.7)'
-                page.locator('#v1a-ch01-s7 a.equation-reference[href$="/eq%3Apoint-pair-distance"]').click()
+                assert page.locator('.comparison-source .numbered-equation').count() == 44
+                section = page.locator('#v1a-ch01-s7')
+                section.get_by_text('Full written section', exact=True).click()
+                reference = section.locator('.comparison-source a.equation-reference[href$="/eq%3Apoint-pair-distance"]')
+                assert reference.inner_text() == '(1.4.7)'
+                reference.click()
                 page.wait_for_url('**/read/v1a-ch01-s7/eq%3Apoint-pair-distance')
                 page.set_viewport_size({'width': 390, 'height': 844})
                 page.goto(base + '?volume=v1a#/chapter/v1a-ch01/read')

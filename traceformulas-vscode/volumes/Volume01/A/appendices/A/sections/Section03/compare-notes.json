@@ -1,0 +1,5 @@
+{
+  "analysis.fejer-approximation": "Mathlib’s `span_fourier_closure_eq_top` gives uniform density of trigonometric polynomials on the circle. The displayed Fejér means, their kernel estimate and convergence for this specific sequence are still to be formalized in the book.",
+  "analysis.gaussian-transform": "Mathlib’s `fourierIntegral_gaussian_pi` computes the Fourier transform of the Gaussian with a complex parameter of positive real part. A positive real parameter gives the transform with the scale and exponent used here.",
+  "analysis.gaussian-inversion": "Mathlib’s `MeasureTheory.Integrable.fourier_inversion` gives pointwise inversion where the function is continuous, under integrability of the function and its Fourier transform. Taking the real line and complex scalars gives the setting of this theorem."
+}

@@ -1,7 +1,30 @@
 {
   "videos": [],
-  "prerequisites": [],
-  "resources": [],
+  "prerequisites": [
+    "v1a-ch01"
+  ],
+  "resources": [
+    {
+      "title": "MIT 18.103, Fourier Series: an outline, Theorems 3 and 5 (Fejér approximation and mean-square convergence)",
+      "url": "https://math.mit.edu/classes/18.103/outline.pdf"
+    },
+    {
+      "title": "Peter Woit, Notes on the Poisson Summation Formula, Theta Functions, and the Zeta Function, §2",
+      "url": "https://www.math.columbia.edu/~woit/fourier-analysis/theta-zeta.pdf"
+    },
+    {
+      "title": "NIST Digital Library of Mathematical Functions, §1.14(iv) (Mellin transform and inversion)",
+      "url": "https://dlmf.nist.gov/1.14.iv"
+    },
+    {
+      "title": "NIST Digital Library of Mathematical Functions, §5.2 (Euler’s Gamma integral)",
+      "url": "https://dlmf.nist.gov/5.2"
+    },
+    {
+      "title": "W. Luo and P. Sarnak, Quantum ergodicity of eigenfunctions on PSL₂(ℤ) ∖ ℍ², §3, Proposition 3.1 (unfolding an incomplete Eisenstein series)",
+      "url": "https://www.numdam.org/article/PMIHES_1995__81__207_0.pdf"
+    }
+  ],
   "exercises": [],
   "explorations": [],
   "formal": {
@@ -9,5 +32,24 @@
     "url": "",
     "declarations": []
   },
-  "sectionPrerequisites": {}
+  "sectionPrerequisites": {
+    "v1a-ch02-s1": [
+      "v1a-app-a-s3"
+    ],
+    "v1a-ch02-s2": [
+      "v1a-ch02-s1",
+      "v1a-app-a-s3"
+    ],
+    "v1a-ch02-s3": [
+      "v1a-ch02-s2"
+    ],
+    "v1a-ch02-s4": [
+      "v1a-ch01-s5"
+    ],
+    "v1a-ch02-s5": [
+      "v1a-ch02-s1",
+      "v1a-ch02-s3",
+      "v1a-ch02-s4"
+    ]
+  }
 }

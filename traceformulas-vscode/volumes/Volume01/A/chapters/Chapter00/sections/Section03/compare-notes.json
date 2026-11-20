@@ -1,0 +1,9 @@
+{
+  "ordinary-finite-trace": "`ordinary_trace_identity` writes the ordinary trace as the integral of the diagonal of `TraceFormulas.finiteKernel` and identifies it with Mathlib’s `Matrix.trace`.",
+  "relative-finite-pairing": "`period` defines the period as an inner product and `period_eq_integral` gives its integral formula. `TraceFormulas.relativeKernelPairing` defines the iterated integral against the input and the complex conjugate of the output test function.",
+  "finite-relative-kernel-identity": "`relative_kernel_identity` proves integrability on the product space and identifies the pairing both with the operator coefficient and with the double sum of periods.",
+  "finite-relative-diagonal-identity": "`relative_diagonal_corollary` evaluates the pairing for Mathlib’s `Matrix.diagonal` of the eigenvalues. Each eigenvalue is weighted by the output period and the complex conjugate of the input period.",
+  "weighted-finite-trace": "`TraceFormulas.weightedKernelIntegral` defines the integral of the weight times the kernel diagonal. `weighted_representatives` proves independence under almost-everywhere changes of the weight and each member of the finite family.",
+  "finite-weighted-kernel-identity": "`weighted_kernel_identity` proves integrability for an essentially bounded weight, identifies the integral with Mathlib’s `LinearMap.trace` on the span of the family, and gives the matrix-entry sum. `TraceFormulas.compressedFiniteOperator` is the endomorphism whose trace is taken.",
+  "finite-weighted-diagonal-identity": "`weighted_diagonal_corollary` gives the diagonal-matrix specialization as a sum of eigenvalues times the integrals of the weight against the squared norms of the eigenfunctions."
+}

@@ -1,0 +1,65 @@
+The frequencies of a function on $\mathbb R$ vary continuously. Translating that function by all multiples of $h$ and adding the translates produces a periodic function. Its Fourier coefficients sample the continuous transform at the frequencies $n/h$. This observation accounts for both the reciprocal spacing and the factor $1/h$ in Poisson summation.
+
+\begin{definition}[Fourier transform on the line]\label{fourier.transform}
+For a complex function $f\in L^1(\mathbb R,dx)$, with $dx$ Lebesgue measure, put
+\begin{equation}\label{eq:line-fourier-transform}
+ \widehat f(\xi)=\int_{\mathbb R} f(x)e(-x\xi)\,dx,\qquad \xi\in\mathbb R .
+\end{equation}
+\end{definition}
+Absolute integrability gives $|\widehat f(\xi)|\leq\|f\|_{L^1(\mathbb R,dx)}$. For $\xi_j\to\xi$ the integrands converge pointwise and have common majorant $|f|$, so dominated convergence gives continuity of $\widehat f$. Substituting $u=ax$ in the transform \eqref{eq:line-fourier-transform} shows that $x\mapsto f(ax)$ has transform $\xi\mapsto |a|^{-1}\widehat f(\xi/a)$ for every real $a\ne0$.
+
+\begin{definition}[Schwartz functions]\label{fourier.schwartz}
+The Schwartz space $\mathcal S(\mathbb R)$ consists of complex $C^\infty$ functions $f$ such that for every pair of nonnegative integers $k,j$ the function $(1+|x|)^k|f^{(j)}(x)|$ is bounded on $\mathbb R$. In particular, every derivative of $f$ multiplied by any polynomial is integrable, by taking two more powers of decay than the degree of the polynomial.
+\end{definition}
+
+\begin{lemma}[Decay of the Fourier transform]\label{fourier.schwartz-transform}
+If $f\in\mathcal S(\mathbb R)$, then $\widehat f\in\mathcal S(\mathbb R)$.
+\end{lemma}
+\begin{proof}
+Set $g_j(x)=(-2\pi i x)^j f(x)$. Differentiating the integral $j$ times gives $\widehat f^{(j)}(\xi)=\widehat{g_j}(\xi)$. At each step the difference quotients of the exponential are bounded in absolute value by $2\pi |x|$, so dominated convergence applies using the integrability of $|x|^j|f(x)|$. Each resulting derivative is continuous by dominated convergence. Next integrate by parts $k$ times to get
+\[
+ (2\pi i\xi)^k\widehat f^{(j)}(\xi)=\widehat{g_j^{(k)}}(\xi).
+\]
+All derivatives of $g_j$ tend to zero at both ends of the line by the Schwartz bounds, and the integrals on the right converge absolutely. The right side is bounded by $\|g_j^{(k)}\|_{L^1(\mathbb R,dx)}$. Taking the bounds for $k$ and $0$ controls $(1+|\xi|)^k|\widehat f^{(j)}(\xi)|$ on the whole line.
+\end{proof}
+
+\begin{corollary}[Fourier inversion on Schwartz space]\label{fourier.schwartz-inversion}
+For every $f\in\mathcal S(\mathbb R)$ and $x\in\mathbb R$,
+\[
+ f(x)=\int_{\mathbb R}\widehat f(\xi)e(x\xi)\,d\xi .
+\]
+\end{corollary}
+\begin{proof}
+The function $f$ is continuous and integrable, and the \hyperref[fourier.schwartz-transform]{Schwartz decay of its transform} makes $\widehat f$ integrable. The \hyperref[analysis.gaussian-inversion]{Fourier inversion theorem proved by Gaussian regularization in Appendix A} therefore applies at every $x$. In this convention the inverse exponential has a plus sign and $d\xi$ is ordinary Lebesgue measure.
+\end{proof}
+
+\begin{theorem}[Poisson summation with spacing $h$]\label{fourier.poisson}
+For $h>0$ and $f\in\mathcal S(\mathbb R)$, define its periodization by $P_h f(x)=\sum_{m\in\mathbb Z}f(x+mh)$. For every $x\in\mathbb R$,
+\begin{equation}\label{eq:poisson-spacing}
+ P_h f(x)=\frac1h\sum_{n\in\mathbb Z}\widehat f(n/h)e(nx/h).
+\end{equation}
+Both series converge absolutely and uniformly on $[0,h]$.
+\end{theorem}
+\begin{proof}
+For $x\in[0,h]$ and $|m|\geq2$, one has $|x+mh|\geq (|m|-1)h$. The Schwartz bound with $k=2$ majorizes the absolute values of $f(x+mh)$ by a summable sequence independent of $x$. The same argument on each bounded interval, applied also to $f'$ and $f''$, gives locally uniform convergence of all three series. Termwise differentiation twice shows that $P_h f$ is $C^2$. Absolute convergence allows the change of index $m\mapsto m+1$, proving periodicity.
+
+To determine the $n$th coefficient, Tonelli's theorem gives
+\[
+ \sum_{m\in\mathbb Z}\int_0^h |f(x+mh)|\,dx
+ =\int_{\mathbb R}|f(u)|\,du<\infty .
+\]
+Fubini's theorem now allows termwise integration against $e(-nx/h)$. On putting $u=x+mh$ we have $e(-nx/h)=e(-nu/h)$ because $mn\in\mathbb Z$. Adjacent intervals $[mh,(m+1)h)$ partition the line, and the circle coefficient formula \eqref{eq:circle-coefficient} gives
+\[
+ c_n(P_h f)=\frac1h\sum_{m\in\mathbb Z}\int_{mh}^{(m+1)h} f(u)e(-nu/h)\,du
+            =\frac1h\,\widehat f(n/h).
+\]
+The \hyperref[fourier.smooth-reconstruction]{absolutely and uniformly convergent Fourier expansion} of $P_h f$ proves the assertion.
+\end{proof}
+
+\begin{example}[The Gaussian on reciprocal lattices]\label{fourier.gaussian-poisson}
+For $t>0$, put $\Theta(t)=\sum_{m\in\mathbb Z}\exp(-\pi t m^2)$. The \hyperref[analysis.gaussian-transform]{Gaussian Fourier transform} gives $\widehat f(\xi)=t^{-1/2}\exp(-\pi \xi^2/t)$ for $f(x)=\exp(-\pi t x^2)$. Take $x=0$ and $h=1$ in the lattice summation formula \eqref{eq:poisson-spacing} to get
+\[
+ \Theta(t)=t^{-1/2}\Theta(1/t).
+\]
+For small $t$ many terms in $\Theta(t)$ have comparable size. In the reciprocal sum the zero frequency contributes $t^{-1/2}$ and the terms with $|n|\geq1$ together contribute at most $2t^{-1/2}e^{-\pi/t}/(1-e^{-\pi/t})$, since $n^2\geq n$ for $n\geq1$. The transformed expression gives the leading term and an explicit error directly.
+\end{example}

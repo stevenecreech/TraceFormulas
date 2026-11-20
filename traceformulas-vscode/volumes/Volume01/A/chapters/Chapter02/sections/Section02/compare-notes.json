@@ -1,0 +1,7 @@
+{
+  "fourier.transform": "Mathlib’s `Real.fourierIntegral_real_eq_integral_exp_smul` gives its real-line Fourier transform as an integral with the negative exponential and the factor 2π. For complex-valued functions its scalar action is complex multiplication.",
+  "fourier.schwartz": "Mathlib’s `SchwartzMap` bundles a smooth function and bounds on polynomial weights times iterated derivatives. On the real line its powers of |x| give the book’s powers of 1+|x| by the binomial formula, including the unweighted bound.",
+  "fourier.schwartz-transform": "Mathlib’s `SchwartzMap.fourierTransformCLM` constructs the Fourier transform as a continuous linear map from Schwartz space to Schwartz space. Choosing the real line for the domain and the complex numbers for the values gives the result here.",
+  "fourier.schwartz-inversion": "Mathlib’s `Continuous.fourier_inversion` proves inversion for a continuous integrable function with integrable Fourier transform. The transform remains Schwartz by `SchwartzMap.fourierTransformCLM`, so both integrability hypotheses hold.",
+  "fourier.poisson": "Mathlib’s `Real.fourierCoeff_tsum_comp_add` computes the coefficients of a period-one sum of translates under a compact summability hypothesis. `SchwartzMap.tsum_eq_tsum_fourierIntegral` proves shifted Poisson summation for Schwartz functions at unit spacing. The book’s arbitrary positive spacing requires a dilation, the factor 1/h and the corresponding uniform convergence bounds."
+}

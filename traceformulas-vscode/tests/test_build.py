@@ -198,6 +198,22 @@ class SourcePipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(TexError, 'requires a paired SVG'):
             self.content()
 
+    def test_compare_links_to_the_current_section_and_rejects_a_missing_reference(self):
+        (self.section / 'text.tex').write_text(r'\begin{lemma}\label{one-refl} $1=1$.\end{lemma}')
+        companion = self.section / 'Formalization.lean'
+        companion.write_text('namespace Book\ntheorem one_refl : (1 : Nat) = 1 := rfl\nend Book\n')
+        (self.section / 'compare-notes.json').write_text(json.dumps({'one-refl': 'See `one_refl`.'}))
+        output = self.root / 'dist'
+        build(self.root, output)
+        content = json.loads((output / 'data/v1a/content.json').read_text())
+        link = content['chapters']['v1a-ch00']['comparisons'][0]['referenceLinks']['one_refl']
+        path, anchor = link.split('#')
+        self.assertEqual(anchor, 'L2')
+        self.assertIn('<span id="L2">theorem one_refl', (output / path).read_text())
+        companion.write_text('-- The cited theorem was removed.\n')
+        with self.assertRaisesRegex(ValueError, 'one-refl needs a resolvable Lean declaration'):
+            build(self.root, output, check_only=True)
+
     def test_compare_reads_both_sources_and_tracks_edits(self):
         first = self.content()
         self.assertEqual(first['sections']['v1a-ch00-s1'], first['comparisons'][0]['book'])

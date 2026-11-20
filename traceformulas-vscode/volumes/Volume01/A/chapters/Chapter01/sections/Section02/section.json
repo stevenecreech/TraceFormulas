@@ -13,7 +13,8 @@
       "TraceFormulas.Volume01.A.Chapter01.Section02.orbit_point_coordinates",
       "TraceFormulas.Volume01.A.Chapter01.Section02.same_point_modulo_stabilizer",
       "TraceFormulas.Volume01.A.Chapter01.Section02.iwasawa_factorization_exists",
-      "TraceFormulas.Volume01.A.Chapter01.Section02.unique_iwasawa_factors"
+      "TraceFormulas.Volume01.A.Chapter01.Section02.unique_iwasawa_factors",
+      "TraceFormulas.Volume01.A.Chapter01.Section02.unique_iwasawa_coordinates"
     ]
   },
   "videos": []

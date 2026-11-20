@@ -1,0 +1,95 @@
+Consider the holomorphic exponential $\exp(2\pi i n z)$ on the upper half-plane, with $z=x+iy$ and $n$ a positive integer. At each height $y$ it has a single Fourier mode, since $\exp(2\pi i n z)=e(nx)\exp(-2\pi n y)$. Integrating in $x$ over one period against $e(-nx)$ extracts its coefficient. How does the frequency enter an integral in $y$? The profiles $y\mapsto\exp(-2\pi n y)$ are dilations of a single function. The Mellin transform turns each dilation into a complex power of its scale.
+
+\begin{definition}[Mellin transform]\label{mellin.transform}
+For $y>0$ and $s=\sigma+it$ with $\sigma,t\in\mathbb R$, set $y^s=\exp(s\log y)$ using the real logarithm. Let $f:(0,\infty)\to\mathbb C$ be measurable. Its Mellin transform on the line $\operatorname{Re}s=\sigma$ is
+\[
+ (\mathcal M f)(s)=\int_0^\infty f(y)y^s\,\frac{dy}{y},
+ \qquad
+ \int_0^\infty |f(y)|y^\sigma\,\frac{dy}{y}<\infty .
+\]
+Here $dy$ is Lebesgue measure. The measure $dy/y$ is invariant under positive dilations, since $d(ay)/(ay)=dy/y$ for $a>0$.
+\end{definition}
+
+For example, replacing $f(y)$ by $f(ay)$ preserves absolute convergence on the line. With $v=ay$, the new transform is $a^{-s}(\mathcal M f)(s)$. To find the allowable lines for a given $f$, one estimates its two ends separately.
+
+\begin{proposition}[A strip of absolute convergence]\label{mellin.convergence-strip}
+Let $a<b$ be real and let $f:(0,\infty)\to\mathbb C$ be locally integrable. Suppose that $f(y)=O(y^{-a})$ as $y\to0^+$ and $f(y)=O(y^{-b})$ as $y\to\infty$. The Mellin integral converges absolutely for $a<\operatorname{Re}s<b$ and defines a holomorphic function there, with derivative
+\[
+ (\mathcal M f)'(s)=\int_0^\infty f(y)y^s\log y\,\frac{dy}{y}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $s_0$ in the strip and choose $c,d$ with $a<c<\operatorname{Re}s_0<d<b$. For $c\leq\operatorname{Re}s\leq d$, the absolute integrand with respect to $dy$ is bounded near zero by a constant times $y^{c-a-1}$ and near infinity by a constant times $y^{d-b-1}$. Both powers are integrable at the indicated ends. They remain integrable after multiplication by $|\log y|$, as the substitution $y=\exp(u)$ gives exponential decay in $|u|$ times $|u|$. On a compact interval inside $(0,\infty)$, the powers and logarithm are bounded and $|f|$ is integrable. For complex $h\ne0$ sufficiently small,
+\[
+ \frac{y^{s_0+h}-y^{s_0}}{h}=\log y\int_0^1 y^{s_0+vh}\,dv .
+\]
+The logarithmic majorant therefore bounds the difference quotient times $|f(y)|/y$. Dominated convergence gives the stated complex derivative at $s_0$. This holds throughout the strip.
+\end{proof}
+
+\begin{definition}[Euler's Gamma integral]\label{mellin.gamma}
+For $\operatorname{Re}s>0$, define
+\begin{equation}\label{eq:mellin-gamma-integral}
+ \Gamma(s)=\int_0^\infty \exp(-y)y^s\,\frac{dy}{y}.
+\end{equation}
+Here $\Gamma(s)$ denotes the Gamma function. The exponential is bounded at zero and is $O(y^{-b})$ at infinity for every $b>0$, so the \hyperref[mellin.convergence-strip]{strip criterion} gives absolute convergence and holomorphy on this half-plane.
+\end{definition}
+
+\begin{lemma}[Gamma recurrence]\label{mellin.gamma-recurrence}
+For $\operatorname{Re}s>0$, one has $\Gamma(s+1)=s\Gamma(s)$ and $\Gamma(1)=1$.
+\end{lemma}
+
+\begin{proof}
+At $s=1$ the Euler integral \eqref{eq:mellin-gamma-integral} is the integral of $\exp(-y)\,dy$ from zero to infinity. For the recurrence, integrate $y^s\exp(-y)\,dy$ by parts on $[\varepsilon,R]$. The boundary term $-y^s\exp(-y)$ tends to zero at both ends because $\operatorname{Re}s>0$. The remaining integral tends to $s\Gamma(s)$ by absolute convergence.
+\end{proof}
+
+\begin{example}[The height profile of a Fourier mode]\label{mellin.fourier-mode}
+Let $h>0$ be a period and $n$ a positive integer. The exponential $\exp(2\pi i n z/h)$ has height profile $\exp(-2\pi n y/h)$. The substitution $v=2\pi n y/h$ in the Euler integral \eqref{eq:mellin-gamma-integral} gives
+\begin{equation}\label{eq:mellin-fourier-mode}
+ \int_0^\infty \exp(-2\pi n y/h)y^s\,\frac{dy}{y}
+ =\left(\frac{h}{2\pi n}\right)^s\Gamma(s),
+ \qquad \operatorname{Re}s>0 .
+\end{equation}
+The width-one case contributes $(2\pi)^{-s}\Gamma(s)$ times $n^{-s}$. For the constant function $1$, the absolute Mellin integral over the full half-line would require $\sigma>0$ at zero and $\sigma<0$ at infinity.
+\end{example}
+
+\begin{theorem}[Mellin inversion on a vertical line]\label{mellin.inversion}
+Let $f:(0,\infty)\to\mathbb C$ be continuous. Suppose that for some $\sigma\in\mathbb R$,
+\[
+ \int_0^\infty |f(y)|y^\sigma\,\frac{dy}{y}<\infty,
+ \qquad
+ \int_{\mathbb R}|(\mathcal M f)(\sigma+it)|\,dt<\infty .
+\]
+For every $y>0$,
+\begin{equation}\label{eq:mellin-inversion}
+ f(y)=\frac{1}{2\pi i}\int_{(\sigma)}(\mathcal M f)(s)y^{-s}\,ds .
+\end{equation}
+The notation $\int_{(\sigma)}$ means integration upwards on $\operatorname{Re}s=\sigma$, parametrized by $s=\sigma+it$ with $t$ increasing from $-\infty$ to $\infty$. The integral is absolutely convergent.
+\end{theorem}
+
+\begin{proof}
+Write $y=\exp(u)$ and set $g_\sigma(u)=\exp(\sigma u)f(\exp(u))$. This is continuous and belongs to $L^1(\mathbb R,du)$ by the first hypothesis. Since $dy/y=du$, the Fourier transform with negative exponential satisfies
+\[
+ \widehat{g_\sigma}(\xi)=\int_{\mathbb R}g_\sigma(u)e(-u\xi)\,du
+ =(\mathcal M f)(\sigma-2\pi i\xi).
+\]
+The second hypothesis gives $\widehat{g_\sigma}\in L^1(\mathbb R,d\xi)$. Apply \hyperref[analysis.gaussian-inversion]{Fourier inversion for an integrable transform} at $u=\log y$. Changing variables $t=-2\pi\xi$ reverses the integration limits and gives
+\[
+ y^\sigma f(y)=\int_{\mathbb R}\widehat{g_\sigma}(\xi)e(\xi\log y)\,d\xi
+ =\frac{1}{2\pi}\int_{\mathbb R}(\mathcal M f)(\sigma+it)y^{-it}\,dt .
+\]
+Multiplication by $y^{-\sigma}$ and $ds=i\,dt$ give the vertical-line inversion formula \eqref{eq:mellin-inversion}.
+\end{proof}
+
+\begin{example}[Recovering an exponential from its Gamma factor]\label{mellin.exponential-inversion}
+Take $f(y)=\exp(-y)$ and any $\sigma>0$. Its transform is $\Gamma(s)$. To check integrability along the whole vertical line, apply the \hyperref[mellin.gamma-recurrence]{Gamma recurrence} twice. For $s=\sigma+it$, the Euler integral \eqref{eq:mellin-gamma-integral} gives
+\[
+ |\Gamma(s)|=\frac{|\Gamma(s+2)|}{|s(s+1)|}
+ \leq \frac{\Gamma(\sigma+2)}{|s(s+1)|}.
+\]
+The bound is finite on bounded $t$-intervals and decays as $|t|^{-2}$ at infinity. Thus the Mellin inversion formula \eqref{eq:mellin-inversion} gives
+\[
+ \exp(-y)=\frac{1}{2\pi i}\int_{(\sigma)}\Gamma(s)y^{-s}\,ds \qquad (y>0).
+\]
+Substituting $2\pi n y/h$ for $y$ recovers the frequency and period factors of the single-mode transform \eqref{eq:mellin-fourier-mode}.
+\end{example}

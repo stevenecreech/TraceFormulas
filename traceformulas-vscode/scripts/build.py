@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
+from formal_references import reference_links
 from tex import Renderer, TexError, build_pdf, print_source, publish_file
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -238,6 +239,23 @@ def formal_metadata(value: dict, where: str) -> dict:
             "declarations": declarations(formal.get("declarations", []), where + ".declarations")}
 
 
+def reference_notes(directory: Path, prose: str) -> dict[str, str]:
+    path = directory / "compare-notes.json"
+    if not path.exists() and not path.is_symlink():
+        return {}
+    notes = load_json(local_file(directory, path.name, str(path)))
+    labels = ManuscriptHTML(prose).comparison_labels
+    result = {}
+    for label, value in notes.items():
+        if labels.count(label) != 1:
+            fail(str(path), f"expected exactly one comparison card with label {label!r} in this section")
+        note = text(value, f"{path}: {label}").strip()
+        if not note:
+            fail(str(path), f"empty formal reference note for {label!r}")
+        result[label] = note
+    return result
+
+
 def chapter_content(root: Path, book: Path, record: dict, node_ids: set[str], renderer: Renderer) -> dict:
     base = source_directory(book, record)
     chapter_number = str(record['number']) if 'number' in record else record['letter'].upper()
@@ -268,6 +286,7 @@ def chapter_content(root: Path, book: Path, record: dict, node_ids: set[str], re
         section_formal = formal_metadata(data.get("formal", {}), str(section_path))
         tex_file = local_file(directory, "text.tex", str(directory))
         prose = renderer.render(tex_file, number_prefix=f'{chapter_number}.{index}')
+        card_notes = reference_notes(directory, prose)
         content["sections"][section["id"]] = prose
         lean_file = directory / "Formalization.lean"
         lean = local_file(directory, "Formalization.lean", str(directory)).read_text(encoding="utf-8") if lean_file.exists() else ""
@@ -279,6 +298,7 @@ def chapter_content(root: Path, book: Path, record: dict, node_ids: set[str], re
                 "title": section["title"], "sectionId": section["id"],
                 "book": prose, "lean": lean, "status": section_formal["status"],
                 "notes": renderer.render(directory / "compare.tex", optional=True),
+                **({"referenceNotes": card_notes} if card_notes else {}),
                 "texSource": "sources/" + tex_file.relative_to(root).as_posix(),
                 "leanSource": "sources/" + lean_file.relative_to(root).as_posix() if lean_file.exists() else "",
             })
@@ -313,6 +333,7 @@ class ManuscriptHTML(HTMLParser):
     def __init__(self, source: str):
         super().__init__(convert_charrefs=False)
         self.ids = []
+        self.comparison_labels = []
         self.links = []
         self.equations = {}
         self.equation_refs = []
@@ -321,13 +342,16 @@ class ManuscriptHTML(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        classes = set(attributes.get('class', '').split())
         if attributes.get('id'):
             self.ids.append(attributes['id'])
-        if 'numbered-equation' in attributes.get('class', '').split():
+            if 'theorem-block' in classes and classes & {'theorem', 'proposition', 'lemma', 'corollary', 'definition'}:
+                self.comparison_labels.append(attributes['id'])
+        if 'numbered-equation' in classes:
             self.equations[attributes['id']] = attributes['data-equation-number']
         if tag == 'a' and attributes.get('href'):
             self.links.append((self.getpos(), self.get_starttag_text(), attributes['href']))
-            if 'equation-reference' in attributes.get('class', '').split():
+            if 'equation-reference' in classes:
                 self.pending_equation_ref = (self.getpos(), self.get_starttag_text(), attributes['href'])
 
     def handle_endtag(self, tag):
@@ -483,7 +507,7 @@ def build(root: Path, output: Path, check_only: bool = False, pdf: bool = False,
     # Generated output must never overlap authoring files or ancestors of the checkout.
     if output == root or output in root.parents or any(
         output == source or output.is_relative_to(source) or source.is_relative_to(output)
-        for source in [root / name for name in ("volumes", "web", "scripts", "tex", "docs", "archive", ".git", ".venv", ".build")]
+        for source in [root / name for name in ("volumes", "web", "scripts", "tex", "docs", "lean", "archive", ".git", ".venv", ".build")]
     ):
         fail(str(output), "output must be separate from the source directories")
     if check_only and pdf:
@@ -495,6 +519,7 @@ def build(root: Path, output: Path, check_only: bool = False, pdf: bool = False,
     built = []
     for volume in series["volumes"]:
         outline, content, records = compile_book(root, volume, renderer)
+        reference_links(root, content["chapters"], None if check_only else output)
         entry = {**volume, "dataPath": "data/" + volume["id"], "pdfUrl": ""}
         if pdf and records and (not selected_volume or volume["id"] == selected_volume):
             source = print_source(root, outline, records, {r["id"]: source_directory(root / volume["path"], r) for r in records})

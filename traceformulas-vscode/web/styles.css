@@ -59,3 +59,45 @@ main{max-width:1600px;margin:auto;outline:none}.page{padding:47px 50px 60px;max-
 .section-nav-link.active{background:#dce6dc;color:var(--teal);font-weight:650;box-shadow:inset 2px 0 var(--teal)}
 .section-nav-number{min-width:23px;font-variant-numeric:tabular-nums;flex-shrink:0}
 @media(max-width:760px){.chapter-nav-toggle{flex-basis:36px;min-height:44px}.section-nav-link{min-height:36px;padding-top:8px;padding-bottom:8px}}
+
+/* Compare presents each prose claim beside a Lean match and related declarations. */
+.comparison-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:22px 24px;border-bottom:1px solid var(--line)}
+.comparison-heading h2{font-size:25px;padding:0;border:0;margin:5px 0 0}
+.comparison-downloads{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.comparison-downloads .source-link{margin:0;font-size:11px}
+.comparison-guidance{padding:14px 24px 0;color:var(--muted);font-size:12px;line-height:1.7}
+.comparison-pairs{padding:0 24px 20px}
+.comparison-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px;align-items:stretch}
+.statement-box{min-width:0;padding:17px;border:1px solid var(--line);border-radius:5px;background:#fffefa}
+.statement-box .eyebrow{display:block;margin-bottom:12px}
+.natural-statement{background:#fffefa}
+.lean-statement{background:#f1f3ec}
+.formal-reference-note{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.formal-reference-note a{text-decoration:underline;text-underline-offset:2px}
+.formal-reference-note+.lean-statement-name{margin-top:14px}
+.statement-box .prose{font-size:14px;line-height:1.7}
+.statement-box .prose .theorem-block{margin:.1em 0}
+.statement-box .prose .theorem-block>p{margin:0 0 10px}
+.statement-box .prose .theorem-block>p:last-child{margin-bottom:0}
+.statement-box .prose .math.display{margin:10px 0}
+.lean-statement-name{margin-bottom:8px;color:var(--teal);font-size:12px}
+.lean-statement-code{max-height:250px;margin:0;padding:13px;border:1px solid #e0e5d9;border-radius:3px;background:#fffefa;color:#293a35;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;font-size:11px;line-height:1.65}
+.statement-empty{padding:13px;border:1px dashed #d3d9cc;border-radius:3px;color:var(--muted);font-size:12px;line-height:1.65}
+.suggestion-note{margin-top:9px;color:#7b867b;font-size:10px;line-height:1.5}
+.related-declarations{margin-top:13px;border-top:1px solid #dfe4da;padding-top:9px}
+.related-declarations summary{cursor:pointer;color:var(--teal);font-size:11px;font-weight:600}
+.related-declaration-note{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.related-declaration-list{display:grid;gap:9px;margin-top:10px}
+.related-declaration{padding:10px;border:1px solid #e0e5d9;border-radius:3px;background:#fffefa;min-width:0}
+.related-declaration>p{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;font-size:11px}
+.related-declaration>p>span{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.related-declaration pre{max-height:160px;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;line-height:1.6}
+.comparison-notes{border-top:1px solid var(--line);padding:19px 24px;background:#f0f2e8}
+.comparison-notes>.eyebrow{margin-bottom:10px}
+.comparison-source{border-top:1px solid var(--line);padding:0 24px;background:#fbfbf5}
+.comparison-source summary{padding:13px 0;cursor:pointer;color:var(--teal);font-size:12px;font-weight:600}
+.comparison-source[open]{padding-bottom:18px}
+.comparison-source>.prose{max-height:70vh;overflow:auto;padding:0 14px;border-left:2px solid #d9e2d3}
+.comparison-source>.lean-source{max-height:70vh;border:1px solid var(--line);border-radius:3px}
+@media(max-width:900px){.comparison-pair{grid-template-columns:1fr}.comparison-heading{align-items:flex-start;flex-direction:column}.comparison-downloads{justify-content:flex-start}}
+@media(max-width:760px){.comparison-heading{padding:18px}.comparison-heading h2{font-size:23px}.comparison-guidance{padding:13px 18px 0;font-size:11px}.comparison-pairs{padding:0 18px 18px}.comparison-pair{gap:10px;margin-top:12px}.statement-box{padding:14px}.statement-box .prose{font-size:13px}.comparison-notes{padding:17px 18px}.comparison-source{padding:0 18px}}

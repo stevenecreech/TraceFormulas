@@ -1,0 +1,7 @@
+{
+  "finite-orthonormal-coefficients": "`finite_orthonormal_coefficients` gives the orthogonal remainder and its uniqueness. `uniqueness_of_coefficients` identifies each coefficient using the book’s linear-in-the-first-argument inner product, `TraceFormulas.bookInner`.",
+  "finite-spectral-kernel": "`TraceFormulas.spectralKernel` defines the finite sum from the eigenvalues and chosen representatives of the eigenvectors. `spectral_kernel_representation` identifies its integral against an input function with the operator output almost everywhere.",
+  "finite-kernel-trace-definition": "`TraceFormulas.finiteRankTrace` takes Mathlib’s `LinearMap.trace` on the range of the operator. `supporting_space_trace_independent` proves that any two finite-dimensional subspaces containing the range give the same trace.",
+  "finite-kernel-operator": "`TraceFormulas.finiteKernel` defines the matrix kernel and `TraceFormulas.finiteOperator` the associated bounded operator. `finite_kernel_representation_chosen_representatives` proves the integral formula almost everywhere for the chosen representatives.",
+  "finite-kernel-trace-identity": "`finite_kernel_trace_identity` equates the diagonal integral, the finite-rank trace, and the sum of the roots of the characteristic polynomial with multiplicity. For arbitrary representatives, `finite_kernel_diagonal_integrable_chosen_representatives` proves integrability and `trace_identity_chosen_representatives` gives the same trace."
+}

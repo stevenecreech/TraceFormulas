@@ -1,4 +1,4 @@
-This index collects the notation used in Chapters 0 and 1 and Appendix A, in manuscript order. Chapter entries come first, followed by appendix entries; related notation is grouped within that order. The links in the final column lead to the relevant definition or convention. Local meanings are recorded separately when the same letter serves different purposes.
+This index collects the notation used in Chapters 0 through 2 and Appendix A, in manuscript order. Chapter entries come first, followed by appendix entries; related notation is grouped within that order. The links in the final column lead to the relevant definition or convention. Local meanings are recorded separately when the same letter serves different purposes.
 
 \subsection*{Matrices and traces}\label{v1a-notation-matrices}
 
@@ -109,6 +109,21 @@ $\mu(\overline\Gamma\backslash\mathbb H)$ & Geometric hyperbolic area $\pi/3$. W
 $\Lambda$, $m$ & Finite-index subgroup of $\Gamma$; $m=2$ if $-I\in\Lambda$ and $m=1$ otherwise. Equivalently, $m=|\Lambda\cap Z|$ counts lifts in $\Lambda$ of each element of $\overline\Lambda$. Its matrix Haar covolume equals geometric area divided by $m$. & \hyperref[modular.central-covolumes]{1.8} \\
 \end{longtable}
 
+\subsection*{Fourier and Mellin analysis and unfolding}\label{v1a-notation-transforms}
+
+\begin{longtable}{p{0.22\linewidth}p{0.58\linewidth}p{0.08\linewidth}}
+\textbf{Symbol} & \textbf{Meaning and convention} & \textbf{See} \\ \hline
+$\mathbb T_h$, $e_n(x)$ & Circle of period $h>0$ with probability measure $dx/h$. Its character of index $n$ is $e(nx/h)$. & \hyperref[fourier.circle-coefficients]{2.1} \\
+$c_n(f)$, $S_N f$ & Fourier coefficient with negative exponent, and \hyperref[fourier.circle-mean-square]{symmetric partial sum} over $|n|\le N$. & \hyperref[fourier.circle-coefficients]{2.1} \\
+$\widehat f(\xi)$, $\mathcal S(\mathbb R)$ & Real-line Fourier transform with kernel $e(-x\xi)$ and Lebesgue measure $dx$. The \hyperref[fourier.schwartz]{Schwartz class} has rapid decay with all derivatives. & \hyperref[fourier.transform]{2.2} \\
+$P_h f$, $\Theta(t)$ & Periodization over $h\mathbb Z$ and the \hyperref[fourier.gaussian-poisson]{Gaussian theta sum} with summands $\exp(-\pi t m^2)$, $t>0$. & \hyperref[fourier.poisson]{2.2} \\
+$(\mathcal M f)(s)$, $dy/y$ & Mellin transform on the positive half-line with kernel $y^s=\exp(s\log y)$ and dilation-invariant measure. & \hyperref[mellin.transform]{2.3} \\
+$\Gamma(s)$, $\int_{(\sigma)}$ & Euler's Gamma function, defined here for $\operatorname{Re}s>0$. The \hyperref[mellin.inversion]{vertical contour integral} runs upwards on $\operatorname{Re}s=\sigma$. & \hyperref[mellin.gamma]{2.3} \\
+$D_H$, $P_H^\Gamma\phi$ & A \hyperref[unfolding.subgroup-domain]{fundamental domain for $H$} built from tiles $rD$, and the sum of $\phi(rx)$ over $Hr\in H\backslash\Gamma$ for a left action. & \hyperref[unfolding.periodization]{2.4} \\
+$E_\psi(z)$, $u_m(y)$ & Incomplete Eisenstein series of the compactly supported height seed $\psi$, and the \hyperref[unfolding.cusp-average]{horizontal Fourier coefficient} of a width-one test function at height $y$. & \hyperref[unfolding.incomplete-eisenstein]{2.4} \\
+$X_{\le T}$ & Part of the modular surface represented in the standard region at height at most $T$, with the induced hyperbolic area. & \hyperref[convergence.cusp-truncation]{2.5} \\
+\end{longtable}
+
 \subsection*{Measure theory and Haar measure in Appendix A}\label{v1a-notation-appendix-measures}
 
 \begin{longtable}{p{0.22\linewidth}p{0.58\linewidth}p{0.08\linewidth}}
@@ -117,4 +132,12 @@ $dx$, $dx\,dy$, $|A|$ & Lebesgue length, product Euclidean area, and the Lebesgu
 $f_*\nu$ & Pushforward measure: $(f_*\nu)(E)=\nu(f^{-1}(E))$. & \hyperref[measure.pushforward]{A.1} \\
 $C_c(L)$ & Real-valued continuous functions of compact support on the locally compact group $L$ in the Haar proofs. & \hyperref[measure.compact-support-functions]{A.2} \\
 $\nu^{\mathrm{inv}}$ & Inverse measure $\nu^{\mathrm{inv}}(E)=\nu(E^{-1})$; inversion exchanges left and right Haar measures. & \hyperref[measure.haar-inversion]{A.2} \\
+\end{longtable}
+
+\subsection*{Fourier approximation in Appendix A}\label{v1a-notation-appendix-fourier}
+
+\begin{longtable}{p{0.22\linewidth}p{0.58\linewidth}p{0.08\linewidth}}
+\textbf{Symbol} & \textbf{Meaning and convention} & \textbf{See} \\ \hline
+$K_N(t)$ & Fejér kernel of period $h$. Its mass for $dt/h$ is one and its Fourier weights are $1-|n|/N$ for $|n|<N$. & \hyperref[eq:fejer-kernel]{A.3} \\
+$k_\varepsilon(v)$ & Gaussian approximate identity $\varepsilon^{-1}\exp(-\pi v^2/\varepsilon^2)$ for Lebesgue measure on the line. & \hyperref[analysis.gaussian-inversion]{A.3} \\
 \end{longtable}

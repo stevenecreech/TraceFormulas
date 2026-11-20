@@ -5,9 +5,20 @@
     "declarations": [
       "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_positive_on_open",
       "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_inverse",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_inverse_of_right",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_translation_continuity",
       "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_unique_scale",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_right_unique_scale",
       "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_right_translate_scale",
-      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_right_translate_apply"
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_right_translate_apply",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_modular_function",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_modular_set",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_modular_integral",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_modular_lintegral",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_unimodular",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_right_invariant_of_one",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_compact_normalization",
+      "TraceFormulas.Volume01.A.Appendices.A.Section02.haar_abelian"
     ]
   }
 }

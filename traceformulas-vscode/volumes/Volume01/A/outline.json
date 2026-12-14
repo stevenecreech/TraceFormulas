@@ -136,19 +136,23 @@
       "id": "v1a-ch02",
       "number": 2,
       "title": "Fourier Analysis, Mellin Transforms, and Unfolding",
-      "description": "Develop the Fourier and Mellin analysis used later, with a proved unfolding lemma. Explain left and right cosets, quotient measures, and exactly when sums, integrals, derivatives, and limits can be interchanged. Give examples before asking students to apply the general statements.",
+      "description": "From periodic functions, Poisson summation and Mellin inversion, identify the common Fourier transform on abelian groups. Use cosets to unfold integrals and bound the errors from truncating them.",
       "sections": [
         {
           "id": "v1a-ch02-s1",
-          "title": "Fourier series and coefficient extraction"
+          "title": "Periodic functions and Fourier coefficients"
         },
         {
           "id": "v1a-ch02-s2",
-          "title": "Fourier transforms and Poisson summation"
+          "title": "The Fourier transform on the line and Poisson summation"
         },
         {
           "id": "v1a-ch02-s3",
-          "title": "Gamma integrals and Mellin inversion"
+          "title": "The Mellin transform and the Gamma function"
+        },
+        {
+          "id": "v1a-ch02-s6",
+          "title": "Fourier transforms on abelian groups"
         },
         {
           "id": "v1a-ch02-s4",

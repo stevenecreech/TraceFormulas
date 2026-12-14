@@ -87,7 +87,7 @@ class GuardTests(unittest.TestCase):
             def run(argv, *, cwd, stdout, stderr):
                 runs.append(argv)
                 self.assertEqual(cwd, root)
-                expected_gate = 'lean/Audit.lean' if chapter == 0 else 'lean/AuditChapter01.lean'
+                expected_gate = 'lean/Audit.lean' if chapter == 0 else f'lean/AuditChapter{chapter:02}.lean'
                 if argv[-1] == expected_gate:
                     stdout.write('AXIOM_AUDIT_JSON ' + json.dumps({
                         'declaration': 'TraceFormulas.checked', 'axioms': ['propext']}) + '\n')
@@ -137,6 +137,14 @@ class GuardTests(unittest.TestCase):
         result, record, runs, _ = self.run_runner(chapter=1, unaudited_section=5)
         self.assertEqual((result, record['status'], runs), (1, 'failed', 2))
         self.assertIn('Section 5 metadata has empty or unaudited declarations', record['error'])
+
+    def test_chapter_two_audits_the_circle_companion(self):
+        result, record, runs, _ = self.run_runner(chapter=2)
+        self.assertEqual((result, record['status'], runs), (0, 'passed', 2))
+        self.assertIn('Section 2.1', record['scope'])
+        result, record, runs, _ = self.run_runner(chapter=2, unaudited_section=1)
+        self.assertEqual((result, record['status'], runs), (1, 'failed', 2))
+        self.assertIn('Section 1 metadata has empty or unaudited declarations', record['error'])
 
     def test_chapter_one_requires_section_six_audit(self):
         result, record, runs, _ = self.run_runner(chapter=1, unaudited_section=6)

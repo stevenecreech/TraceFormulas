@@ -1,0 +1,4 @@
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_finite_polynomial","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_single_mode","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_interval_formula","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_CHECKED 3

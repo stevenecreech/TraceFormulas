@@ -1,4 +1,4 @@
-We prove the uniqueness and translation properties used in the chapter's definition of Haar measure. Throughout this section, $L$ is a locally compact Hausdorff topological group with a countable base, and $e$ is its identity. A left Haar measure is a nonzero Radon measure $\nu$ such that $\nu(hE)=\nu(E)$ for every $h\in L$ and Borel set $E$; a right Haar measure satisfies $\nu(Eh)=\nu(E)$. This repeats the hypotheses so that the proofs below are independent of the construction on $\operatorname{SL}_2(\mathbb R)$.
+A left Haar measure is fixed by left translations. We prove that it is unique up to a positive constant, then determine the factor by which right translations change it. Throughout this section, $L$ is a locally compact Hausdorff topological group with a countable base, and $e$ is its identity. A left Haar measure is a nonzero Radon measure $\nu$ such that $\nu(hE)=\nu(E)$ for every $h\in L$ and Borel set $E$; a right Haar measure satisfies $\nu(Eh)=\nu(E)$. These hypotheses apply throughout; the proofs do not depend on the particular construction on $\operatorname{SL}_2(\mathbb R)$.
 
 The countability assumption makes every Radon measure here $\sigma$-finite. Indeed, local compactness gives a cover by open sets with compact closure; a countable base gives a countable subcover, and each member has finite measure. We may therefore apply the usual Fubini and Tonelli theorems. No general existence theorem is needed in these arguments: whenever a Haar measure is used, its existence is a hypothesis. In the chapter the required measures are constructed explicitly.
 
@@ -63,7 +63,9 @@ If $\mu$ and $\nu$ are left Haar measures on $L$, there is a unique constant $c>
 \end{theorem}
 
 \begin{proof}
-We first compare integrals of functions in $C_c(L)$. Choose a nonnegative $f_0\in C_c(L)$ with $\int_L f_0\,d\nu=1$, and put $c=\int_L f_0\,d\mu>0$. Such a function exists by the compact-support separation lemma and the \hyperref[measure.haar-positive-open]{positive-open-set lemma}.
+We first compare the two measures on continuous functions with compact support, then use regularity to pass to Borel sets. The comparison averages small right translations of a function; continuity makes this average close to its original integral.
+
+To fix the proportionality constant, choose a nonnegative $f_0\in C_c(L)$ with $\int_L f_0\,d\nu=1$, and put $c=\int_L f_0\,d\mu>0$. Such a function exists by the compact-support separation lemma and the \hyperref[measure.haar-positive-open]{positive-open-set lemma}.
 
 Let $f\in C_c(L)$ and let $\varepsilon>0$. By \hyperref[measure.haar-translation-continuity]{continuity under right translation}, there is a neighborhood $U$ of $e$ such that, for every $z\in U$,
 \[
@@ -71,7 +73,7 @@ Let $f\in C_c(L)$ and let $\varepsilon>0$. By \hyperref[measure.haar-translation
  \qquad
  \left|\int_L f_0(xz)\,d\mu(x)-c\right|<\varepsilon.
 \]
-Choose a nonnegative $\phi\in C_c(L)$ supported in $U$ and normalized by $\int_L\phi\,d\nu=1$. Set $a_\phi=\int_L\phi(x^{-1})\,d\mu(x)$.
+Choose a nonnegative $\phi\in C_c(L)$ supported in $U$ and normalized by $\int_L\phi\,d\nu=1$. Set $a_\phi=\int_L\phi(x^{-1})\,d\mu(x)$. This scalar compares integration against $\mu$ with the chosen normalization of $\phi$ against $\nu$.
 
 We now compare two orders of integration. For every fixed $y$, the substitution $x=yt$, using left invariance of $\mu$, gives
 \[
@@ -92,7 +94,7 @@ Since $\phi$ is supported in $U$ and has $\nu$-integral one, the integral compar
 \[
  \left|a_\phi\int_L f\,d\nu-\int_L f\,d\mu\right|\leq\varepsilon.
 \]
-Applying the same identity to $f_0$ gives $|a_\phi-c|\leq\varepsilon$. Combining these two estimates gives
+The same identity with $f=f_0$, using $\int_L f_0\,d\nu=1$ and $\int_L f_0\,d\mu=c$, gives $|a_\phi-c|\leq\varepsilon$. Combining these two estimates gives
 \[
  \left|\int_L f\,d\mu-c\int_L f\,d\nu\right|
  \leq\varepsilon\left(1+\left|\int_L f\,d\nu\right|\right).
@@ -104,7 +106,7 @@ It remains to pass from functions to Borel sets. If $K\subset E\subset U$ with $
  \mu(K)\leq\int_L f\,d\mu
  =c\int_L f\,d\nu\leq c\nu(U).
 \]
-Inner regularity of $\mu$ and outer regularity of $\nu$ give $\mu(E)\leq c\nu(E)$. Interchanging the two measures gives the reverse inequality. Thus $\mu=c\nu$. The normalization of $f_0$ determines $c$, proving uniqueness. Finally, applying the \hyperref[measure.haar-inversion]{inversion proposition} reduces the right Haar case to the left Haar case.
+For a fixed open $U\supset E$, take the supremum over compact $K\subset E$ to obtain $\mu(E)\leq c\nu(U)$ by inner regularity. Taking the infimum over such $U$ gives $\mu(E)\leq c\nu(E)$ by outer regularity. Interchanging the two measures gives the reverse inequality. Thus $\mu=c\nu$. The normalization of $f_0$ determines $c$, proving uniqueness. Finally, applying the \hyperref[measure.haar-inversion]{inversion proposition} reduces the right Haar case to the left Haar case.
 \end{proof}
 
 \begin{proposition}[The factor for right translations]\label{measure.haar-modular-function}
@@ -122,7 +124,7 @@ for all Borel $E\subset L$ and $h\in L$. It is independent of the choice of left
 \begin{proof}
 For a fixed $h$, the measure $E\mapsto\nu(Eh)$ is the pushforward of $\nu$ by $x\mapsto xh^{-1}$. It is a nonzero Radon measure. It is also left invariant, since $\nu(gEh)=\nu(Eh)$. By \hyperref[measure.haar-uniqueness]{Haar uniqueness}, it is $\Delta_L(h)\nu$ for a unique $\Delta_L(h)>0$. Replacing $\nu$ by a positive multiple leaves this factor unchanged; uniqueness of Haar measure therefore makes it independent of the chosen left Haar measure.
 
-Choose a Borel set $E$ with $0<\nu(E)<\infty$. Applying the right-translation formula \eqref{eq:haar-modular-set-law} twice gives
+We next prove the homomorphism law. Choose a Borel set $E$ with $0<\nu(E)<\infty$, which exists by nonzeroness and inner regularity. Applying the right-translation formula \eqref{eq:haar-modular-set-law} twice gives
 \[
  \Delta_L(hk)\nu(E)=\nu((Eh)k)
  =\Delta_L(k)\Delta_L(h)\nu(E).
@@ -134,7 +136,9 @@ To prove continuity, choose a nonzero nonnegative $f\in C_c(L)$. The pushforward
  \Delta_L(h)=
  \frac{\int_L f(xh^{-1})\,d\nu(x)}{\int_L f(x)\,d\nu(x)}.
 \]
-The denominator is finite and positive, and the numerator is continuous by \hyperref[measure.haar-translation-continuity]{continuity under right translation} and continuity of inversion. Finally, integrating against the pushforward by $x\mapsto xh$ gives the integral transformation law \eqref{eq:haar-right-translation-integral}; the factor is $\Delta_L(h^{-1})=\Delta_L(h)^{-1}$.
+The denominator is finite and positive, and the numerator is continuous by \hyperref[measure.haar-translation-continuity]{continuity under right translation} and continuity of inversion.
+
+Finally, the integral transformation law uses a preimage rather than an image of a set. The preimage of $E$ under $x\mapsto xh$ is $Eh^{-1}$, whose measure is $\Delta_L(h^{-1})\nu(E)$. Thus the pushforward by this map is $\Delta_L(h)^{-1}\nu$. Integrating against it gives the right-translation integral formula \eqref{eq:haar-right-translation-integral}, including its reciprocal factor.
 \end{proof}
 
 \begin{corollary}[Unimodularity]\label{measure.haar-unimodular}

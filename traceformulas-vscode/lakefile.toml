@@ -30,6 +30,7 @@ roots = [
   "Volume01.A.chapters.Chapter01.sections.Section06.Formalization",
   "Volume01.A.chapters.Chapter01.sections.Section07.Formalization",
   "Volume01.A.chapters.Chapter01.sections.Section08.Formalization",
+  "Volume01.A.chapters.Chapter02.sections.Section01.Formalization",
   "Volume01.A.appendices.A.sections.Section01.Formalization",
   "Volume01.A.appendices.A.sections.Section02.Formalization"
 ]

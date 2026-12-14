@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-02",
+  "scope": "Preliminary editorial revision of Chapter 2 (introduction and six sections) and Appendix A (introduction and three sections)",
+  "guidance": "Root AGENTS.md, including Steven’s editorial decisions from Chapters 0 and 1",
+  "changes": [
+    "Replace remaining question-based openings with the purpose of the calculation.",
+    "Announce the density/projection, convergence/differentiability, and measure/comparison stages of longer proofs.",
+    "Show the coefficient calculation in Poisson summation, the Mellin frequency substitution, the circle-character translation, and the inner integral in cusp unfolding.",
+    "Display the parameter difference quotient and quantitative cutoff bound.",
+    "Explain the two regularity steps in Haar uniqueness and the preimage responsible for the reciprocal modular factor.",
+    "Display the Fejer error before estimating it and the full Gaussian-regularized Fourier inversion calculation."
+  ],
+  "preserved": [
+    "Theorem hypotheses, conclusions, proof methods and reading order",
+    "All semantic labels and their order",
+    "Coefficients a_n(f) and frequency cutoffs f_N^{cut}",
+    "Concise, explicitly cited Borel uniqueness theorem in Appendix A.1; no restored measure uniqueness digression",
+    "Existing user deletions, including the geometric-series example"
+  ],
+  "checks": {
+    "combined_pdf_website_build": "passed",
+    "tex_log": "no warnings, errors, overfull or underfull boxes",
+    "semantic_labels": "unchanged sequences in every edited file",
+    "browser": "passed: desktop/mobile, MathJax, navigation, cross-chapter links, source/PDF downloads and subdirectory hosting; no page errors",
+    "visual_pdf_printed_pages": [
+      64,
+      65,
+      121,
+      122
+    ],
+    "git_diff_check": "passed",
+    "unit_suite": "not rerun: manuscript-only revision"
+  },
+  "formalization": {
+    "scope": "No mathematical statement or proof method changed in this pass; companion Lean, Compare and metadata files are byte-identical to their versions at the start of this round. Existing partial coverage and documented gaps remain.",
+    "new_lean_build_or_axiom_audit": "not run for this prose-only revision",
+    "human_correspondence_review": "pending; this record does not approve correspondence for the revised manuscript"
+  },
+  "source_sha256": {
+    "volumes/Volume01/A/chapters/Chapter02/intro.tex": {
+      "before": "1fdc9bda855a4b851a5eea1d42acf059312995f839e5cf6695e82a5a1a47f272",
+      "after": "6bb278164ab2cb067471250ada560e4dd19ab9a459d935a2f40069767951991f"
+    },
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section02/text.tex": {
+      "before": "f53c56e0b158b3aa8757025f7464931c8ab63b2a7cc32027198bcce20388e7c5",
+      "after": "21ed50655e6baa780348738cea68bedfe9a478f3a86c72133114758e1a43e6db"
+    },
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section05/text.tex": {
+      "before": "56709e3fb68bbc1739f81d9bcf3cf6a33043062ef7be09a8c4591d1d0d7245c8",
+      "after": "5b70d1a8b83ffa7cd8d101367a540f0c95cd616e5e09533c944d78c404b0a5f0"
+    },
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section04/text.tex": {
+      "before": "99aa9b3a1253ed0910ba57c5c52998558e9e693db6ce05e159c57cf04bc44948",
+      "after": "7bd5a82baa397d109432815063f63602e4facd15e085b552d7d032c3f39ddb1c"
+    },
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section03/text.tex": {
+      "before": "88afe5a7e52a1b03b6efaee220f0bfc1c3b41c3efa8944c09f900c260eb6bf83",
+      "after": "937c33f5c2ac70db6240b7a348c3bcaf03614c1ffaf9456e6ab38876daa854fa"
+    },
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section06/text.tex": {
+      "before": "89a8826f3efd0d67baa98f3613b03a5d5c777c0c2689619fd1ff46b1ebe03dac",
+      "after": "98fa23c3f85faa00b864fc0ce428ad4f82cf3a228b92fd64d047b026225b5850"
+    },
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/text.tex": {
+      "before": "dbb36c23c257ebd44cd69c97980d2b404ae115395168c0aaed4299831dcda3b0",
+      "after": "1a0d9410b2fea0d002454ce46bf75dd99a7a905607387efe867e03f55ce2035f"
+    },
+    "volumes/Volume01/A/appendices/A/intro.tex": {
+      "before": "e891436e0627f67090a06602b44a7378da230554cccccc9249716f34fc344c75",
+      "after": "e726a8b56a84849bee78cab785969c6d6cc7c7c7fbbd3e4973292a2c6010bbc2"
+    },
+    "volumes/Volume01/A/appendices/A/sections/Section02/text.tex": {
+      "before": "b94d7048376c2d7264b945133fcbd35ff1c4af5216317f5ab87e01e787722a3d",
+      "after": "db6a3ce91cba85f8c0b193ead30c0c5ff4e7cd954f4340004d5939ed896caf4c"
+    },
+    "volumes/Volume01/A/appendices/A/sections/Section03/text.tex": {
+      "before": "dd46f35fd46083f15418dd79b25f01be3c53c92a7d9ca3c33f7446048ca37d33",
+      "after": "9989530570350e76a6e6c5e79e86d684e86eca70f4b68570e6c798c3baafcc01"
+    },
+    "volumes/Volume01/A/appendices/A/sections/Section01/text.tex": {
+      "before": "c78f255ff16e89038be31ce27cfb955833aac5ddc873f420944c8699a4033c03",
+      "after": "664ba25d8706837e3f1bee3241db9ba34c4614e5e7ca29bb0ed3f11f458c88e9"
+    }
+  },
+  "companion_sha256": {
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section02/compare-notes.json": "36f46d2dc5d53341074b3d2c48b1eb506e809a99d67e2438546fdd14b07b35e9",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section05/compare-notes.json": "9c6dbff0a49d1a7180c378dd671e0e944944b425c362ce965dc29625c9325441",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section04/compare-notes.json": "b1e21537b4cc4027f010b43f043f9bc656627033c8725beaf520617f5d45ecdb",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section03/compare-notes.json": "4cf461280b0ff90efc7f1fa82c0aceb5727a46ca2031751ea7b3c7dc7b8113c4",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section06/compare-notes.json": "ae10a6930b2a8199315dcd90fc48d39697d40f12dd83ac9937247b6e9bb9a9bc",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/compare.tex": "96d8897e3f071709fee52a9351f6cba013479fa57b2d7a07f42c151268e35247",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/Formalization.lean": "c641c2451ace977a782322bdc9c9412ca11c26e046c240fab6f05700f42ad3ad",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/compare-notes.json": "e8346fbde6e05b996ad3bef33b68250b531c36161b306538b389e33a701cee67",
+    "volumes/Volume01/A/appendices/A/sections/Section02/compare.tex": "db0d6f4014716f76490411a7f8c348c1666d1ea3dcd108ea13a07c3fa4c99cfd",
+    "volumes/Volume01/A/appendices/A/sections/Section02/Formalization.lean": "0e4feb684f7c4b83d152ec0f265af2f45f4c53bae02735c2f7bb4d8d53c7db7d",
+    "volumes/Volume01/A/appendices/A/sections/Section02/compare-notes.json": "a02f1bbd49363bbadb77b30ef973fb7da970cf4b786f0dc8df00ce3ce7dd7c32",
+    "volumes/Volume01/A/appendices/A/sections/Section03/compare-notes.json": "5b56b593fd42e400d42242663b6f86161314c23f31b7fd3df04e1cdb1c68b8fb",
+    "volumes/Volume01/A/appendices/A/sections/Section01/compare.tex": "118b0bd494aaf1e4856f5ce36cc3925e8d9eb2af345f5543c0f8cd70a5b07947",
+    "volumes/Volume01/A/appendices/A/sections/Section01/Formalization.lean": "e9d9ddbb4df51c1e0a5054f7094103c8c4f3ba86895a429dd4ea5d3c1c273ffd",
+    "volumes/Volume01/A/appendices/A/sections/Section01/compare-notes.json": "05496495547950e2d17998d996b18cb25738b79462a5e264ad94e4d03eeb088c"
+  },
+  "publication": "local edits only; not committed or pushed"
+}

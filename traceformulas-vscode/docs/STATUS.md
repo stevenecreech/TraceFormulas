@@ -1,6 +1,121 @@
 # Project status
 
-Status updated 2026-11-20. Both current Lean audit records are dated 2026-11-20. All statuses below describe observed work, rather than completion implied by the outline. Dated history records earlier checks separately.
+Status updated 2026-12-14. The dated entries identify the manuscript and Lean sources covered by each check.
+
+## Subgroup unfolding exposition — 2026-12-14
+
+The preliminary revision of Section 2.5 explains why the coset sum turns the modular fundamental region into the width-one strip. It displays the change of variables proving independence of the domain, the subgroup tiling identity, the reindexing of the periodization, and the absolute integrability bound. The cusp application now shows the bottom-row bounds and the matrix calculation determining a coset, the conjugation that selects a Fourier coefficient, and the two lifts that account for the possible factor of two. The PDF and website rebuilt with a clean TeX log, and existing statement numbers and generated links were checked. The corresponding Lean proofs remain open as recorded in Compare.
+
+Definition 2.5.1 now links to the closed-domain convention in Definition 1.6.4 and explains why a null boundary implies null intersections of distinct translates. The modular tiling gives the required example and the quotient integral agrees with Chapter 1. The rebuilt PDF and website links and statement numbers were checked.
+
+Definition 2.5.3 now introduces the coset sum without a separate operator symbol. The unfolding statement, test-function corollary, and cusp example display their sums explicitly. The notation index and Compare prose were synchronized. The PDF and website rebuilt, and the semantic labels and numbering were checked.
+
+The discussion after Definition 2.5.3 now distinguishes changing a coset representative by left multiplication from changing the input point and reindexing by right multiplication. It checks that reindexing respects the choice of representative and records the reversed order for right actions. The PDF and website rebuilt with a clean TeX log.
+
+## Group interpretation of the transforms — 2026-12-14
+
+Section 2.4 now opens with one sentence and displays the translation of the circle integral, the two coefficient calculations that classify circle characters, the removal of the real character’s value at one, and the logarithmic change of variables and conjugation that give the Mellin integral. The PDF and website rebuilt with a clean TeX log. The statement numbers and generated passages were checked.
+
+## Theta and completed zeta calculations — 2026-12-14
+
+Example 2.3.9 now shows the substitution from the theta height variable and both lines of Mellin inversion. Proposition 2.3.10 uses the entire completion ξ(s), expands the reciprocal substitution and the two elementary endpoint integrals, and shows how the factor s(s−1)/2 removes the poles. Both arguments stand on the preceding manuscript results. The notation index and Compare note were updated. The combined PDF and website build passed, and the retained result numbers were checked.
+
+The symmetry proof now displays the original split at one and the terms obtained by substituting theta reciprocity into the lower integral. It identifies the reflected exponent as part of the Mellin integral and explains when the completed function may be evaluated at the reflected argument. The PDF and website build passed and the result number was checked.
+
+## Fourier derivation of Mellin inversion — 2026-12-14
+
+Theorem 2.3.7 now displays the application of Fourier inversion to the logarithmic function, the frequency substitution and reversal of limits, and the passage from the real integral to the vertical contour. AGENTS.md records this as an editorial example for showing the algebra when applying a previous theorem. The combined PDF and website build passed with a clean TeX log. The theorem number and Fourier inversion link were checked.
+
+## Gamma recurrence proof — 2026-12-14
+
+Lemma 2.3.4 now displays integration by parts, including the derivative, the antiderivative, and both endpoint terms. The combined PDF and website build passed with a clean TeX log.
+
+## Mellin convergence proof — 2026-12-14
+
+Proposition 2.3.2 now displays the exponential majorants after substituting $y=\\exp(u)$ at each endpoint, explains the role of local integrability on the compact middle interval, and derives and bounds the complex difference quotient before applying dominated convergence. The PDF and website rebuilt with a clean TeX log, and the revised proof was checked in both outputs.
+
+Steven asked to simplify the expanded proof. The current version drops the named integration cutoffs, keeps $dy/y$ through the change of variables, and factors the exponential difference quotient to show where the logarithm comes from. The revised PDF and website build passed, and the result number was checked.
+
+The difference quotient now shows the chain rule in the real parameter, the endpoint evaluation, and the cancellation of the increment. The PDF and website rebuilt successfully.
+
+The proof now writes the full Mellin difference quotient as one integral and displays the limit that defines the complex derivative. The revised PDF and website build passed with a clean TeX log.
+
+## Mellin scaling — 2026-12-14
+
+The paragraph following Definition 2.3.1 now displays the multiplicative invariance of the measure and the resulting complex scaling factor. It also explains why the lines of absolute convergence are preserved. The PDF and website rebuilt with a clean TeX log, and the neighboring statement numbers were checked.
+
+## Mellin transforms of Fourier expansions — 2026-12-14
+
+Section 2.3 now opens with the Mellin transform and derives the Gamma factor times the Dirichlet series of positive Fourier coefficients, with absolute summability justifying termwise integration. The theta example moved from Section 2.4 to Section 2.3. It explains how square indices give zeta, retains Mellin inversion, and uses theta reciprocity to derive the continuation and symmetry of the completed zeta factor. The notation index and Compare references were updated. These manuscript arguments remain open in the Lean companion.
+
+The combined PDF and website build passed with a clean TeX log. The generated numbering, moved links, and new Mathlib declaration references were checked.
+
+## Theta reciprocity example — 2026-12-14
+
+Example 2.2.7 now ends with theta reciprocity. The trailing small-height estimate and modularity preview were removed from Section 2.2. The separate theta Mellin example remains in Section 2.4. The PDF and website rebuilt with a clean TeX log.
+
+## Poisson summation exposition — 2026-12-14
+
+Removed the circle convolution trace interpretation from Section 2.2 at Steven’s request and removed its references in Appendix I and the formalization notes. The classical corollary now leads directly into the Jacobi theta example. The PDF and website rebuilt with a clean TeX log. The retained result numbers and generated links were checked.
+
+## Circle trace calculation — 2026-12-14
+
+The trace interpretation of Poisson summation now derives the circle kernel from lattice displacements, computes its action on one Fourier mode, and applies the Chapter 0 finite-rank trace identity before passing to the absolutely summable limit. The combined PDF and website build passed with a clean TeX log. The generated links and numbering were checked. The trace calculation remains open in Lean.
+
+## Classical Poisson summation corollary — 2026-12-14
+
+The proof of Theorem 2.2.5 ends by displaying the full identity (2.2.2) after substituting the computed Fourier coefficients. Corollary 2.2.6 specializes Theorem 2.2.5 to shift zero and spacing one. The theta example now cites the corollary and is numbered 2.2.7. The PDF and website build passed with a clean TeX log, and their labels and numbering were checked. Compare records the corresponding Mathlib specialization.
+
+## Notation in Poisson summation — 2026-12-14
+
+Theorem 2.2.5, its proof, and the circle trace calculation now write the sum over translates explicitly. Appendix I uses the explicit kernel in its entry for the convolution operator. The combined PDF and website build passed with a clean TeX log, and the generated links and numbering were checked. This was a notation edit.
+
+## Fourier decay, the circle trace, and theta — 2026-12-14
+
+Lemma 2.2.3 now distinguishes differentiation in the frequency variable from integration by parts in the spatial variable and displays one step of each. The discussion after Theorem 2.2.5 computes the circle convolution trace from its Fourier eigenvalues and its kernel diagonal. Example 2.2.6 introduces the Jacobi theta series and previews weight $1/2$ on $\Gamma_0(4)$. Example 2.4.5 proves the Mellin identity with the completed zeta factor and its inversion on the half-plane of absolute convergence. The notation index and formalization notes record the new material.
+
+The combined PDF and website build passed with a clean TeX log. The changed passages and cross-links were checked in the generated website data, and PDF pages 68 and 73 were inspected. The new trace and theta calculations remain open in Lean.
+
+## Fejér approximation and density — 2026-12-02
+
+Theorem 2.1.4 now explains why Fejér approximation gives uniform density: each cutoff is a finite sum of modes, and each finite average is again a trigonometric polynomial. Appendix A.3 displays the weighted polynomial explicitly, explains its coefficients, distinguishes it from the kernel used to estimate its error, and states the resulting epsilon-approximation property. The averages and the individual cutoffs are distinguished. Existing statement numbers and semantic links are retained.
+
+The combined PDF/website build passed with a clean TeX log. Both generated website passages and the appendix hyperlink were checked, and PDF page 120 was visually inspected. The Compare note still distinguishes the library density result from the unformalized Fejér sequence and kernel argument. No Lean source changed or fresh Lean audit ran; human correspondence review remains pending. See the [source record](reviews/fejer-density-2026-12-02.json). Changes are local, not pushed.
+
+## Chapter 2 and Appendix A preliminary prose revision — 2026-12-02
+
+Revised the Chapter 2 introduction and all six sections, together with the Appendix A introduction and all three sections, using the expanded root AGENTS.md. Openings state the purpose of the calculation; longer proofs distinguish their main stages. The manuscript now displays the projection error identity, the Poisson coefficient calculation, the Mellin frequency substitution, the circle-character translation, the inner integral in cusp unfolding, and the dominated parameter difference quotient. Appendix A explains the regularity step in Haar uniqueness and the reciprocal modular factor, and expands the Fejér error estimate and Gaussian inversion calculation. The measure refresher remains concise, including its explicitly cited Borel uniqueness theorem. Steven's coefficient and cutoff notation, retained statements, proof methods, semantic labels and reading order are preserved.
+
+The combined PDF/website build and desktop/mobile browser checks passed; the final TeX log has no warnings or overfull/underfull boxes. PDF pages 64, 65, 121 and 122 were visually inspected. The generated and downloadable PDFs match. All companion Lean, Compare and metadata files are unchanged from the beginning of this editorial round; no new Lean audit or unit suite was run. Existing formalization gaps remain, and Steven's editorial and correspondence reviews are pending. The [revision record](reviews/chapter02-appendix-prose-2026-12-02.json) records the before/after manuscript hashes and unchanged companion versions. These edits are local and have not been committed or pushed.
+
+## Circle coefficients and cutoff notation — 2026-12-02
+
+Section 2.1 now motivates orthogonality by the cancellation of nonconstant integer modes around the circle and the surviving constant mode. Steven selected $a_n(f)$ for coefficients and $f_N^{\mathrm{cut}}(x)$ for symmetric frequency cutoffs. The given amplitudes in the extraction corollary are explicitly identified with the coefficient integrals; the finite-sum proof now uses the symmetric cutoff directly. The fixed-height geometric-series example was removed. Appendix A.3 uses the same notation and displays the full convolution calculation, including the substitution, reversed endpoints, exponential factor and periodicity. The later coefficient references in Sections 2.2 and 2.4, notation index, and Compare notes are synchronized.
+
+The combined PDF/website build passed with a clean TeX log, as did desktop/mobile browser checks. PDF pages 63 and 119 were visually inspected. The retained results have unchanged hypotheses and conclusions; the Lean implementation and configuration still match their November 22 audit hashes. The manuscript and comparison versions have changed, and the existing Fejér formalization gap remains explicit. No new Lean audit or unit suite was run for this prose round; human correspondence review remains pending. The [editing record](reviews/chapter02-circle-notation-2026-12-02.json) identifies the changed source versions. These changes are local and have not been pushed.
+
+## Editorial guidance from Chapters 0–1 — 2026-12-02
+
+Consolidated Steven's prior editorial decisions in the root [AGENTS.md](../../AGENTS.md). The guide now groups the existing workflow, source-layout, notation, and verification rules and adds explicit defaults for motivating definitions, announcing proof stages, showing key calculations and substitutions, explaining well-definedness, limiting unnecessary notation, tracking quotient normalizations, keeping appendices proportionate, and using figures to explain arguments. It preserves the distinction between core proofs and explicitly cited background results, and between machine verification and Steven's correspondence review. Current saved edits, stable labels, notation-index order, and statement-level Compare notes are addressed in the editing instructions.
+
+This is a documentation-only change. Existing Chapter 2 work was preserved; no manuscript, Lean source, or website implementation was changed. The guidance was reviewed against the conversation and existing instructions. No PDF, website, or Lean build was needed or run for this update.
+
+
+## Section 2.1 begins with coefficient extraction — 2026-11-22
+
+The [revised manuscript](../volumes/Volume01/A/chapters/Chapter02/sections/Section01/text.tex) opens with orthogonality of two exponentials integrated over one period. It identifies a function on the circle with its periodic lift in both directions. Given a series with arbitrary amplitudes, the new corollary recovers each amplitude by integrating a finite partial sum, then taking a uniform limit. The section next defines the Fourier series from the coefficient integrals and proves reconstruction in mean square and, for twice continuously differentiable functions, uniformly. The geometric-series example applies extraction at a fixed height. Appendix I links to the lift and the Fourier partial sums. The revised section text has SHA-256 `5d33692e471117e364983741276b17e16c51d33f0c2a325ee903fda62765fc1b`. Steven’s prose and correspondence reviews remain pending.
+
+The [updated Section 2.1 Lean audit](../lean/audits/chapter02-series-extraction-2026-11-22/record.json) covers five public theorems and four generated helpers, including the explicit orthogonality integral and recovery from a uniformly convergent series with arbitrary coefficients. The build passed on the pinned Lean and Mathlib versions. The axiom check found only `propext`, `Quot.sound` and `Classical.choice`. All 36 source hashes and both log hashes were rechecked. Compare records how uniform convergence on the quotient circle corresponds to convergence of periodic lifts on one period and how Lean uses continuity of the inner product.
+
+The combined website and PDF build passed with a clean TeX log. The PDF and website agree on all seven statement and example numbers and three equation numbers in Section 2.1. The two new Compare references link to the correct lines of the exported Lean source. The desktop/mobile browser checks passed, and the local preview serves the verified build.
+
+## Chapter 2 classical transforms and group interpretation — 2026-11-22
+
+Sections 2.1–2.3 develop periodic Fourier coefficients, real-line Fourier analysis and Poisson summation, then Mellin inversion and the Gamma integral. Section 2.1 uses $e(t)=\exp(2\pi it)$ and the explicit frequencies $n/h$ on $\mathbb R/h\mathbb Z$. The [new Section 2.4](../volumes/Volume01/A/chapters/Chapter02/sections/Section04/text.tex) identifies the characters and Haar measures in all three settings, including the weight and conjugation in the Mellin formula on a vertical line. General unfolding and its truncation examples retain their previous link destinations in Sections 2.5 and 2.6. Appendix I records the transform and measure conventions. The SHA-256 of the introduction and six section texts concatenated in reading order is `001233a6ed66b6607575d7de6396049f13c15a7d823d6c1687a1b9183890cb26`. All eight declarations linked by the four new Compare cards were checked against their pinned Mathlib source lines. All 40 pre-existing Chapter 2 manuscript labels keep their original website destinations. Steven’s editorial and correspondence reviews are pending.
+
+The [Section 2.1 Lean audit](../lean/audits/chapter02-circle-2026-11-22/record.json) covers the normalized interval formula, extraction of a single Fourier mode, and extraction from a finite trigonometric polynomial. All three proofs compiled on Lean 4.21.0-rc3, and their dependency closures use only `propext`, `Quot.sound` and `Classical.choice`. All 36 source hashes and both log hashes were rechecked. The remaining Chapter 2 statements have library references and open specialization or proof obligations as described in Compare. Earlier chapter audits refer to their dated project configurations.
+
+The combined PDF and website build and all 51 pipeline tests passed. The PDF and website agree on the chapter’s 11 equation numbers and 34 statement and example numbers. The TeX log is clean. The desktop/mobile browser checks passed, and the data served by the localhost preview matched the final build.
 
 ## Chapter 2 first prose draft — 2026-11-20
 
@@ -55,14 +170,14 @@ Validation: reran the exact Section 0.2 command successfully and compiled the Ch
 | Item | Observed state |
 |---|---|
 | Source layout | Volume catalog plus separate `volumes/VolumeNN/A`, `B`, `C`; LaTeX manuscript, adjacent Lean source, JSON media metadata |
-| Outline | 31 chapters (0–30), 159 sections, nine appendices (A–I); Chapter 1 now has eight sections, retaining all five previous section IDs with their topics |
+| Outline | 31 chapters (0–30), 160 sections, nine appendices (A–I); Chapter 1 now has eight sections, retaining all five previous section IDs with their topics |
 | Initial scaffold | The original 233 manuscript Markdown files were empty before the first writing session; its subsequent draft is now preserved in the migration archive |
-| Current manuscript | Chapter 0 has three sections; Section 0.2 follows Steven's eigenfunctions → coefficients → kernel → trace outline; Section 0.3 motivates relative and weighted measurements and works through one two-matrix example from all three viewpoints; the finite Fourier section is removed. Chapter 1 has eight drafted sections; Sections 1.1–1.7 have expanded proofs following Steven’s edits and partial Lean companions. Section 1.5 separates fixed-point classification, the three normal forms, and the three translation-length arguments, with paired vector diagrams. Section 1.6 now defines a closed fundamental domain, expands the row-operation proof, separates side pairings and tiling, and includes two vector figures; Section 1.7 proves the punctured-sphere topology after the cusp and stabilizers; Steven completed its prose review on November 11 with the requested width-one remark. Section 1.8 now begins with abstract Haar measure and derives hyperbolic area from the Iwasawa quotient; Appendix A.1 contains the measure refresher, a cited Borel-measure uniqueness theorem and the real-line lemma, and Appendix A.2 gives the general Haar proofs. Chapter 2 has five drafted sections and Appendix A.3 contains its supporting Fourier proofs |
-| Notation | Appendix I contains 88 entries for Chapters 0–2 and Appendices A.1–A.3, including the Fourier and Mellin transform conventions, subgroup periodization and cusp cutoffs; all entries link to their defining passages |
-| Lean | All three Chapter 0 companions and their shared library compile; their existing chapter-wide axiom audit covers 297 logical declarations. Chapter 1 Sections 1.1–1.8 and Appendices A.1–A.2 now have partial companions: the latest build and axiom audit passed for 305 logical declarations, including generated helpers. No admitted proofs or project axioms; documented Chapter 1 gaps and Steven's correspondence review remain open |
+| Current manuscript | Chapter 0 has three sections; Section 0.2 follows Steven's eigenfunctions → coefficients → kernel → trace outline; Section 0.3 motivates relative and weighted measurements and works through one two-matrix example from all three viewpoints; the finite Fourier section is removed. Chapter 1 has eight drafted sections; Sections 1.1–1.7 have expanded proofs following Steven’s edits and partial Lean companions. Section 1.5 separates fixed-point classification, the three normal forms, and the three translation-length arguments, with paired vector diagrams. Section 1.6 now defines a closed fundamental domain, expands the row-operation proof, separates side pairings and tiling, and includes two vector figures; Section 1.7 proves the punctured-sphere topology after the cusp and stabilizers; Steven completed its prose review on November 11 with the requested width-one remark. Section 1.8 now begins with abstract Haar measure and derives hyperbolic area from the Iwasawa quotient; Appendix A.1 contains the measure refresher, a cited Borel-measure uniqueness theorem and the real-line lemma, and Appendix A.2 gives the general Haar proofs. Chapter 2 has six drafted sections and Appendix A.3 contains its supporting Fourier proofs |
+| Notation | Appendix I contains 90 entries for Chapters 0–2 and Appendices A.1–A.3, including the Fourier and Mellin transform conventions, subgroup periodization and cusp cutoffs; all entries link to their defining passages |
+| Lean | All three Chapter 0 companions and their shared library compile; their existing chapter-wide axiom audit covers 297 logical declarations. Chapter 1 Sections 1.1–1.8 and Appendices A.1–A.2 now have partial companions: the latest build and axiom audit passed for 305 logical declarations, including generated helpers. The Section 2.1 audit covers five public circle Fourier theorems and four generated helpers. Chapter 1 and Chapter 2 have open formalization work, and Steven’s correspondence review is pending |
 | Mathlib | Exact revision `39d8416ae1e1083477f7546f1fd10e460ad37936` with Lean 4.21.0-rc3; all nine dependencies populated at their locked revisions and verified clean before and after the build and axiom audit; actual linear algebra, L²/L∞, integration, projection, and trace interfaces reused |
 | Lectures | Full Chapter 0 script requested by Steven on 2026-11-05: fifteen scenes, provisional 35–40 minutes, narration and animation directions; displayed in Watch; unreviewed draft, no recording; earlier Section 0.1 script archived |
-| Compare | 148 cards pair manuscript results and definitions with project or Mathlib references in Chapters 0–2 and Appendix A. The 27 new cards in Chapter 2 and Appendix A.3 cite the pinned library while the chapter-specific Lean work is pending |
+| Compare | 153 cards pair manuscript results and definitions with project or Mathlib references in Chapters 0–2 and Appendix A, including 29 in Chapter 2 and three in Appendix A.3 |
 | Bibliography | Source notes for the removed survey retained in the archived first draft and dated history; current finite-model arguments use the stated prerequisites; no complete theorem-level source audit or formal bibliography yet |
 | Website | Chapter 1 and Appendix A are published on GitHub Pages; the subsequent math-rendering and section-navigation update is documented above |
 | PDF | `dist/pdf/v1a.pdf` compiled from the same LaTeX introductions and sections; no TeX warnings or unresolved references reported |

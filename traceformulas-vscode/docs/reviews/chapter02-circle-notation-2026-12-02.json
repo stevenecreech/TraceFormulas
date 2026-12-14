@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-02",
+  "scope": "Section 2.1 and Appendix A.3 editorial round",
+  "notation": {
+    "coefficients": "a_n(f)",
+    "partial_sums": "f_N^{\\mathrm{cut}}(x)",
+    "decision": "Steven selected cutoff superscript explicitly"
+  },
+  "changes": [
+    "Motivate orthogonality by cancellation of nonconstant integer modes and the surviving constant mode, without an opening question.",
+    "Use a_n(f) and f_N^{cut} throughout Section 2.1 and Appendix A.3; synchronize Sections 2.2, 2.4, notation index and correspondence notes.",
+    "Remove geometric-series fixed-height example; no active references remain.",
+    "Display the coefficient-extraction estimate and the full Fejer single-mode convolution substitution, endpoints and periodicity argument."
+  ],
+  "checks": {
+    "combined_build": "passed",
+    "tex_log": "clean",
+    "browser": "passed",
+    "visual_pdf_pages": [
+      63,
+      119
+    ],
+    "git_diff_check": "passed",
+    "tests": "no unit suite rerun; prose and annotation edits only"
+  },
+  "formalization": {
+    "lean_source": "unchanged; current Lean source/configuration hashes agree with chapter02-series-extraction-2026-11-22 audit; prose and comparison hashes have changed",
+    "new_lean_audit": "not run",
+    "coverage": "coefficient extraction remains implemented; Fejer convolution and convergence still have the documented formalization gap",
+    "human_correspondence_review": "pending"
+  },
+  "source_sha256": {
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/text.tex": "dbb36c23c257ebd44cd69c97980d2b404ae115395168c0aaed4299831dcda3b0",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/Formalization.lean": "c641c2451ace977a782322bdc9c9412ca11c26e046c240fab6f05700f42ad3ad",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/compare.tex": "96d8897e3f071709fee52a9351f6cba013479fa57b2d7a07f42c151268e35247",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/compare-notes.json": "e8346fbde6e05b996ad3bef33b68250b531c36161b306538b389e33a701cee67",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section02/text.tex": "f53c56e0b158b3aa8757025f7464931c8ab63b2a7cc32027198bcce20388e7c5",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section04/text.tex": "99aa9b3a1253ed0910ba57c5c52998558e9e693db6ce05e159c57cf04bc44948",
+    "volumes/Volume01/A/appendices/A/sections/Section03/text.tex": "dd46f35fd46083f15418dd79b25f01be3c53c92a7d9ca3c33f7446048ca37d33",
+    "volumes/Volume01/A/appendices/A/sections/Section03/compare-notes.json": "5b56b593fd42e400d42242663b6f86161314c23f31b7fd3df04e1cdb1c68b8fb",
+    "volumes/Volume01/A/appendices/I/intro.tex": "3f073bb32a51aae799c235f2c6dcf6085e68468c29524e14dbc737c6a7a17faa"
+  },
+  "publication": "local edits only; not committed or pushed"
+}

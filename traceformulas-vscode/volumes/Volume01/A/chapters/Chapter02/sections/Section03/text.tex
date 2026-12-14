@@ -1,16 +1,24 @@
-Consider the holomorphic exponential $\exp(2\pi i n z)$ on the upper half-plane, with $z=x+iy$ and $n$ a positive integer. At each height $y$ it has a single Fourier mode, since $\exp(2\pi i n z)=e(nx)\exp(-2\pi n y)$. Integrating in $x$ over one period against $e(-nx)$ extracts its coefficient. How does the frequency enter an integral in $y$? The profiles $y\mapsto\exp(-2\pi n y)$ are dilations of a single function. The Mellin transform turns each dilation into a complex power of its scale.
+The Mellin transform converts a change of scale on the positive half-line into multiplication by a complex power.
 
 \begin{definition}[Mellin transform]\label{mellin.transform}
 For $y>0$ and $s=\sigma+it$ with $\sigma,t\in\mathbb R$, set $y^s=\exp(s\log y)$ using the real logarithm. Let $f:(0,\infty)\to\mathbb C$ be measurable. Its Mellin transform on the line $\operatorname{Re}s=\sigma$ is
 \[
- (\mathcal M f)(s)=\int_0^\infty f(y)y^s\,\frac{dy}{y},
+ (\mathcal M f)(s)=\int_0^\infty f(y)y^{s-1}\,dy,
  \qquad
  \int_0^\infty |f(y)|y^\sigma\,\frac{dy}{y}<\infty .
 \]
-Here $dy$ is Lebesgue measure. The measure $dy/y$ is invariant under positive dilations, since $d(ay)/(ay)=dy/y$ for $a>0$.
+Here $dy$ is Lebesgue measure. The same integrand can be written as $f(y)y^s\,dy/y$, a useful form for a change of scale.
 \end{definition}
 
-For example, replacing $f(y)$ by $f(ay)$ preserves absolute convergence on the line. With $v=ay$, the new transform is $a^{-s}(\mathcal M f)(s)$. To find the allowable lines for a given $f$, one estimates its two ends separately.
+The measure $dy/y$ is invariant under multiplication by any $a>0$: if $v=ay$, then $dv/v=dy/y$. In the Mellin integral, the weight becomes $y^s=(v/a)^s=a^{-s}v^s$. Hence
+\[
+ \int_0^\infty f(ay)y^s\,\frac{dy}{y}
+ =\int_0^\infty f(v)(v/a)^s\,\frac{dv}{v}
+ =a^{-s}(\mathcal M f)(s).
+\]
+So scaling the argument of $f$ multiplies its transform by $a^{-s}$. Applying the same substitution to the absolute integral gives the positive factor $a^{-\sigma}$, where $\sigma=\operatorname{Re}s$. Thus scaling preserves the lines of absolute convergence.
+
+To find those lines for a given $f$, we estimate its size near zero and infinity separately.
 
 \begin{proposition}[A strip of absolute convergence]\label{mellin.convergence-strip}
 Let $a<b$ be real and let $f:(0,\infty)\to\mathbb C$ be locally integrable. Suppose that $f(y)=O(y^{-a})$ as $y\to0^+$ and $f(y)=O(y^{-b})$ as $y\to\infty$. The Mellin integral converges absolutely for $a<\operatorname{Re}s<b$ and defines a holomorphic function there, with derivative
@@ -20,11 +28,35 @@ Let $a<b$ be real and let $f:(0,\infty)\to\mathbb C$ be locally integrable. Supp
 \end{proposition}
 
 \begin{proof}
-Fix $s_0$ in the strip and choose $c,d$ with $a<c<\operatorname{Re}s_0<d<b$. For $c\leq\operatorname{Re}s\leq d$, the absolute integrand with respect to $dy$ is bounded near zero by a constant times $y^{c-a-1}$ and near infinity by a constant times $y^{d-b-1}$. Both powers are integrable at the indicated ends. They remain integrable after multiplication by $|\log y|$, as the substitution $y=\exp(u)$ gives exponential decay in $|u|$ times $|u|$. On a compact interval inside $(0,\infty)$, the powers and logarithm are bounded and $|f|$ is integrable. For complex $h\ne0$ sufficiently small,
+Fix $s_0$ in the strip and choose $c,d$ with $a<c<\operatorname{Re}s_0<d<b$. In the Mellin integral, keep $dy/y$ as the measure. For $c\le\operatorname{Re}s\le d$, the absolute value of the integrand against that measure is $|f(y)|y^{\operatorname{Re}s}$. Near zero it is bounded by a constant times $y^{-a}y^c=y^{c-a}$, since $y<1$ gives $y^{\operatorname{Re}s}\le y^c$. Near infinity the bound is a constant times $y^{-b}y^d=y^{d-b}$, since $y>1$ gives $y^{\operatorname{Re}s}\le y^d$.
+
+Now put $y=e^u$. Then $dy/y=du$, and those two powers become $e^{(c-a)u}$ and $e^{(d-b)u}$. The first decays as $u\to-\infty$ because $c-a>0$. The second decays as $u\to+\infty$ because $d-b<0$. Both are integrable even with an extra factor $|\log y|=|u|$. On the compact interval between the two ends, $y^{\operatorname{Re}s-1}$ and its product with $|\log y|$ are bounded. With respect to $dy$, both integrands there are bounded by a constant times $|f(y)|$, which is locally integrable.
+
+The extra logarithm enters when we factor the difference quotient:
 \[
- \frac{y^{s_0+h}-y^{s_0}}{h}=\log y\int_0^1 y^{s_0+vh}\,dv .
+ \frac{y^{s_0+h}-y^{s_0}}{h}
+ =y^{s_0}\frac{e^{h\log y}-1}{h}
+ =\log y\int_0^1 y^{s_0+vh}\,dv .
 \]
-The logarithmic majorant therefore bounds the difference quotient times $|f(y)|/y$. Dominated convergence gives the stated complex derivative at $s_0$. This holds throughout the strip.
+For the last equality, hold $y>0$ and $h\ne0$ fixed and let the real variable $v$ run from $0$ to $1$. The chain rule gives $\frac{d}{dv}e^{vh\log y}=h\log y\,e^{vh\log y}$. By the fundamental theorem of calculus,
+\[
+ e^{h\log y}-1
+ =\bigl[e^{vh\log y}\bigr]_{v=0}^{v=1}
+ =h\log y\int_0^1 e^{vh\log y}\,dv .
+\]
+Multiplying by $y^{s_0}/h$ cancels $h$ and changes the exponential inside the integral to $y^{s_0}e^{vh\log y}=y^{s_0+vh}$.
+
+To connect this calculation with the derivative of the transform, write the difference quotient of the two Mellin integrals. Both converge absolutely for small $h$, so linearity gives
+\[
+ \frac{(\mathcal M f)(s_0+h)-(\mathcal M f)(s_0)}{h}
+ =\int_0^\infty f(y)\frac{y^{s_0+h}-y^{s_0}}{h}\,\frac{dy}{y}.
+\]
+For each fixed $y$, the quotient inside the integral tends to $y^{s_0}\log y$ by the calculation above. For small $h$, the real parts of $s_0+vh$ lie between $c$ and $d$ for every $0\le v\le1$. Thus $f(y)$ times that quotient is bounded by the integrable estimates with $|\log y|$ already established, uniformly in $h$. Dominated convergence lets us take the limit inside the integral and obtain
+\[
+ \lim_{h\to0}\frac{(\mathcal M f)(s_0+h)-(\mathcal M f)(s_0)}{h}
+ =\int_0^\infty f(y)y^{s_0}\log y\,\frac{dy}{y}.
+\]
+The limit on the left is the complex derivative $(\mathcal M f)'(s_0)$. Since $s_0$ was arbitrary, the transform is holomorphic throughout the strip.
 \end{proof}
 
 \begin{definition}[Euler's Gamma integral]\label{mellin.gamma}
@@ -40,7 +72,19 @@ For $\operatorname{Re}s>0$, one has $\Gamma(s+1)=s\Gamma(s)$ and $\Gamma(1)=1$.
 \end{lemma}
 
 \begin{proof}
-At $s=1$ the Euler integral \eqref{eq:mellin-gamma-integral} is the integral of $\exp(-y)\,dy$ from zero to infinity. For the recurrence, integrate $y^s\exp(-y)\,dy$ by parts on $[\varepsilon,R]$. The boundary term $-y^s\exp(-y)$ tends to zero at both ends because $\operatorname{Re}s>0$. The remaining integral tends to $s\Gamma(s)$ by absolute convergence.
+At $s=1$ the Euler integral \eqref{eq:mellin-gamma-integral} gives $\Gamma(1)=\int_0^\infty e^{-y}\,dy=1$.
+
+For the recurrence, the integrand for $\Gamma(s+1)$ is $y^{s+1}e^{-y}\,dy/y=y^s e^{-y}\,dy$. On $[\varepsilon,R]$, differentiate $y^s=e^{s\log y}$ to get $s y^{s-1}$ and use $-e^{-y}$ as the antiderivative of $e^{-y}$. Integration by parts gives
+\[
+ \begin{aligned}
+ \int_\varepsilon^R y^s e^{-y}\,dy
+ &=\bigl[-y^s e^{-y}\bigr]_\varepsilon^R
+   -\int_\varepsilon^R (-e^{-y})s y^{s-1}\,dy\\
+ &=-R^s e^{-R}+\varepsilon^s e^{-\varepsilon}
+   +s\int_\varepsilon^R y^{s-1}e^{-y}\,dy .
+ \end{aligned}
+\]
+As $\varepsilon\downarrow0$, the lower endpoint term vanishes because $|\varepsilon^s|=\varepsilon^{\operatorname{Re}s}$ and $\operatorname{Re}s>0$. As $R\to\infty$, the upper endpoint term vanishes because $e^{-R}$ decays faster than $R^{\operatorname{Re}s}$ grows. The two integrals converge absolutely to $\Gamma(s+1)$ and $\Gamma(s)$, respectively, by the Euler integral \eqref{eq:mellin-gamma-integral}. This gives $\Gamma(s+1)=s\Gamma(s)$.
 \end{proof}
 
 \begin{example}[The height profile of a Fourier mode]\label{mellin.fourier-mode}
@@ -53,11 +97,39 @@ Let $h>0$ be a period and $n$ a positive integer. The exponential $\exp(2\pi i n
 The width-one case contributes $(2\pi)^{-s}\Gamma(s)$ times $n^{-s}$. For the constant function $1$, the absolute Mellin integral over the full half-line would require $\sigma>0$ at zero and $\sigma<0$ at infinity.
 \end{example}
 
+The same calculation turns a Fourier series with positive frequencies into a Dirichlet series. The Gamma factor comes from the common exponential profile, and the Dirichlet series retains the Fourier coefficients.
+
+\begin{proposition}[Mellin transform of a Fourier expansion]\label{mellin.fourier-dirichlet}
+Let $h>0$ and suppose $F$ has the expansion
+\[
+ F(z)=a_0+\sum_{n=1}^{\infty}a_n e(nz/h),\qquad z\in\mathbb H .
+\]
+For $\sigma>0$ with $\sum_{n=1}^{\infty}|a_n|n^{-\sigma}<\infty$, define $L(F,s)=\sum_{n=1}^{\infty}a_n n^{-s}$ on the line $\operatorname{Re}s=\sigma$. On that line the height integral converges absolutely and
+\begin{equation}\label{eq:mellin-fourier-dirichlet}
+ \int_0^\infty\bigl(F(iy)-a_0\bigr)y^s\,\frac{dy}{y}
+ =\left(\frac{h}{2\pi}\right)^s\Gamma(s)L(F,s).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+On the imaginary axis, the $n$th term is $a_n\exp(-2\pi n y/h)$. Applying the single-mode integral \eqref{eq:mellin-fourier-mode} at the real exponent $\sigma$ gives
+\[
+ \sum_{n=1}^{\infty}|a_n|\int_0^\infty e^{-2\pi n y/h}y^\sigma\,\frac{dy}{y}
+ =\left(\frac h{2\pi}\right)^\sigma\Gamma(\sigma)
+   \sum_{n=1}^{\infty}|a_n|n^{-\sigma}<\infty .
+\]
+Fubini's theorem now permits termwise integration at $s$. The single-mode integral \eqref{eq:mellin-fourier-mode} now gives
+\[
+ \sum_{n=1}^{\infty}a_n\left(\frac{h}{2\pi n}\right)^s\Gamma(s)
+ =\left(\frac{h}{2\pi}\right)^s\Gamma(s)L(F,s).
+\]
+\end{proof}
+
 \begin{theorem}[Mellin inversion on a vertical line]\label{mellin.inversion}
 Let $f:(0,\infty)\to\mathbb C$ be continuous. Suppose that for some $\sigma\in\mathbb R$,
 \[
- \int_0^\infty |f(y)|y^\sigma\,\frac{dy}{y}<\infty,
- \qquad
+ \int_0^\infty |f(y)|y^\sigma\,\frac{dy}{y}<\infty
+ \qquad\text{and}\qquad
  \int_{\mathbb R}|(\mathcal M f)(\sigma+it)|\,dt<\infty .
 \]
 For every $y>0$,
@@ -68,17 +140,45 @@ The notation $\int_{(\sigma)}$ means integration upwards on $\operatorname{Re}s=
 \end{theorem}
 
 \begin{proof}
-Write $y=\exp(u)$ and set $g_\sigma(u)=\exp(\sigma u)f(\exp(u))$. This is continuous and belongs to $L^1(\mathbb R,du)$ by the first hypothesis. Since $dy/y=du$, the Fourier transform with negative exponential satisfies
+We apply Fourier inversion in the logarithmic coordinate $u=\log y$. Define $g_\sigma(u)=e^{\sigma u}f(e^u)$ for $u\in\mathbb R$. This function is continuous, and substituting $y=e^u$ gives
 \[
- \widehat{g_\sigma}(\xi)=\int_{\mathbb R}g_\sigma(u)e(-u\xi)\,du
+ \int_{\mathbb R}|g_\sigma(u)|\,du
+ =\int_0^\infty |f(y)|y^\sigma\,\frac{dy}{y}<\infty
+\]
+by the first hypothesis. To compute its Fourier transform, the same substitution gives $e^{\sigma u}=y^\sigma$, $e(-u\xi)=y^{-2\pi i\xi}$, and $du=dy/y$. Hence
+\[
+ \begin{aligned}
+ \widehat{g_\sigma}(\xi)
+ &=\int_{\mathbb R}e^{\sigma u}f(e^u)e(-u\xi)\,du\\
+ &=\int_0^\infty f(y)y^{\sigma-2\pi i\xi}\,\frac{dy}{y}
  =(\mathcal M f)(\sigma-2\pi i\xi).
+ \end{aligned}
 \]
-The second hypothesis gives $\widehat{g_\sigma}\in L^1(\mathbb R,d\xi)$. Apply \hyperref[analysis.gaussian-inversion]{Fourier inversion for an integrable transform} at $u=\log y$. Changing variables $t=-2\pi\xi$ reverses the integration limits and gives
+With $t=-2\pi\xi$, the second hypothesis now gives
 \[
- y^\sigma f(y)=\int_{\mathbb R}\widehat{g_\sigma}(\xi)e(\xi\log y)\,d\xi
- =\frac{1}{2\pi}\int_{\mathbb R}(\mathcal M f)(\sigma+it)y^{-it}\,dt .
+ \int_{\mathbb R}|\widehat{g_\sigma}(\xi)|\,d\xi
+ =\frac1{2\pi}\int_{\mathbb R}|(\mathcal M f)(\sigma+it)|\,dt<\infty .
 \]
-Multiplication by $y^{-\sigma}$ and $ds=i\,dt$ give the vertical-line inversion formula \eqref{eq:mellin-inversion}.
+Thus both $g_\sigma$ and its Fourier transform are integrable, and $g_\sigma$ is continuous at every point.
+
+The \hyperref[analysis.gaussian-inversion]{Fourier inversion theorem} now gives, at $u=\log y$,
+\[
+ \begin{aligned}
+ y^\sigma f(y)=g_\sigma(\log y)
+ &=\int_{\mathbb R}\widehat{g_\sigma}(\xi)e(\xi\log y)\,d\xi\\
+ &=\int_{\mathbb R}(\mathcal M f)(\sigma-2\pi i\xi)y^{2\pi i\xi}\,d\xi.
+ \end{aligned}
+\]
+Under $t=-2\pi\xi$, the two factors become $(\mathcal M f)(\sigma+it)$ and $y^{-it}$. The limits reverse, cancelling the minus sign in $d\xi=-dt/(2\pi)$. Dividing by $y^\sigma$ therefore gives
+\[
+ f(y)=\frac1{2\pi}\int_{-\infty}^{\infty}
+       (\mathcal M f)(\sigma+it)y^{-(\sigma+it)}\,dt.
+\]
+Finally, on the upwards vertical line $s=\sigma+it$, we have $ds=i\,dt$. Thus the last integral is
+\[
+ f(y)=\frac1{2\pi i}\int_{(\sigma)}(\mathcal M f)(s)y^{-s}\,ds,
+\]
+the vertical-line inversion formula \eqref{eq:mellin-inversion}.
 \end{proof}
 
 \begin{example}[Recovering an exponential from its Gamma factor]\label{mellin.exponential-inversion}
@@ -93,3 +193,97 @@ The bound is finite on bounded $t$-intervals and decays as $|t|^{-2}$ at infinit
 \]
 Substituting $2\pi n y/h$ for $y$ recovers the frequency and period factors of the single-mode transform \eqref{eq:mellin-fourier-mode}.
 \end{example}
+
+\begin{example}[The Mellin transform of theta and the Riemann zeta function]\label{mellin.theta-zeta}
+The \hyperref[fourier.gaussian-poisson]{Jacobi theta series} has constant term $1$. Each positive square occurs twice, from $m$ and $-m$ in the defining sum, and all other positive indices have coefficient zero. Thus for $\operatorname{Re}s>1$ the Dirichlet series of $\theta$ at $s/2$ is
+\[
+ L(\theta,s/2)=2\sum_{m=1}^{\infty}(m^2)^{-s/2}=2\zeta(s),
+ \qquad
+ \zeta(s)=\sum_{m=1}^{\infty}m^{-s}.
+\]
+The absolute sum of the coefficients with weights $n^{-\operatorname{Re}s/2}$ is $2\zeta(\operatorname{Re}s)<\infty$. Apply the Fourier expansion Mellin formula \eqref{eq:mellin-fourier-dirichlet} with $h=1$ and exponent $s/2$. Since $\Theta(t)=\theta(it/2)$, the substitution $t=2y$ gives $dy/y=dt/t$ and $y^{s/2}=2^{-s/2}t^{s/2}$. The height integral is therefore
+\[
+ \begin{aligned}
+ 2^{-s/2}\int_0^\infty(\Theta(t)-1)t^{s/2}\,\frac{dt}{t}
+ &=\int_0^\infty(\theta(iy)-1)y^{s/2}\,\frac{dy}{y}\\
+ &=(2\pi)^{-s/2}\Gamma(s/2)\cdot 2\zeta(s).
+ \end{aligned}
+\]
+Multiplying by $2^{s/2}/2$ gives
+\begin{equation}\label{eq:theta-zeta-mellin}
+ \int_0^\infty\frac{\Theta(t)-1}{2}\,t^{s/2}\,\frac{dt}{t}
+ =\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad \operatorname{Re}s>1.
+\end{equation}
+Mellin inversion goes in the other direction and recovers the theta series. To check its hypotheses on $\operatorname{Re}s=\sigma>1$, the zeta series gives $|\zeta(s)|\le\zeta(\sigma)$. The \hyperref[mellin.gamma-recurrence]{Gamma recurrence} and the Euler integral \eqref{eq:mellin-gamma-integral} give
+\[
+ |\Gamma(s/2)|\le \frac{\Gamma(\sigma/2+2)}{|(s/2)(s/2+1)|}.
+\]
+The product on the right of the theta Mellin identity \eqref{eq:theta-zeta-mellin} is therefore integrable along this line. The function $(\Theta(t)-1)/2$ is continuous and satisfies the weighted integrability hypothesis by the Fourier expansion Mellin formula and the substitution $t=2y$. In the theta Mellin identity \eqref{eq:theta-zeta-mellin}, set $s=2w$ to read off the Mellin transform of $(\Theta(t)-1)/2$ at $w$. The vertical-line inversion formula \eqref{eq:mellin-inversion} gives
+\[
+ \begin{aligned}
+ \frac{\Theta(t)-1}{2}
+ &=\frac{1}{2\pi i}\int_{(\sigma/2)}
+    \pi^{-w}\Gamma(w)\zeta(2w)t^{-w}\,dw\\
+ &=\frac{1}{4\pi i}\int_{(\sigma)}
+    \pi^{-s/2}\Gamma(s/2)\zeta(s)t^{-s/2}\,ds .
+ \end{aligned}
+\]
+In the last line, $s=2w$ doubles the real part of the contour, preserves its upwards orientation, and gives $dw=ds/2$. Multiplying by $2$ and adding $1$ recovers $\Theta(t)$.
+\end{example}
+
+\begin{proposition}[Zeta symmetry from theta reciprocity]\label{mellin.theta-zeta-symmetry}
+The completed Riemann zeta function
+\[
+ \xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
+ \qquad \operatorname{Re}s>1,
+\]
+extends to an entire function on $\mathbb C$ and satisfies $\xi(s)=\xi(1-s)$.
+\end{proposition}
+
+\begin{proof}
+Start with the theta Mellin identity \eqref{eq:theta-zeta-mellin} for $\operatorname{Re}s>1$ and split its integral at $t=1$:
+\[
+ \begin{aligned}
+ \pi^{-s/2}\Gamma(s/2)\zeta(s)
+ &=\int_1^\infty\frac{\Theta(t)-1}{2}\,t^{s/2}\,\frac{dt}{t}\\
+ &\quad+\int_0^1\frac{\Theta(t)-1}{2}\,t^{s/2}\,\frac{dt}{t}.
+ \end{aligned}
+\]
+We leave the integral over $[1,\infty)$ in this form. To rewrite the integral over $(0,1)$, use the \hyperref[fourier.gaussian-poisson]{theta reciprocity identity} in the form
+\[
+ \Theta(t)-1=t^{-1/2}\bigl(\Theta(1/t)-1\bigr)+t^{-1/2}-1.
+\]
+Insert this expression for $\Theta(t)-1$ into the integral over $(0,1)$. Since $t^{-1/2}t^{s/2}=t^{(s-1)/2}$, it splits as
+\[
+ \begin{aligned}
+ \int_0^1\frac{\Theta(t)-1}{2}\,t^{s/2}\,\frac{dt}{t}
+ &=\int_0^1\frac{\Theta(1/t)-1}{2}\,t^{(s-1)/2}\,\frac{dt}{t}\\
+ &\quad+\frac12\int_0^1(t^{-1/2}-1)t^{s/2}\,\frac{dt}{t}.
+ \end{aligned}
+\]
+In the integral involving $\Theta(1/t)$, put $u=1/t$. Then $dt/t=-du/u$ and $t^{(s-1)/2}=u^{(1-s)/2}$. The limits in $u$ run from $\infty$ to $1$, so reversing them absorbs the minus sign:
+\[
+ \int_0^1\frac{\Theta(1/t)-1}{2}\,t^{(s-1)/2}\,\frac{dt}{t}
+ =\int_1^\infty\frac{\Theta(u)-1}{2}\,u^{(1-s)/2}\,\frac{du}{u}.
+\]
+The result is the part of the Mellin integral over $[1,\infty)$ at the reflected exponent $(1-s)/2$. It came from the small-$t$ part of the original integral at exponent $s/2$. The full transform identity \eqref{eq:theta-zeta-mellin} was established for $\operatorname{Re}s>1$, so it cannot be applied at $1-s$ here. Instead, we will compare the expressions for $\xi(s)$ and $\xi(1-s)$ after extending $\xi$.
+
+In the remaining elementary integral over $(0,1)$, $\operatorname{Re}s>1$ makes both powers vanish at zero after integration:
+\[
+ \begin{aligned}
+ \frac12\int_0^1(t^{-1/2}-1)t^{s/2}\,\frac{dt}{t}
+ &=\frac12\left[\frac{2t^{(s-1)/2}}{s-1}
+                  -\frac{2t^{s/2}}s\right]_0^1\\
+ &=\frac1{s-1}-\frac1s=\frac1{s(s-1)} .
+ \end{aligned}
+\]
+Adding the original integral over $[1,\infty)$ gives the two powers $t^{s/2}$ and $t^{(1-s)/2}$ in a single integral. Multiplication by $\tfrac12s(s-1)$ now gives
+\[
+ \xi(s)=\frac12+\frac{s(s-1)}2
+     \int_1^\infty\frac{\Theta(t)-1}{2}
+         \left(t^{s/2}+t^{(1-s)/2}\right)\frac{dt}{t}.
+\]
+The integral is entire in $s$. Indeed, for $t\ge1$, the defining series and $m^2\ge m$ give $(\Theta(t)-1)/2\le e^{-\pi t}/(1-e^{-\pi})$. On every compact set of $s$-values the powers of $t$ are bounded by a fixed power, and differentiation in $s$ introduces only a logarithmic factor. Dominated convergence therefore justifies differentiation under the integral. The displayed expression extends $\xi$ to all of $\mathbb C$. Replacing $s$ by $1-s$ swaps the two powers, and $(1-s)((1-s)-1)=(1-s)(-s)=s(s-1)$. Both the integral and its prefactor are therefore invariant, which proves $\xi(1-s)=\xi(s)$.
+\end{proof}
+
+The change of variable $u=\log y$ explains the constants in inversion. It also turns multiplication of heights into addition of real numbers. In the \hyperref[fourier.group-transform]{group formulation of the Fourier transform}, this observation will put the Mellin integral and the circle coefficient under the same definition.

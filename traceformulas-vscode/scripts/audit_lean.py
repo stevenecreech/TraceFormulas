@@ -19,8 +19,8 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
 FOUNDATIONS = {"propext", "Classical.choice", "Quot.sound"}
-CHAPTER_SECTIONS = {0: (1, 2, 3), 1: (1, 2, 3, 4, 5, 6, 7, 8)}
-CHAPTER_APPENDIX_SECTIONS = {0: (), 1: (("A", 1), ("A", 2))}
+CHAPTER_SECTIONS = {0: (1, 2, 3), 1: (1, 2, 3, 4, 5, 6, 7, 8), 2: (1,)}
+CHAPTER_APPENDIX_SECTIONS = {0: (), 1: (("A", 1), ("A", 2)), 2: ()}
 
 
 def audited_sections(chapter: int):
@@ -31,7 +31,7 @@ def audited_sections(chapter: int):
 
 
 def audit_file(chapter: int) -> str:
-    return "Audit.lean" if chapter == 0 else "AuditChapter01.lean"
+    return "Audit.lean" if chapter == 0 else f"AuditChapter{chapter:02}.lean"
 
 
 def source_hashes(chapter: int = 0) -> dict[str, str]:
@@ -138,7 +138,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lake", default="lake", help="Lake executable for the pinned toolchain")
     parser.add_argument("--chapter", type=int, choices=CHAPTER_SECTIONS, default=0,
-                        help="0: all three sections; 1: implemented portions of sections 1–8 and Appendices A.1–A.2")
+                        help="0: all three sections; 1: implemented portions of sections 1–8 and Appendices A.1–A.2; 2: Section 2.1")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     destination = (args.output or LEAN / f"audits/chapter{args.chapter:02}-current").resolve()
@@ -147,8 +147,11 @@ def main() -> int:
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "status": "in-progress",
         "human_correspondence_review": "not-reviewed",
-        "scope": ("Chapter 0 shared library and all three section companions" if args.chapter == 0
-                  else "Implemented portions of Chapter 1 Sections 1.1–1.8, Appendices A.1–A.2 and their shared library; incomplete chapter coverage"),
+        "scope": {
+            0: "Chapter 0 shared library and all three section companions",
+            1: "Implemented portions of Chapter 1 Sections 1.1–1.8, Appendices A.1–A.2 and their shared library; incomplete chapter coverage",
+            2: "Implemented circle Fourier results in Section 2.1; incomplete chapter coverage",
+        }[args.chapter],
         "allowed_foundational_axioms": sorted(FOUNDATIONS),
         "commands": [],
     }

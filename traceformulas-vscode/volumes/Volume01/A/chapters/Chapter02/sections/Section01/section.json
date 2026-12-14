@@ -1,0 +1,13 @@
+{
+  "formal": {
+    "status": "in-progress",
+    "declarations": [
+      "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_interval_formula",
+      "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_single_mode",
+      "TraceFormulas.Volume01.A.Chapter02.Section01.mode_orthogonality_interval",
+      "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_finite_polynomial",
+      "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_of_uniform_series"
+    ]
+  },
+  "videos": []
+}

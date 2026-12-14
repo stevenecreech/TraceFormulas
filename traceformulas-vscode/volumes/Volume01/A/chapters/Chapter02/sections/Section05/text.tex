@@ -1,78 +1,187 @@
-A finite sum of translates can be integrated term by term. For an infinite sum, integrating the sum of the absolute values gives a bound for every omitted tail. This section gives the estimate and uses it twice on the modular surface. First we remove a cutoff from a seed on the strip. Then we estimate the part of an integral above a given height on the quotient.
+Unfolding turns the integral of a sum over translates into a single integral over a larger domain. For a function of period one on $\mathbb H$, the larger domain is the strip $0\leq x<1$, where horizontal integration extracts a Fourier coefficient.
 
-\subsection*{Absolute majorants and parameter derivatives}
+\subsection*{Integrating over a quotient}
 
-\begin{lemma}[Integrating an absolutely summable family]\label{convergence.integrated-series}
-Let $(X,\mu)$ be a measure space and $f_j:X\to\mathbb C$ measurable for $j$ in a countable set $J$. If $\sum_{j\in J}\int_X |f_j|\,d\mu<\infty$, then $\sum_j f_j$ converges absolutely almost everywhere to an integrable function $F$, and
+Chapter 1 used a \hyperref[modular.fundamental-domain-definition]{closed fundamental domain} to describe the geometry of the quotient. For integration we need coverage and disjointness up to sets of measure zero.
+
+\begin{definition}[Fundamental domain modulo null sets]\label{unfolding.measurable-domain}
+Let a countable group $\Gamma$ act on the left on a $\sigma$-finite measure space $(X,\mu)$ by measure-preserving measurable bijections with measurable inverses. A measurable set $D\subset X$ is a fundamental domain modulo null sets if the sets $\gamma D$, $\gamma\in\Gamma$, cover $X$ up to a null set and $\mu(\gamma D\cap\gamma' D)=0$ for $\gamma\ne\gamma'$. For a nonnegative measurable $\Gamma$-invariant function $v$, define its quotient integral by
 \[
- \int_X F\,d\mu=\sum_{j\in J}\int_X f_j\,d\mu.
+ \int_{\Gamma\backslash X} v\,d\mu=\int_D v(x)\,d\mu(x).
 \]
-For any finite $A\subset J$ the error satisfies
-\begin{equation}\label{eq:integrated-series-tail}
- \int_X\left|F-\sum_{j\in A}f_j\right|d\mu
-    \le \sum_{j\notin A}\int_X |f_j|\,d\mu .
-\end{equation}
+Use the same definition for complex $v$ when $\int_D |v|\,d\mu<\infty$. If $p:X\to\Gamma\backslash X$ is the orbit map, use the quotient $\sigma$-algebra of sets whose preimages under $p$ are measurable. The measure in this integral is the pushforward by $p$ of $\mu$ restricted to $D$, with its original mass.
+\end{definition}
+
+A closed fundamental domain $F$ as in Chapter 1 satisfies this definition whenever its boundary has measure zero. Its translates cover the space, and their interiors are disjoint. Therefore, for distinct $\gamma,\gamma'\in\Gamma$,
+\[
+ (\gamma\cdot F)\cap(\gamma'\cdot F)
+ \subseteq(\gamma\cdot\partial F)\cup(\gamma'\cdot\partial F).
+\]
+The right side has measure zero because the action preserves measure. For the standard modular domain $\mathcal F$, the \hyperref[modular.tiling]{modular tiling corollary} establishes these properties for the effective group $\overline\Gamma=\operatorname{PSL}_2(\mathbb Z)$ and hyperbolic area. Thus we can take $D=\mathcal F$, and the quotient integral agrees with the \hyperref[modular.quotient-measure]{geometric quotient integral} of Chapter 1.
+
+To check that the definition is independent of $D$, let $D'$ be another fundamental domain. For nonnegative $v$, partition $D'$ by its intersections with the sets $\gamma D$. In the piece $D'\cap\gamma D$, put $x=\gamma\cdot u$. The condition $x\in\gamma D$ becomes $u\in D$, and $x\in D'$ becomes $u\in\gamma^{-1}D'$. The action preserves measure and $v(\gamma\cdot u)=v(u)$, so
+\[
+ \begin{aligned}
+ \int_{D'}v(x)\,d\mu(x)
+ &=\sum_{\gamma\in\Gamma}\int_{D'\cap\gamma D}v(x)\,d\mu(x)\\
+ &=\sum_{\gamma\in\Gamma}\int_{\gamma^{-1}D'\cap D}v(u)\,d\mu(u)
+ =\int_D v(u)\,d\mu(u).
+ \end{aligned}
+\]
+The sets $\gamma^{-1}D'$ cover $X$ with pairwise null intersections. Their intersections with $D$ therefore partition $D$ up to null sets, giving the last equality. Applying this calculation to $|v|$ proves independence of absolute integrability, after which the same partition computes the complex integral.
+
+\begin{lemma}[A fundamental domain for a subgroup]\label{unfolding.subgroup-domain}
+Let $D$ be a \hyperref[unfolding.measurable-domain]{fundamental domain modulo null sets} for the given countable group action, and let $H$ be a subgroup of $\Gamma$. Choose a set $R\subset\Gamma$ containing one representative of each coset $Hr$ in $H\backslash\Gamma$. Then
+\[
+ D_H=\bigcup_{r\in R}rD
+\]
+is a measurable fundamental domain for $H$.
 \end{lemma}
+
 \begin{proof}
-Tonelli's theorem for counting measure (equivalently monotone convergence of finite sums) gives $\int_X\sum_j|f_j|\,d\mu=\sum_j\int_X|f_j|\,d\mu$. Thus the pointwise majorant is finite almost everywhere and integrable. On its set of finiteness, the triangle inequality bounds the error after any finite sum by the sum of the omitted absolute values. Integrating gives the tail estimate \eqref{eq:integrated-series-tail}. Along any increasing finite exhaustion of $J$ its right side tends to zero. This proves convergence in $L^1(X,\mu)$ and permits passage to the integral. Absolute convergence at almost every point makes the answer independent of the exhaustion.
+Each $\gamma\in\Gamma$ belongs to a unique coset $Hr$ with $r\in R$. Once $r$ is chosen, $h=\gamma r^{-1}$ is the unique element of $H$ with $\gamma=hr$. Hence
+\[
+ \bigcup_{h\in H}hD_H
+ =\bigcup_{h\in H}\bigcup_{r\in R}(hr)D
+ =\bigcup_{\gamma\in\Gamma}\gamma D .
+\]
+The right side covers $X$ up to a null set.
+
+For disjointness modulo null sets, let $h\ne h'$. Every intersection $hrD\cap h'r'D$ has measure zero since $hr\ne h'r'$. The countable union of these intersections is $hD_H\cap h'D_H$. Measurability follows from the countable union defining $D_H$.
 \end{proof}
 
-\begin{proposition}[Differentiation under a dominated integral]\label{convergence.parameter-derivative}
-Let $U$ be an open disk in $\mathbb C$, let $s_0\in U$, and let $f(s,x)$ be measurable in $x$ on a measure space $(X,\mu)$ for each $s\in U$. Suppose $f(s_0,\cdot)$ is integrable. Suppose also that outside one null set $s\mapsto f(s,x)$ is holomorphic on $U$ and $|\partial_s f(s,x)|\le G(x)$ for all $s\in U$, with $G$ integrable. Then $I(s)=\int_X f(s,x)\,d\mu(x)$ is holomorphic on $U$ and
+\subsection*{Coset sums}
+
+\begin{definition}[Coset sum]\label{unfolding.periodization}
+Let $\Gamma$ act on $X$ on the left, written $\gamma\cdot x$, and let $H\leq\Gamma$. A measurable function $\phi$ is $H$-invariant for this action if
 \[
- I'(s)=\int_X \partial_s f(s,x)\,d\mu(x).
+ \phi(h\cdot x)=\phi(x)\qquad(h\in H,\ x\in X).
 \]
-\end{proposition}
+For such a function, the coset sum uses the right cosets $Hr$ and is
+\[
+ x\longmapsto\sum_{Hr\in H\backslash\Gamma}\phi(r\cdot x).
+\]
+For nonnegative $\phi$ the sum takes values in $[0,\infty]$. For complex $\phi$ it is defined wherever the sum converges absolutely.
+\end{definition}
+
+First fix $x$ and change the representative of $Hr$. Every other representative has the form $hr$ with $h\in H$. For the left action, $(hr)\cdot x=h\cdot(r\cdot x)$, so $h$ acts on the point already obtained from $r$. The $H$-invariance of $\phi$ gives
+\[
+ \phi((hr)\cdot x)=\phi(h\cdot(r\cdot x))=\phi(r\cdot x).
+\]
+Now keep the representatives and change the input from $x$ to $\delta\cdot x$. The element $\delta$ acts first, followed by $r$, so $r\cdot(\delta\cdot x)=(r\delta)\cdot x$. On the indices this gives right multiplication, $Hr\mapsto H(r\delta)$. The map is well defined on cosets: if $r$ is replaced by $hr$, then $(hr)\delta=h(r\delta)$, which belongs to the same coset $H(r\delta)$. Right multiplication by $\delta^{-1}$ is the inverse. Thus
+\[
+ \sum_{Hr\in H\backslash\Gamma}\phi(r\cdot(\delta\cdot x))
+ =\sum_{Hr\in H\backslash\Gamma}\phi((r\delta)\cdot x)
+ =\sum_{Hr\in H\backslash\Gamma}\phi(r\cdot x).
+\]
+The last equality uses this bijection to reindex the sum. It shows that the sum takes the same value at $\delta\cdot x$ and $x$ for every $\delta\in\Gamma$. The same reindexing works for the sum of absolute values, so the set of absolute convergence is invariant as well.
+
+For a right action, write $x\cdot\gamma$ and require $\phi(x\cdot h)=\phi(x)$ for all $h\in H$ and $x\in X$. The coset sum then uses the left cosets $rH$:
+\[
+ x\longmapsto\sum_{rH\in\Gamma/H}\phi(x\cdot r).
+\]
+Changing the representative from $r$ to $rh$ gives $\phi(x\cdot(rh))=\phi((x\cdot r)\cdot h)=\phi(x\cdot r)$. The whole sum takes the same value at $x\cdot\delta$ and $x$ because $(x\cdot\delta)\cdot r=x\cdot(\delta r)$ and $rH\mapsto(\delta r)H$ permutes the left cosets. Inversion takes the right coset $Hr$ of the left-action convention to the left coset $r^{-1}H$.
+
+\begin{theorem}[Unfolding a coset sum]\label{unfolding.coset-integral}
+Let $\Gamma$ act on $(X,\mu)$ as in the \hyperref[unfolding.measurable-domain]{fundamental-domain definition}, assume a fundamental domain exists, and let $H\leq\Gamma$. For nonnegative measurable $H$-invariant $\phi$ one has, allowing the value $+\infty$,
+\begin{equation}\label{eq:subgroup-unfolding}
+ \int_{\Gamma\backslash X}\sum_{Hr\in H\backslash\Gamma}\phi(r\cdot x)\,d\mu(x)
+ =\int_{H\backslash X}\phi\,d\mu.
+\end{equation}
+For complex measurable $H$-invariant $\phi$ with $\int_{H\backslash X}|\phi|\,d\mu<\infty$, the coset sum converges absolutely almost everywhere, is integrable on $\Gamma\backslash X$, and satisfies the same identity.
+\end{theorem}
+
 \begin{proof}
-Integrate the derivative of $f(\cdot,x)$ along a line segment in the disk. This bounds $|f(s,x)-f(s_0,x)|$ by $|s-s_0|G(x)$ and proves integrability at $s$. The same segment argument bounds the absolute value of every difference quotient based at $s$ by $G(x)$. Given any sequence of nonzero increments tending to zero in the disk, these quotients converge almost everywhere to $\partial_s f(s,x)$, which is measurable there as a limit of measurable functions. Set the derivative to zero on the common exceptional null set. Dominated convergence gives the asserted limit of the integrated quotients. Since it holds along every such sequence, the complex derivative exists at every point of $U$.
+Choose $D$ and $R$ as in the \hyperref[unfolding.subgroup-domain]{subgroup-domain lemma}. For a nonnegative seed, start with the integral over $D$ and apply Tonelli's theorem to move the sum outside the integral. In each term, the substitution $u=r\cdot x$ carries $D$ to $rD$ and preserves $\mu$. This yields
+\[
+ \begin{aligned}
+ \int_D\sum_{r\in R}\phi(r\cdot x)\,d\mu(x)
+ &=\sum_{r\in R}\int_D\phi(r\cdot x)\,d\mu(x)\\
+ &=\sum_{r\in R}\int_{rD}\phi(u)\,d\mu(u)
+ =\int_{D_H}\phi(u)\,d\mu(u).
+ \end{aligned}
+\]
+The last equality combines the tiles $rD$, which have pairwise null intersections. Their union $D_H$ represents $H\backslash X$, so the integral over $D_H$ is the quotient integral on the right of the subgroup unfolding formula \eqref{eq:subgroup-unfolding}.
+
+For a complex seed, the nonnegative calculation gives
+\[
+ \int_D\sum_{r\in R}|\phi(r\cdot x)|\,d\mu(x)
+ =\int_{D_H}|\phi(u)|\,d\mu(u)<\infty.
+\]
+The sum of absolute values is therefore finite almost everywhere on $D$ and bounds the absolute value of the coset sum. Its exceptional set is invariant. Its intersections with the countably many translates of $D$ are null, so the set is null in $X$. Assign zero there to obtain a measurable invariant representative. The displayed bound lets us use Fubini for the complex sum, and the same change of variables proves the identity.
 \end{proof}
 
-For a concrete application, take $a>0$ and $f(s,y)=e^{-ay}y^s$ on $(0,\infty)$ with measure $dy/y$. On a disk where $0<b\le\operatorname{Re}s\le c$, the derivative is bounded by $y^b|\log y|$ for $0<y\le1$ and by $e^{-ay}y^c\log y$ for $y\ge1$. Both bounds are integrable for $dy/y$, the first by putting $y=e^{-u}$ and the second by exponential decay. Thus the derivative of the scaled \hyperref[mellin.gamma]{Euler integral} is the integral with one extra factor $\log y$. Higher derivatives follow with corresponding powers of $\log y$.
-
-\subsection*{A cutoff on the seed}
-
-Retain the effective modular group $\overline\Gamma=\operatorname{PSL}_2(\mathbb Z)$, its cusp group $\overline\Gamma_\infty=\langle\overline T\rangle$, and the measure $d\mu(z)=dx\,dy/y^2$ on $X=\overline\Gamma\backslash\mathbb H$. The half-open strip $0\le x<1$, $y>0$ represents the cusp group quotient. In the next example the variable $y$ is height on this strip \emph{before} summing over cosets.
-
-\begin{example}[A Fourier mode with a lower height cutoff]\label{convergence.seed-cutoff}
-For $m\in\mathbb Z$, $s\in\mathbb C$ and $z=x+iy$, put
+\begin{corollary}[Unfolding against an invariant function]\label{unfolding.test-function}
+Under the hypotheses of the \hyperref[unfolding.coset-integral]{unfolding theorem}, let $\phi$ be a complex $H$-invariant measurable seed integrable on $H\backslash X$. Let $u$ be a complex $\Gamma$-invariant measurable function satisfying $\int_{H\backslash X}|\phi u|\,d\mu<\infty$. Then
 \[
- \phi_{m,s}(z)=\mathbf{1}_{(0,1]}(y)y^s e(mx).
+ \int_{\Gamma\backslash X}\left(\sum_{Hr\in H\backslash\Gamma}\phi(r\cdot x)\right)\overline{u(x)}\,d\mu(x)
+ =\int_{H\backslash X}\phi(x)\,\overline{u(x)}\,d\mu(x).
 \]
-It is invariant under the cusp translations. Let $P_{m,s}$ denote its sum over $\overline\Gamma_\infty\backslash\overline\Gamma$, evaluated at the translates of $z$ as in the \hyperref[unfolding.coset-integral]{unfolding lemma}. Write $\sigma=\operatorname{Re}s$. The integral over the strip of the absolute value of the seed is $\int_0^1 y^{\sigma-2}\,dy$. It is finite exactly for $\sigma>1$. Nonnegative unfolding gives this same value for the integral of the sum of the absolute values of all translates on $X$. In particular, when $\sigma>1$, the coset sum defines an integrable function almost everywhere.
+\end{corollary}
 
-For $0<\varepsilon<1$, let $P_{m,s}^{\varepsilon}$ use the seed restricted to $\varepsilon\le y\le1$. By the triangle inequality and nonnegative unfolding applied to the omitted part,
+\begin{proof}
+Both $\phi$ and $\phi\overline{u}$ satisfy the integrability hypothesis of the unfolding theorem. Where the two sums converge absolutely, invariance gives $u(r\cdot x)=u(x)$ and hence
 \[
- \int_X |P_{m,s}-P_{m,s}^{\varepsilon}|\,d\mu
- \le \int_0^\varepsilon y^{\sigma-2}\,dy
- = \frac{\varepsilon^{\sigma-1}}{\sigma-1}
- \qquad(\sigma>1).
+ \sum_{Hr\in H\backslash\Gamma}(\phi\overline u)(r\cdot x)
+ =\sum_{Hr\in H\backslash\Gamma}\phi(r\cdot x)\overline{u(r\cdot x)}
+ =\left(\sum_{Hr\in H\backslash\Gamma}\phi(r\cdot x)\right)\overline{u(x)}.
 \]
-This tends to zero uniformly for $\operatorname{Re}s\ge\sigma_0>1$. Unfolding the truncated seed first now gives
+The subgroup unfolding formula \eqref{eq:subgroup-unfolding} applied to $\phi\overline{u}$ gives the claim.
+\end{proof}
+
+\subsection*{The modular cusp as an unfolded strip}
+
+\begin{definition}[Incomplete Eisenstein series at infinity]\label{unfolding.incomplete-eisenstein}
+Let $\overline\Gamma=\operatorname{PSL}_2(\mathbb Z)$ act on $\mathbb H$, and let $\overline\Gamma_\infty=\langle\overline T\rangle$ be the \hyperref[modular.cusp-stabilizer]{effective stabilizer at infinity}. For a bounded measurable $\psi:(0,\infty)\to\mathbb C$ supported in a compact subinterval, put
 \[
- \int_X P_{m,s}\,d\mu
- =\lim_{\varepsilon\downarrow0}\int_\varepsilon^1
-    y^{s-2}\!\left(\int_0^1e(mx)\,dx\right)dy
- =\begin{cases}1/(s-1),&m=0,\\0,&m\ne0.\end{cases}
+ E_\psi(z)=\sum_{\overline\Gamma_\infty r\in
+      \overline\Gamma_\infty\backslash\overline\Gamma}
+       \psi\bigl(\operatorname{Im}(rz)\bigr).
 \]
-Indeed the inner integral is the zeroth Fourier coefficient of the character and the remaining power integral has the stated value. At $\sigma=1$ the omitted absolute integral diverges logarithmically at zero. Although the horizontal integral of a nonzero mode still vanishes on every truncated strip, that cancellation supplies no absolute-integrability bound for exchanging the untruncated sum and integral.
+The seed $\psi(\operatorname{Im}z)$ has period one in the real coordinate.
+\end{definition}
+
+Here the sum is locally finite. Indeed, let the support of $\psi$ lie in $[a,b]$ with $a>0$, and restrict $z=x+iy$ to a compact subset of $\mathbb H$. If a matrix representative of $r$ with bottom row $(c,d)$ contributes, the \hyperref[hyperbolic.imaginary-part]{Möbius height formula} \eqref{eq:mobius-imaginary-part} gives $|cz+d|^2\leq y/a$. Since $|cz+d|^2=(cx+d)^2+c^2y^2$, we get
+\[
+ |c|\le \frac{\sqrt{y/a}}{y},
+ \qquad
+ |d|\le |cx+d|+|cx|\le \sqrt{y/a}+|c|\,|x|.
+\]
+These bounds are uniform on the compact set because $y$ is bounded away from zero and $x,y$ are bounded.
+
+It remains to check that each bottom row, up to simultaneous sign, determines at most one coset. After adjusting signs, let $r$ and $r'$ be matrix representatives with the same bottom row $(c,d)$. The bottom row of $r'r^{-1}$ is $(c,d)r^{-1}=(0,1)$, because $(c,d)$ is also the bottom row of $r$. Since $r'r^{-1}$ has determinant one, it must be $T^n$ for some $n\in\mathbb Z$. Thus $r'=T^n r$ and the two representatives give the same cusp coset. Only finitely many cosets can therefore contribute on the compact set.
+
+\begin{example}[The constant term on a width-one strip]\label{unfolding.cusp-average}
+Give $\mathbb H$ hyperbolic area $d\mu(z)=dx\,dy/y^2$ and its modular quotient the \hyperref[modular.quotient-measure]{geometric quotient measure}. For bounded measurable $\overline\Gamma$-invariant $u:\mathbb H\to\mathbb C$, its horizontal constant term is $u_0(y)=\int_0^1 u(x+iy)\,dx$, defined for almost every $y$. The \hyperref[unfolding.test-function]{invariant-function corollary} gives
+\begin{equation}\label{eq:incomplete-eisenstein-mean}
+ \int_{\overline\Gamma\backslash\mathbb H} E_\psi(z)\,\overline{u(z)}\,d\mu(z)
+ =\int_0^\infty \psi(y)\,\overline{u_0(y)}\,\frac{dy}{y^2}.
+\end{equation}
+Indeed the \hyperref[modular.tiling]{modular tiling} supplies a fundamental domain modulo null sets for $\overline\Gamma$, while $0\leq x<1$, $y>0$ is a fundamental domain for $\overline\Gamma_\infty$. On this strip both $\psi(y)$ and $\psi(y)\overline{u(x+iy)}$ are absolutely integrable, by boundedness and $\int_a^bdy/y^2<\infty$. Fubini's theorem therefore gives
+\[
+ \begin{aligned}
+ \int_0^\infty\int_0^1\psi(y)\overline{u(x+iy)}\,dx\,\frac{dy}{y^2}
+ &=\int_0^\infty\psi(y)\overline{\left(\int_0^1u(x+iy)\,dx\right)}\,\frac{dy}{y^2}\\
+ &=\int_0^\infty\psi(y)\overline{u_0(y)}\,\frac{dy}{y^2}.
+ \end{aligned}
+\]
+
+One can select any horizontal Fourier coefficient by inserting a character in the seed. For $m\in\mathbb Z$, let $u_m(y)=\int_0^1u(x+iy)e(-mx)\,dx$. Applying the same corollary to $\phi(x+iy)=\psi(y)e(mx)$ gives
+\[
+ \int_{\overline\Gamma\backslash\mathbb H}
+ \left(\sum_{\overline\Gamma_\infty r\in\overline\Gamma_\infty\backslash\overline\Gamma}
+ \phi(r\cdot z)\right)\overline{u(z)}\,d\mu(z)
+ =\int_0^\infty\psi(y)\,\overline{u_m(y)}\,\frac{dy}{y^2}.
+\]
+The horizontal integral takes the conjugate of the coefficient:
+\[
+ \int_0^1 e(mx)\overline{u(x+iy)}\,dx
+ =\overline{\int_0^1 u(x+iy)e(-mx)\,dx}
+ =\overline{u_m(y)}.
+\]
+This accounts for the plus sign in the seed. Absolute integrability is unchanged since the character has modulus one.
+
+For the constant mode, take $u=1$ and $\psi$ the indicator of $[1,2]$. The strip formula \eqref{eq:incomplete-eisenstein-mean} gives integral $\int_1^2dy/y^2=1/2$. If the geometric quotient is given probability measure, its \hyperref[modular.quotient-area]{area $\pi/3$} changes this integral to $3/(2\pi)$.
 \end{example}
 
-\subsection*{A cutoff on the modular surface}
-
-\begin{proposition}[Truncation at the cusp]\label{convergence.cusp-truncation}
-Let $F$ be a complex measurable function on $X=\overline\Gamma\backslash\mathbb H$, integrable on each compact subset. Let $X_{\le T}$ be the image of the part of the standard fundamental region of height at most $T$. Suppose that for some $Y>1$, $C\ge0$ and $\alpha<1$, its invariant lift satisfies $|F(x+iy)|\le C y^\alpha$ almost everywhere in the strip $0\le x<1$, $y\ge Y$. Then $F$ is integrable on $X$, and for $T\ge Y$,
-\begin{equation}\label{eq:cusp-truncation-tail}
- \int_{X\setminus X_{\le T}}|F(z)|\,d\mu(z)
-   \le \frac{C}{1-\alpha}\,T^{\alpha-1}.
-\end{equation}
-\end{proposition}
-\begin{proof}
-The part of the closed fundamental region below $Y$ is compact because its height is at least $\sqrt3/2$ and its real part lies between $-1/2$ and $1/2$. Its image is compact as well. Above $T>1$ the \hyperref[modular.cusp-area]{width-one cusp description} identifies the quotient up to a null boundary with one horizontal period. Integrating the bound gives
-\[
- \int_T^\infty\int_0^1 C y^{\alpha}\,\frac{dx\,dy}{y^2}
- =\frac{C}{1-\alpha}T^{\alpha-1}.
-\]
-Taking $T=Y$ establishes integrability of the whole surface. The same bound for each $T$ gives convergence of the truncated integrals.
-\end{proof}
-
-For $F=1$ the cusp tail estimate \eqref{eq:cusp-truncation-tail} is an equality with $C=1$ and $\alpha=0$, giving discarded area $1/T$. For a different behavior, take the function supported in the cusp band $T<y<2T$ with value $T$ there and zero elsewhere, for $T>1$. It tends to zero at every fixed point as $T\to\infty$, yet its integral is $T\int_T^{2T}y^{-2}\,dy=1/2$. Mass can therefore escape through the cusp even on a surface of finite area. A uniform integrable majorant or a tail estimate such as \eqref{eq:cusp-truncation-tail} is precisely the extra information needed in these examples.
+The full matrix stabilizer is $\Gamma_\infty=\{\pm T^n:n\in\mathbb Z\}$ in $\Gamma=\operatorname{SL}_2(\mathbb Z)$. Two matrix representatives $r,r'$ map to the same effective cusp coset precisely when $r'=\pm T^n r$ for some integer $n$. Both signs already lie in the full stabilizer, so $\Gamma_\infty\backslash\Gamma$ gives the same series. If we sum over $\langle T\rangle\backslash\Gamma$, the matrices $r$ and $-r$ are in distinct cosets because $-I\notin\langle T\rangle$. They act identically on $\mathbb H$, so the two equal terms for each effective coset double the integral. This factor comes entirely from the summation index.

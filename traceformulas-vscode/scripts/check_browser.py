@@ -277,9 +277,12 @@ def main():
                 page.locator('[id="unfolding.cusp-average"]').wait_for()
                 page.evaluate('async () => { await MathJax.typesetPromise(); }')
                 check_math(page)
-                assert page.locator('.section-number').all_text_contents() == [f'SECTION 2.{i}' for i in range(1, 6)]
+                assert page.locator('.section-number').all_text_contents() == [f'SECTION 2.{i}' for i in range(1, 7)]
+                assert page.locator('#v1a-ch02-s6 .section-number').inner_text() == 'SECTION 2.4'
+                assert page.locator('#v1a-ch02-s4 .section-number').inner_text() == 'SECTION 2.5'
+                assert page.locator('#v1a-ch02-s5 .section-number').inner_text() == 'SECTION 2.6'
                 page.locator('a.tab[href$="/compare"]').click()
-                check_comparison_sections(page, chapters['v1a-ch02'], 'not started')
+                check_comparison_sections(page, chapters['v1a-ch02'], 'in progress')
                 page.goto(base + '?volume=v1a#/chapter/v1a-ch01/read')
                 page.locator('#v1a-ch01-s1 .prose').wait_for()
                 page.evaluate('async () => { await MathJax.typesetPromise(); }')

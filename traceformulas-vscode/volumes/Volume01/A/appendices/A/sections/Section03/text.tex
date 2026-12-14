@@ -5,32 +5,68 @@ Two approximation arguments justify the inversion formulas used in the book. On 
 \begin{theorem}[Fejér approximation]\label{analysis.fejer-approximation}
 Let $h>0$ and let $f$ be a continuous $h$-periodic function on $\mathbb R$. Put
 \[
- c_n=\frac1h\int_0^h f(u)e(-nu/h)\,du,\qquad
- S_j(x)=\sum_{|n|\le j}c_n e(nx/h).
+ a_n(f)=\frac1h\int_0^h f(u)e(-nu/h)\,du,\qquad
+ f_j^{\mathrm{cut}}(x)=\sum_{|n|\le j}a_n(f) e(nx/h).
 \]
-For integers $N\ge1$, the averages $N^{-1}\sum_{j=0}^{N-1}S_j(x)$ converge uniformly to $f(x)$.
+For integers $N\ge1$, the averages $N^{-1}\sum_{j=0}^{N-1}f_j^{\mathrm{cut}}(x)$ converge uniformly to $f(x)$.
 \end{theorem}
 
 \begin{proof}
-On writing out the square and counting the pairs of indices with a given difference, we get the Fejér kernel
+First identify the functions that will approximate $f$. A trigonometric polynomial of period $h$ is a finite linear combination of the modes $x\mapsto e(nx/h)$, with $n\in\mathbb Z$. Each cutoff $f_j^{\mathrm{cut}}$ is such a polynomial, and so is their finite average. More explicitly,
+\[
+ \frac1N\sum_{j=0}^{N-1}f_j^{\mathrm{cut}}(x)
+ =\sum_{|n|<N}\left(1-\frac{|n|}{N}\right)a_n(f)e(nx/h).
+\]
+Indeed, the mode with index $n$ occurs precisely in the cutoffs with $|n|\le j\le N-1$, so its coefficient is counted $N-|n|$ times before division by $N$. These averaged polynomials are called the Fejér means of $f$. The remaining task is to prove that they converge uniformly to $f$.
+
+To estimate their error, we express the same polynomials as integrals against a nonnegative kernel of mass one. The kernel will concentrate near zero, making the integral an average of values of $f$ close to $f(x)$. Expanding the square below produces the terms $e((k-\ell)t/h)$ with $0\le k,\ell<N$. For each $|n|<N$, exactly $N-|n|$ pairs have $k-\ell=n$. This gives the Fejér kernel
 \begin{equation}\label{eq:fejer-kernel}
  K_N(t)=\frac{1}{N}\left|\sum_{k=0}^{N-1}e(kt/h)\right|^2
        =\sum_{|n|<N}\left(1-\frac{|n|}{N}\right)e(nt/h).
 \end{equation}
-It is nonnegative. The average of each character over a period is zero except at index zero, where it is one. Thus the average of $K_N$ over a period is one. In the integral of $f(x-t)e(nt/h)$ substitute $u=x-t$ and use periodicity. With measure $dt/h$ this integral over one period is $c_n e(nx/h)$. The expansion of the Fejér kernel \eqref{eq:fejer-kernel} now gives
+It is nonnegative. The average of each character over a period is zero except at index zero, where it is one. Thus the average of $K_N$ over a period is one.
+
+We next compute what convolution with a single mode does to $f$. Fix $x\in\mathbb R$ and $n\in\mathbb Z$. With $u=x-t$, the endpoints $t=-h/2$ and $t=h/2$ become $u=x+h/2$ and $u=x-h/2$; reversing their order cancels the minus sign in $dt=-du$. Hence
 \[
- \frac{1}{N}\sum_{j=0}^{N-1} S_j(x)
+ \begin{aligned}
+ \frac1h\int_{-h/2}^{h/2}f(x-t)e(nt/h)\,dt
+ &=\frac1h\int_{x-h/2}^{x+h/2}f(u)e(n(x-u)/h)\,du\\
+ &=e(nx/h)\frac1h\int_{x-h/2}^{x+h/2}f(u)e(-nu/h)\,du\\
+ &=e(nx/h)\frac1h\int_0^h f(u)e(-nu/h)\,du\\
+ &=a_n(f) e(nx/h).
+ \end{aligned}
+\]
+The third equality uses the $h$-periodicity of $u\mapsto f(u)e(-nu/h)$: its integral is the same over every interval of length $h$. Thus convolution with the $n$th mode extracts the $n$th coefficient and multiplies it by that mode evaluated at $x$. Applying this calculation term by term to the finite expansion of the Fejér kernel \eqref{eq:fejer-kernel} gives
+\[
+ \frac{1}{N}\sum_{j=0}^{N-1} f_j^{\mathrm{cut}}(x)
    =\frac1h\int_{-h/2}^{h/2}f(x-t)K_N(t)\,dt.
 \]
-Indeed the character of index $n$ occurs in exactly $N-|n|$ partial sums when $|n|<N$.
+The coefficient of $e(nx/h)$ in this integral is $(1-|n|/N)a_n(f)$ for $|n|<N$, exactly as in the finite average. Thus the kernel integral is another expression for the approximating polynomial; it is used to prove convergence.
 
-Write $M=\max_{[0,h]}|f|$. Given $\varepsilon>0$, uniform continuity and periodicity give $0<\delta<h/2$ such that $|f(x-t)-f(x)|<\varepsilon$ for $|t|<\delta$ and every $x$. On $\delta\le|t|\le h/2$, summing the geometric progression gives
+It remains to estimate the error uniformly in $x$. Write $M=\max_{[0,h]}|f|$. Given $\varepsilon>0$, uniform continuity and periodicity give $0<\delta<h/2$ such that $|f(x-t)-f(x)|<\varepsilon$ for $|t|<\delta$ and every $x$. On $\delta\le|t|\le h/2$, summing the geometric progression gives
 \[
  K_N(t)=\frac{\sin^2(\pi Nt/h)}{N\sin^2(\pi t/h)}
  \le \frac{1}{N\sin^2(\pi\delta/h)}.
 \]
-Subtract $f(x)$ inside the convolution using the unit mass of the kernel. Its near part has absolute value at most $\varepsilon$, and its far part at most $2M/(N\sin^2(\pi\delta/h))$. These bounds are independent of $x$, proving uniform convergence.
+Using the unit mass of the kernel, write the error before estimating it:
+\[
+ \frac1N\sum_{j=0}^{N-1}f_j^{\mathrm{cut}}(x)-f(x)
+ =\frac1h\int_{-h/2}^{h/2}(f(x-t)-f(x))K_N(t)\,dt.
+\]
+On $|t|<\delta$, the difference is at most $\varepsilon$ and the kernel has normalized mass at most one. On the remaining interval, the difference is at most $2M$ and the displayed bound for $K_N$ applies. Hence
+\[
+ \left|\frac1N\sum_{j=0}^{N-1}f_j^{\mathrm{cut}}(x)-f(x)\right|
+ \le\varepsilon+\frac{2M}{N\sin^2(\pi\delta/h)}.
+\]
+For fixed $\varepsilon$, choose $\delta$ as above and let $N$ tend to infinity. Since $\varepsilon$ is arbitrary and the bound is independent of $x$, convergence is uniform.
 \end{proof}
+
+This proves uniform density of trigonometric polynomials in the continuous functions on the circle. Explicitly, for any continuous $h$-periodic $f$ and any $\varepsilon>0$, choose $N$ large enough that
+\[
+ \sup_{0\le x\le h}
+ \left|f(x)-\frac1N\sum_{j=0}^{N-1}f_j^{\mathrm{cut}}(x)\right|<\varepsilon.
+\]
+The finite average inside this inequality is the required trigonometric polynomial. Density asks for some polynomial within each prescribed error; it does not require the individual cutoffs $f_N^{\mathrm{cut}}$ themselves to converge uniformly.
 
 \subsection*{Gaussian regularization on the line}
 
@@ -43,12 +79,13 @@ For $a>0$ and $\xi\in\mathbb R$,
 \end{lemma}
 
 \begin{proof}
-Put $g(x)=e^{-\pi x^2}$ and $J=\int_{\mathbb R}g(x)\,dx$. This integral is positive and finite, since the tails are bounded by $e^{-\pi|x|}$ for $|x|\ge1$. Tonelli's theorem and Euclidean polar coordinates give
+First compute the integral at frequency zero. Put $g(x)=e^{-\pi x^2}$ and $J=\int_{\mathbb R}g(x)\,dx$. This integral is positive and finite, since the tails are bounded by $e^{-\pi|x|}$ for $|x|\ge1$. Tonelli's theorem and Euclidean polar coordinates give
 \[
  J^2=\int_{\mathbb R^2} e^{-\pi(x^2+y^2)}\,dx\,dy
    =2\pi\int_0^\infty r e^{-\pi r^2}\,dr=1.
 \]
-For $G(\xi)=\int_{\mathbb R}g(x)e(-x\xi)\,dx$, differentiation under the integral is justified by dominated convergence, since the difference quotients are bounded by the integrable function $2\pi |x|g(x)$. Using $g'(x)=-2\pi xg(x)$ and integrating by parts gives
+
+We now determine the transform at every frequency. For $G(\xi)=\int_{\mathbb R}g(x)e(-x\xi)\,dx$, differentiation under the integral is justified by dominated convergence, since the difference quotients are bounded by the integrable function $2\pi |x|g(x)$. Using $g'(x)=-2\pi xg(x)$ and integrating by parts gives
 \[
  G'(\xi)=i\int_{\mathbb R}g'(x)e(-x\xi)\,dx=-2\pi\xi G(\xi).
 \]
@@ -63,16 +100,25 @@ Let $g$ be a complex Lebesgue integrable function on $\mathbb R$, and suppose it
 \end{theorem}
 
 \begin{proof}
-For $\varepsilon>0$ insert $e^{-\pi\varepsilon^2\xi^2}$ on the right. Substituting the defining integral for $\widehat g$ gives an absolutely integrable double integral, since the product of $|g(u)|$ and this Gaussian is integrable in $(u,\xi)$. Fubini's theorem and the Gaussian transform \eqref{eq:gaussian-fourier-pair} identify the damped expression with
+We first insert a Gaussian factor so that Fubini applies, then remove it by taking a limit. For $\varepsilon>0$, multiply the proposed inverse integrand by $e^{-\pi\varepsilon^2\xi^2}$. Substituting the defining integral for $\widehat g$ gives an absolutely integrable double integral, since the product of $|g(u)|$ and this Gaussian is integrable in $(u,\xi)$. Fubini's theorem and the Gaussian transform \eqref{eq:gaussian-fourier-pair} give
 \[
-  \int_{\mathbb R}g(x-v)k_\varepsilon(v)\,dv,\qquad
-  k_\varepsilon(v)=\varepsilon^{-1}e^{-\pi v^2/\varepsilon^2}.
+ \begin{aligned}
+ &\int_{\mathbb R}\widehat g(\xi)e(x\xi)e^{-\pi\varepsilon^2\xi^2}\,d\xi\\
+ &\quad=\int_{\mathbb R}g(u)\left(\int_{\mathbb R}e^{-\pi\varepsilon^2\xi^2}e((x-u)\xi)\,d\xi\right)du\\
+ &\quad=\int_{\mathbb R}g(u)\varepsilon^{-1}e^{-\pi(x-u)^2/\varepsilon^2}\,du\\
+ &\quad=\int_{\mathbb R}g(x-v)k_\varepsilon(v)\,dv,
+ \qquad k_\varepsilon(v)=\varepsilon^{-1}e^{-\pi v^2/\varepsilon^2}.
+ \end{aligned}
 \]
-This nonnegative kernel has mass one. For any $\eta>0$, choose $\delta>0$ such that $|g(x-v)-g(x)|<\eta$ for $|v|<\delta$. The integral of the difference over this interval is bounded in absolute value by $\eta$. Outside the interval its absolute value is at most
+The last step is the substitution $v=x-u$. The kernel is nonnegative and has mass one, by the substitution $v=\varepsilon w$ and the Gaussian integral.
+
+We next show that this average tends to $g(x)$. For any $\eta>0$, choose $\delta>0$ such that $|g(x-v)-g(x)|<\eta$ for $|v|<\delta$. The integral of the difference over this interval is bounded in absolute value by $\eta$. Outside the interval its absolute value is at most
 \[
  \varepsilon^{-1}e^{-\pi\delta^2/\varepsilon^2}
       \int_{\mathbb R}|g(u)|\,du
   + |g(x)|\int_{|w|\ge\delta/\varepsilon}e^{-\pi w^2}\,dw .
 \]
-Both terms tend to zero as $\varepsilon\downarrow0$. Thus the damped expression tends to $g(x)$. On the frequency side its integrand is bounded in absolute value by $|\widehat g(\xi)|$, so dominated convergence gives the claimed undamped integral.
+Both terms tend to zero as $\varepsilon\downarrow0$. Thus the damped expression tends to $g(x)$.
+
+To identify this limit with the undamped inverse transform, return to the frequency integral. Its integrand is bounded in absolute value by $|\widehat g(\xi)|$, so dominated convergence gives the claimed undamped integral.
 \end{proof}

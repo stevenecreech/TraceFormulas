@@ -1,4 +1,4 @@
-This refresher records the measure-theoretic language used in the volume. The construction of Lebesgue measure and the standard convergence theorems for its integral remain prerequisites.
+This refresher explains the conditions imposed on measures in the volume: regularity, finiteness and invariance. It also records how densities and maps produce new measures. The construction of Lebesgue measure and the standard convergence theorems for its integral remain prerequisites.
 
 \begin{definition}[Sigma-algebras and Borel sets]\label{measure.borel-sets}
 A $\sigma$-algebra on a set $X$ is a collection of subsets containing $X$ and closed under complements in $X$ and countable unions. For a topological space $X$, the Borel $\sigma$-algebra is the smallest $\sigma$-algebra containing every open set. Its members are called Borel sets.
@@ -35,7 +35,7 @@ It is inner regular if, for every Borel set $E$,
 It is regular if both conditions hold.
 \end{definition}
 
-Regularity recovers the measure by approximation from outside by open sets and from inside by compact sets. If $\nu$ is regular and $\nu(E)<\infty$, then for every $\varepsilon>0$ there are $K\subset E\subset U$, with $K$ compact and $U$ open, such that $\nu(U\setminus K)<\varepsilon$.
+Regularity lets us estimate the measure of a set by approximation from outside by open sets and from inside by compact sets. If $\nu$ is regular and $\nu(E)<\infty$, then for every $\varepsilon>0$ there are $K\subset E\subset U$, with $K$ compact and $U$ open, such that $\nu(U\setminus K)<\varepsilon$.
 
 \begin{definition}[Local finiteness]\label{measure.locally-finite}
 A Borel measure is locally finite if every point has an open neighborhood of finite measure.
@@ -61,7 +61,7 @@ For topological spaces $X$ and $Y$ equipped with their Borel $\sigma$-algebras, 
 \end{definition}
 
 \phantomsection\label{measure.density-pushforward}
-Two useful ways to form new measures are weighting and pushforward.
+We will use two ways to form new measures. A density changes the weight assigned to each part of a space; a pushforward transports a measure along a map.
 
 \begin{definition}[Weighted measures and densities]\label{measure.density}
 Let $\nu$ be a Borel measure on $X$ and let $w$ be a nonnegative measurable function on $X$. The measure $\tau$ defined by
@@ -88,7 +88,7 @@ Let $\nu$ be a Borel measure on $X$ and let $f:X\to Y$ be measurable for the Bor
 \]
 \end{definition}
 
-Thus a set in $Y$ is measured by the measure of its preimage in $X$. Correspondingly,
+Thus measuring $E$ in $Y$ amounts to measuring all points of $X$ sent into $E$. For integrals, the corresponding change of variables is
 \[
  \int_Y h\,d(f_*\nu)=\int_X h\circ f\,d\nu
 \]
@@ -111,7 +111,7 @@ On $\mathbb R\times(0,\infty)$, two Borel measures finite on compact sets are eq
 
 We use this standard result without proof. These are the interval and rectangle cases of \href{https://stat.cmu.edu/~arinaldo/Teaching/36752/S18/Notes/lec_notes_1.pdf\#page=10}{A. Rinaldo, \emph{Advanced Probability}, Lecture Notes Set 1 (2018), Section 4.3, Theorem 21}.
 
-The following elementary uniqueness result is a useful model for the general Haar theorem.
+Translation invariance determines interval lengths up to one constant. The next lemma uses the cited uniqueness theorem to extend that conclusion from intervals to all Borel sets; it is the real-line model for Haar uniqueness.
 
 \begin{lemma}[Translation-invariant measure on the line]\label{measure.translation-invariant-line}
 Let $\nu$ be a translation-invariant Borel measure on $\mathbb R$ that is finite on compact sets. Then $\nu=c\,dx$, where $c=\nu([0,1))\geq0$. In particular, this constant is unique.

@@ -1,0 +1,213 @@
+{
+  "started_at_utc": "2026-11-22T18:56:41.206200+00:00",
+  "status": "passed",
+  "human_correspondence_review": "not-reviewed",
+  "scope": "Implemented circle Fourier results in Section 2.1; incomplete chapter coverage",
+  "allowed_foundational_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "commands": [
+    {
+      "stage": "build",
+      "argv": [
+        "lake",
+        "build"
+      ],
+      "cwd": ".",
+      "exit_code": 0
+    },
+    {
+      "stage": "axioms",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "lean/AuditChapter02.lean"
+      ],
+      "cwd": ".",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "lake-manifest.json": "c3d06c4bd61e3f79ce55c83d5b8ceaf73a495aa1822fe117a7227581855e0777",
+    "lakefile.toml": "06085f4a7e9e081e647d7d1c86611192dd2dcceb50bbc20d105bcb8e04547ab1",
+    "lean/AuditChapter02.lean": "e67ca56822a0e98caff9e2e932bbc9cc7f1481ad4d6401e3bc48fc92e6e109d8",
+    "lean/TraceFormulas/Analysis/FiniteCountingKernel.lean": "003491468a9bc3cbc8cb66c91b39ca35302655d57bf955e7918c09092049b7b7",
+    "lean/TraceFormulas/Analysis/FiniteCountingMeasure.lean": "71a35e83184b3dd7616a511c4099e010f0c10776a3b3da3b72b10e95789ff733",
+    "lean/TraceFormulas/Analysis/FiniteKernel.lean": "e9c27965fb0fa680a07aeb739f744051b16b39e3ff996fc3a9d9afeb543aeb27",
+    "lean/TraceFormulas/Analysis/FiniteKernelTrace.lean": "c03495ed27c7d08fb9d74cc9ec5c4044bc01f2d16170a51308c4b754fdff2c29",
+    "lean/TraceFormulas/Analysis/FiniteProjection.lean": "7d5ac7941a94770e28360b196788bd418afd431642ec955bf398e2ab60f0d853",
+    "lean/TraceFormulas/Analysis/FiniteRankTrace.lean": "49e06536fa7f446de93158f6743c1bb9f2e3949a95fc13f58cc4c1880b275cef",
+    "lean/TraceFormulas/Analysis/KernelRepresentatives.lean": "0b9471729fed39841931de4946322705c9622b088c9b9647b75b894ded782585",
+    "lean/TraceFormulas/Analysis/RankOneExample.lean": "4250be4933a256af8f5da03f999255f1f602e3349742b20c3f5ce5a5396ab280",
+    "lean/TraceFormulas/Analysis/RelativeKernel.lean": "67d641d6f5e51c710ee0530612a4721dd0ab48b51c664e3b9153baaac725dc4a",
+    "lean/TraceFormulas/Analysis/SpectralKernel.lean": "68f021fffec797ce7a31fd57c21cff81c91250d083c8e4a2d7895ecb6801943e",
+    "lean/TraceFormulas/Analysis/WeightedKernel.lean": "27efe609425bb7b40b881547fb01cdc01f9a7bf340d74bfe8dff8739ac41c902",
+    "lean/TraceFormulas/Geometry/CuspCoordinate.lean": "7065792d0f4fddc5f91a5d2a5722744268dcdbcfc1dfaebf7593d7c7f7051a0e",
+    "lean/TraceFormulas/Geometry/DiskGeometry.lean": "c275d5c59d5c3c730d7475f2c02d5e6c4cac32d10b1246026e622f6e7082c5a0",
+    "lean/TraceFormulas/Geometry/InvariantGeometry.lean": "2f4687997aec6204ee065afe347252bfd7d2a95228914f652e8d93ede21239c1",
+    "lean/TraceFormulas/Geometry/IsometryTypes.lean": "c41634fd530e80062893373a52b5796d36fa6e7b010e1c2ca5d63f0008118a02",
+    "lean/TraceFormulas/Geometry/Iwasawa.lean": "29046881cb30ce7085b6f3bf7a7ac5cc63f1161caf4dc37dfc703cdd6d34f8a6",
+    "lean/TraceFormulas/Geometry/IwasawaCharacters.lean": "5ad9958117e241e663599a6b127243a5107b083b485f92d2055375ff15b0170e",
+    "lean/TraceFormulas/Geometry/ModularDomain.lean": "0f959db683cf41e48929c918615f0364945b4619475a24e5fa051348d7649a1b",
+    "lean/TraceFormulas/Geometry/RealMobius.lean": "499e78c9109b299d56a7a68b1b48262ad31d515aa4f70b83d6ef0a5de1352e3b",
+    "lean/TraceFormulas/LinearAlgebra/FiniteKernelMeasurements.lean": "eab9febd8c63ead9dd2e960e0e13b7dd65320b50dbebcf8057536bdd726f1c95",
+    "lean/TraceFormulas/LinearAlgebra/FiniteOrthonormal.lean": "fa07df94d8458d9af6e541a10112db5448bba8e6fa738a862122749904aeff54",
+    "lean/TraceFormulas/LinearAlgebra/MatrixTrace.lean": "ebb715be9cfdf061291e6d22969b3dc0d545d19204d8b9ad5ba9ffecbe08fb6a",
+    "lean/TraceFormulas/MeasureTheory/BorelUniqueness.lean": "4fb34a1f9c094fcbb97fc3e460d3986fcc7388840f8b918e9bca99ab3c68da53",
+    "lean/TraceFormulas/MeasureTheory/HaarBasics.lean": "b43bea8c352006d96fba8cd21aebe72543b919fe1e3e0486cbe5289517e02c43",
+    "lean/TraceFormulas/MeasureTheory/RealTranslation.lean": "8e4cc42fbed7f9f0f154269af59863a1bf3342239da5b38cef57ec42ebb80eb2",
+    "lean/TraceFormulas.lean": "5663a312be65bc8524b1d3317724d0bfb22bd66d972ec51e2d5b8072b50cac16",
+    "lean-toolchain": "4a621e65aac8f17691d825e7dfedb432e2658f3a96002cab94fad5320a18c9fc",
+    "scripts/audit_lean.py": "2de16caabdb5e9215953ba8c62c9137e10a267f2f2f02808232f12495f6a0afe",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/Formalization.lean": "c641c2451ace977a782322bdc9c9412ca11c26e046c240fab6f05700f42ad3ad",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/compare-notes.json": "a95989e72f017d80463b7f7f043d8f025fa56227b47e8722be63c3168419fbd4",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/compare.tex": "6f125fbde909f8cb49dc262927bf149ed17b0d8a672395d10904ed3ff6141bbb",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/section.json": "e2f7bc6785737c630a32ef6086bc3c6b903aa8527d90570a33fedf6743eff00c",
+    "volumes/Volume01/A/chapters/Chapter02/sections/Section01/text.tex": "5d33692e471117e364983741276b17e16c51d33f0c2a325ee903fda62765fc1b"
+  },
+  "toolchain_pin": "leanprover/lean4:v4.21.0-rc3",
+  "lean_version": "Lean (version 4.21.0-rc3, arm64-apple-darwin23.6.0, commit 6741444a63ee, Release)",
+  "verified_lean_version": "4.21.0-rc3",
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "revision": "39d8416ae1e1083477f7546f1fd10e460ad37936",
+      "tracked_source_clean": true
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "revision": "1603151ac0db4e822908e18094f16acc250acaff",
+      "tracked_source_clean": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "revision": "6c62474116f525d2814f0157bb468bf3a4f9f120",
+      "tracked_source_clean": true
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "revision": "e25fe66cf13e902ba550533ef681cc35a9f18dc2",
+      "tracked_source_clean": true
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "revision": "6980f6ca164de593cb77cd03d8eac549cc444156",
+      "tracked_source_clean": true
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "revision": "c3a19fa17982c5c1413fea335f371869b8b12e1d",
+      "tracked_source_clean": true
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "revision": "e1d2994e0acdee2f0c03c9d84d28a5df34aa0020",
+      "tracked_source_clean": true
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "revision": "ef9acd3acba42efed1162b7e9112e668c09916aa",
+      "tracked_source_clean": true
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "revision": "a0abd472348dd725adbb26732e79b26e7e220913",
+      "tracked_source_clean": true
+    }
+  ],
+  "dependency_verification_stages": [
+    "before-build",
+    "after-build",
+    "after-axioms"
+  ],
+  "declarations": [
+    {
+      "declaration": "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_finite_polynomial",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "declaration": "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_interval_formula",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "declaration": "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_of_uniform_series",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "declaration": "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_of_uniform_series._proof_1_1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "declaration": "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_of_uniform_series._proof_1_2",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "declaration": "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_of_uniform_series._proof_1_3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_single_mode",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "declaration": "TraceFormulas.Volume01.A.Chapter02.Section01.mode_orthogonality_interval",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    {
+      "declaration": "TraceFormulas.Volume01.A.Chapter02.Section01.mode_orthogonality_interval._proof_1_1",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "audited_declaration_count": 9,
+  "finished_at_utc": "2026-11-22T19:02:02.690764+00:00",
+  "log_sha256": {
+    "build.log": "8b0c7e7d5197f902f0a73744aaf54edc1530206035fc84c4efc6e3981f1c42cf",
+    "axioms.log": "bb6d16657bec5ced506b1f978b9f6177ae39836d4948a230e3842cbd43780e32"
+  }
+}

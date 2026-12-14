@@ -1,0 +1,10 @@
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_finite_polynomial","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.mode_orthogonality_interval._proof_1_1","axioms":["propext"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.mode_orthogonality_interval","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_of_uniform_series._proof_1_2","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_of_uniform_series._proof_1_3","axioms":["propext","Classical.choice","Quot.sound"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_of_uniform_series","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_of_uniform_series._proof_1_1","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_single_mode","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_JSON {"declaration":"TraceFormulas.Volume01.A.Chapter02.Section01.coefficient_interval_formula","axioms":["propext","Quot.sound","Classical.choice"]}
+AXIOM_AUDIT_CHECKED 9

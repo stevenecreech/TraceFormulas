@@ -128,6 +128,12 @@ def check_comparison_sections(page, chapter, status):
         assert cards.count() == statements.count() > 0, row['sectionId']
         missing = cards.filter(has_not=page.locator('.formal-reference-note a[href*="#L"]:visible'))
         assert missing.count() == 0, (row['sectionId'], missing.locator('.natural-statement strong').all_text_contents())
+        for token, statement in row.get('mathlibStatements', {}).items():
+            url = row['referenceLinks'][token]
+            entries = cards.locator(f'.mathlib-statements a[href="{url}"]')
+            matches = entries.filter(has_text=statement['name'])
+            assert matches.count() > 0, (row['sectionId'], token)
+            assert matches.first.locator('xpath=../following-sibling::pre/code').text_content() == statement['signature']
         if not row['leanSource']:
             assert section.get_by_text('No Lean source has been written for this section.', exact=True).count() == 1
             continue
@@ -274,15 +280,21 @@ def main():
                 assert page.locator('#map-focus option').nth(1).inner_text().startswith('A.1 · ')
                 assert page.locator('#map-focus option').nth(2).inner_text().startswith('A.2 · ')
                 page.goto(base + '?volume=v1a#/chapter/v1a-ch02/read')
-                page.locator('[id="unfolding.cusp-average"]').wait_for()
+                page.locator('#v1a-ch02-s4 [id="convergence.parameter-derivative"]').wait_for()
                 page.evaluate('async () => { await MathJax.typesetPromise(); }')
                 check_math(page)
-                assert page.locator('.section-number').all_text_contents() == [f'SECTION 2.{i}' for i in range(1, 7)]
+                assert page.locator('.section-number').all_text_contents() == [f'SECTION 2.{i}' for i in range(1, 6)]
                 assert page.locator('#v1a-ch02-s6 .section-number').inner_text() == 'SECTION 2.4'
                 assert page.locator('#v1a-ch02-s4 .section-number').inner_text() == 'SECTION 2.5'
-                assert page.locator('#v1a-ch02-s5 .section-number').inner_text() == 'SECTION 2.6'
                 page.locator('a.tab[href$="/compare"]').click()
                 check_comparison_sections(page, chapters['v1a-ch02'], 'in progress')
+                page.set_viewport_size({'width': 390, 'height': 844})
+                library_panel = page.locator('#v1a-ch02-s1 .mathlib-statements').first
+                assert library_panel.get_attribute('open') is None
+                library_panel.locator('summary').click()
+                assert library_panel.locator('pre code').first.is_visible()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                page.set_viewport_size({'width': 1440, 'height': 1100})
                 page.goto(base + '?volume=v1a#/chapter/v1a-ch01/read')
                 page.locator('#v1a-ch01-s1 .prose').wait_for()
                 page.evaluate('async () => { await MathJax.typesetPromise(); }')

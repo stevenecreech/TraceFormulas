@@ -1,0 +1,40 @@
+The transformation law and the condition at infinity define the spaces on which the holomorphic trace formulas act. The \hyperref[modular.cusp-stabilizer]{single-cusp theorem} makes one cusp expansion sufficient at level one.
+
+\begin{definition}[Modular forms and cusp forms]\label{modular.form-spaces}
+For $k\in\mathbb Z$, let $M_k$ be the complex vector space of holomorphic functions $f$ on $\mathbb H$ such that $f|_k\gamma=f$ for every $\gamma\in\Gamma$ and $f$ is holomorphic at infinity. Its subspace $S_k$ consists of those $f$ that vanish at infinity. The elements of $M_k$ and $S_k$ are called \emph{modular forms} and \emph{cusp forms} of weight $k$, respectively.
+\end{definition}
+
+The $S$ and $T$ transformation laws \eqref{eq:modular-ST-transformations} suffice to test slash invariance. The \hyperref[hyperbolic.central-sign]{central sign} forces $M_k=S_k=\{0\}$ for odd $k$.
+
+\begin{proposition}[Fourier expansions of forms]\label{modular.form-fourier-expansion}
+For $f\in M_k$ the expansion is
+\begin{equation}\label{eq:modular-q-expansion}
+ f(z)=\sum_{n=0}^{\infty}a_n(f)q^n,\qquad q=e(z).
+\end{equation}
+For $f\in S_k$ the constant coefficient is zero. For every $Y>0$, the series converges absolutely and uniformly on $\operatorname{Im}z\geq Y$. The constant-term map $a_0\colon M_k\to\mathbb C$ is linear with kernel $S_k$.
+\end{proposition}
+
+\begin{proof}
+The transformation by $T$ gives period $1$. The \hyperref[modular.periodic-expansion]{periodic expansion} and the \hyperref[modular.cusp-holomorphy-criterion]{cusp criterion} remove the negative coefficients and identify $a_0(f)$ with the value at the cusp. For $\operatorname{Im}z\geq Y$, one has $|q|\leq e^{-2\pi Y}<1$, and the Taylor series converges absolutely uniformly on this closed subdisk. Taking the value at $q=0$ is linear. Its kernel is the vanishing condition defining $S_k$.
+\end{proof}
+
+\begin{definition}[Order at the cusp]\label{modular.order-at-infinity}
+For a nonzero form $f\in M_k$, the order at infinity $\operatorname{ord}_\infty(f)$ is the least integer $n\geq0$ for which $a_n(f)\ne0$. It is the order of vanishing of its extension in the local coordinate $q$ at $0$.
+\end{definition}
+
+\begin{proposition}[Products of forms]\label{modular.form-products}
+If $f\in M_k$ and $g\in M_\ell$, then $fg\in M_{k+\ell}$. If either factor is cuspidal, then $fg\in S_{k+\ell}$. For nonzero factors the orders at infinity add.
+\end{proposition}
+
+\begin{proof}
+For $\gamma\in\Gamma$, multiplying the two transformation laws gives
+\[
+ (fg)(\gamma\cdot z)=j(\gamma,z)^k f(z)\,j(\gamma,z)^\ell g(z)
+ =j(\gamma,z)^{k+\ell}(fg)(z).
+\]
+The product is holomorphic on $\mathbb H$, and its extension at the cusp is the product of the two holomorphic extensions. Thus $a_0(fg)=a_0(f)a_0(g)$. In the $q$-expansions \eqref{eq:modular-q-expansion}, if the first nonzero terms are $a_m(f)q^m$ and $a_n(g)q^n$, the first nonzero term of the product is $a_m(f)a_n(g)q^{m+n}$.
+\end{proof}
+
+\begin{example}[Vanishing forced by elliptic stabilizers]\label{modular.elliptic-vanishing}
+The \hyperref[modular.elliptic-stabilizers]{elliptic stabilizers} give two useful tests for $f\in M_k$. At $i$, the fixed point of $S$, the transformation law gives $f(i)=i^k f(i)$, so $f(i)=0$ if $4\nmid k$. At $\rho=(-1+i\sqrt3)/2$, the fixed point of $ST$, the factor is $j(ST,\rho)=\rho+1=\exp(\pi i/3)$. Hence $f(\rho)=0$ if $6\nmid k$. These forced zeros will enter the \hyperref[v1a-ch04-s3]{valence formula}.
+\end{example}

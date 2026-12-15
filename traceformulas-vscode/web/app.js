@@ -269,7 +269,22 @@ function relatedDeclarationsHTML(indices,declarations) {
     return '<article class="related-declaration"><p><code>'+esc(declaration.name)+'</code><span>'+esc(declaration.kind)+'</span></p><pre><code>'+esc(code)+'</code></pre></article>';
   }).join('')+'</div></details>';
 }
-function statementPairHTML(block, declarations, note, links) {
+function mathlibStatementsHTML(tokens, statements, links, expanded) {
+  const cited = new Map();
+  for (const token of tokens) {
+    const statement = statements.get(token);
+    if (statement) cited.set(statement.name, { ...statement, url: links.get(token) });
+  }
+  if (!cited.size) return '';
+  const rows = [...cited.values()].map(({name, signature, url}) =>
+    '<article class="related-declaration"><p><a href="' + esc(contentURL(url)) +
+    '" target="_blank" rel="noopener noreferrer"><code>' + esc(name) + '</code></a></p>' +
+    '<pre><code>' + esc(signature) + '</code></pre></article>').join('');
+  return '<details class="related-declarations mathlib-statements"' + (expanded ? ' open' : '') +
+    '><summary>Mathlib statements (' + cited.size + ')</summary>' +
+    '<div class="related-declaration-list">' + rows + '</div></details>';
+}
+function statementPairHTML(block, declarations, note, links, mathlibStatements) {
   const isDefinition = block.kind === 'definition';
   const bookLabel = isDefinition ? 'Natural-language definition' : 'Natural-language statement';
   let leanLabel = isDefinition ? 'Lean definition' : 'Lean statement';
@@ -293,6 +308,7 @@ function statementPairHTML(block, declarations, note, links) {
     }).join('');
     content = '<p class="formal-reference-note">' + body + '</p>';
     if (selected) content += leanDeclarationHTML(selected, true);
+    content += mathlibStatementsHTML(localNames, mathlibStatements, links, !selected);
   } else {
     selected = declarations[suggestedLeanIndex(block, declarations)];
     const empty = isDefinition ? 'A formal reference for this definition has yet to be recorded.' : 'A formal reference for this result has yet to be recorded.';
@@ -313,8 +329,9 @@ function compareView(c) {
     const blocks=comparisonResultBlocks(row.book),declarations=comparisonLeanDeclarations(row.lean);
     const notes = new Map(Object.entries(row.referenceNotes || row.mathlibNotes || {}));
     const links = new Map(Object.entries(row.referenceLinks || {}));
+    const mathlibStatements = new Map(Object.entries(row.mathlibStatements || {}));
     const pairs = blocks.length
-      ? blocks.map(block => statementPairHTML(block, declarations, notes.get(block.id), links)).join('')
+      ? blocks.map(block => statementPairHTML(block, declarations, notes.get(block.id), links, mathlibStatements)).join('')
       : '<p class="statement-empty">No theorem, proposition, lemma, corollary, or definition blocks were found in this section.</p>';
     const sourcePanels='<details class="comparison-source"><summary>Full written section</summary>'+prose(row.book||'<p>The exposition is in preparation.</p>')+'</details><details class="comparison-source"><summary>Full Lean source</summary>'+(row.lean?'<pre class="lean-source"><code>'+esc(row.lean)+'</code></pre>':'<p class="statement-empty">No Lean source has been written for this section.</p>')+'</details>';
     return '<article class="comparison" id="'+row.sectionId+'"><header class="comparison-heading"><div><p class="eyebrow">'+esc(formalStatusLabel(row.status))+'</p><h2>'+esc(row.title)+'</h2></div><div class="comparison-downloads">'+sourceLink(row.texSource,'LaTeX source')+sourceLink(row.leanSource,'Lean source')+'</div></header><p class="comparison-guidance">Open a declaration name to read its Lean source. Each reference describes how much of the manuscript statement it covers.</p><div class="comparison-pairs">'+pairs+'</div>'+(row.notes?'<section class="comparison-notes"><p class="eyebrow">Alignment notes</p>'+prose(row.notes)+'</section>':'')+sourcePanels+'</article>';

@@ -136,7 +136,7 @@
       "id": "v1a-ch02",
       "number": 2,
       "title": "Fourier Analysis, Mellin Transforms, and Unfolding",
-      "description": "From periodic functions, Poisson summation and Mellin inversion, identify the common Fourier transform on abelian groups. Use cosets to unfold integrals and bound the errors from truncating them.",
+      "description": "From periodic functions, Poisson summation and Mellin inversion, identify the common Fourier transform on abelian groups. Use cosets to unfold integrals, then give an absolute tail bound and a criterion for differentiation under the integral.",
       "sections": [
         {
           "id": "v1a-ch02-s1",
@@ -156,11 +156,7 @@
         },
         {
           "id": "v1a-ch02-s4",
-          "title": "A general unfolding lemma"
-        },
-        {
-          "id": "v1a-ch02-s5",
-          "title": "Convergence, domination, and truncation"
+          "title": "Unfolding and convergence"
         }
       ],
       "endpoint": "A reusable analytic toolkit and a precise meaning for “unfolding gives.”",
@@ -492,7 +488,7 @@
       "id": "v1a-ch13",
       "number": 13,
       "title": "Eisenstein Series",
-      "description": "Construct the nonholomorphic Eisenstein series in a half-plane of convergence and calculate its Fourier expansion. Develop its constant term and scattering coefficient, then establish continuation, the functional equation, and residue statements. Introduce incomplete Eisenstein series through Mellin inversion.",
+      "description": "Construct the nonholomorphic Eisenstein series in a half-plane of convergence and calculate its Fourier expansion. Develop its constant term and scattering coefficient, then establish continuation, the functional equation, and residue statements. Introduce incomplete Eisenstein series from compactly supported height functions, recover them from the ordinary series by Mellin inversion, and use unfolding to compute their pairings.",
       "sections": [
         {
           "id": "v1a-ch13-s1",
@@ -524,7 +520,7 @@
       "id": "v1a-ch14",
       "number": 14,
       "title": "Truncation and the Maass–Selberg Relations",
-      "description": "Introduce both geometric cusp truncation and analytic truncation of Eisenstein series. Derive the Maass–Selberg relations from Green identities, retaining boundary terms. Explain coincident-parameter limits and the resulting scattering identities.",
+      "description": "Introduce geometric cusp truncation, including a power-growth estimate for the discarded tail, and analytic truncation of Eisenstein series. Derive the Maass–Selberg relations from Green identities, retaining boundary terms. Explain coincident-parameter limits and the resulting scattering identities.",
       "sections": [
         {
           "id": "v1a-ch14-s1",

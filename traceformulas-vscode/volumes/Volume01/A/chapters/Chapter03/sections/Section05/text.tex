@@ -1,0 +1,54 @@
+The product of one weight-$k$ form with the complex conjugate of another changes by a positive real factor under $\Gamma$. The weight $y^k$ cancels this factor, so the weighted product can be integrated over the modular quotient.
+
+\begin{lemma}[Invariance of the Petersson integrand]\label{modular.petersson-invariance}
+For $f,g\in M_k$, the function $z\mapsto f(z)\overline{g(z)}(\operatorname{Im}z)^k$ is $\Gamma$-invariant.
+\end{lemma}
+
+\begin{proof}
+For $\gamma\in\Gamma$, multiplication of the transformation laws gives
+\[
+ f(\gamma\cdot z)\overline{g(\gamma\cdot z)}
+ =|j(\gamma,z)|^{2k} f(z)\overline{g(z)}.
+\]
+The Möbius imaginary-part formula \eqref{eq:mobius-imaginary-part} gives $(\operatorname{Im}(\gamma\cdot z))^k=y^k|j(\gamma,z)|^{-2k}$. Multiplying the two identities cancels the powers of $|j(\gamma,z)|$. The resulting function has the same value on every point of an orbit, so it also descends to the effective quotient.
+\end{proof}
+
+\begin{proposition}[Absolute convergence of the pairing]\label{modular.petersson-convergence}
+Let $f,g\in M_k$. The quotient integral of $f(z)\overline{g(z)}y^k$ with respect to $d\mu=dx\,dy/y^2$ converges absolutely if at least one of $f,g$ is cuspidal. If both constant terms are nonzero, it converges absolutely exactly when $k<1$.
+\end{proposition}
+
+\begin{proof}
+Compute the integral over $\mathcal F$ using the \hyperref[modular.quotient-measure]{geometric quotient measure}. For $Y>1$, the portion with $y\leq Y$ is compact in $\mathbb H$, so the continuous integrand is bounded there and that portion has finite area. The remaining part is the strip $-1/2\leq x\leq1/2$, $y>Y$. On it the absolute integral is
+\[
+ \int_Y^\infty y^{k-2}\int_{-1/2}^{1/2}|f(x+iy)|\,|g(x+iy)|\,dx\,dy.
+\]
+If one factor is a cusp form, the \hyperref[modular.cusp-decay]{cusp decay estimate} bounds it by a constant times $e^{-2\pi y}$. The other factor is bounded at infinity. The horizontal integral is therefore $O(e^{-2\pi y})$, which gives an integrable majorant even after multiplication by $y^{k-2}$.
+
+If both constant terms are nonzero, the leading-term estimate \eqref{eq:modular-leading-cusp-term} with $m=0$ gives uniform limits $f(x+iy)\to a_0(f)$ and $g(x+iy)\to a_0(g)$. Thus the horizontal integral is bounded above and bounded away from zero for all sufficiently large $y$. The remaining convergence condition is the convergence of $\int_Y^\infty y^{k-2}\,dy$, which holds exactly when $k<1$.
+\end{proof}
+
+\begin{definition}[Petersson inner product]\label{modular.petersson-inner-product}
+On $S_k$, define
+\begin{equation}\label{eq:modular-petersson-pairing}
+ \begin{aligned}
+ \langle f,g\rangle_{S_k}
+ &=\int_{\Gamma\backslash\mathbb H} f(z)\overline{g(z)}y^k\,d\mu(z)\\
+ &=\int_{\mathcal F} f(z)\overline{g(z)}y^{k-2}\,dx\,dy .
+ \end{aligned}
+\end{equation}
+This is linear in its first argument. The corresponding norm is $\|f\|_{S_k}=\langle f,f\rangle_{S_k}^{1/2}$.
+\end{definition}
+
+The normalization in the Petersson formula \eqref{eq:modular-petersson-pairing} is that of geometric hyperbolic area, for which the \hyperref[modular.quotient-area]{modular quotient has area $\pi/3$}. The two matrix lifts $\gamma$ and $-\gamma$ determine one translate in the effective tiling, so the region integral occurs once. The same formula for the integral pairs a cusp form with a modular form of the same weight, by the \hyperref[modular.petersson-convergence]{absolute convergence proposition}. As a normalization check, the weight-zero integral of the pair $1,1$ equals $\pi/3$.
+
+\begin{proposition}[Positive definiteness]\label{modular.petersson-positive-definite}
+The Petersson pairing makes $S_k$ a complex inner-product space.
+\end{proposition}
+
+\begin{proof}
+The integrals converge by the \hyperref[modular.petersson-convergence]{absolute convergence proposition}, and invariance makes them independent of the choice of measurable fundamental domain by \hyperref[unfolding.measurable-domain]{quotient integration modulo null sets}. Linearity in the first argument, conjugate linearity in the second, and Hermitian symmetry follow from the integral. For $f=g$, its integrand is the nonnegative function $y^k|f(z)|^2$.
+
+If $f\ne0$, the identity theorem gives a point in the nonempty open set $\mathcal F^\circ$ at which $f$ is nonzero. On a sufficiently small closed disk around that point lying in $\mathcal F^\circ$, the integrand $y^k|f(z)|^2$ has a positive lower bound by continuity. The disk has positive hyperbolic area, so its contribution to $\langle f,f\rangle_{S_k}$ is positive.
+\end{proof}
+
+This inner product supplies the orthonormal bases used for the \hyperref[v1a-ch05-s4]{spectral decomposition of Hecke operators} and the \hyperref[v1a-ch06-s3]{pairing of Poincaré series with cusp forms}.

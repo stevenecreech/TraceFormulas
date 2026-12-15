@@ -1,4 +1,4 @@
-"""Source links for declarations cited on Compare cards."""
+"""Source links and pinned Mathlib statements for Compare cards."""
 
 from collections import defaultdict
 import html
@@ -62,6 +62,7 @@ def reference_links(root, chapters, output=None):
 
     catalog_path = root / "scripts/mathlib-sources.json"
     mathlib = {}
+    mathlib_statements = {}
     if catalog_path.exists():
         catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
         lock = json.loads((root / "lake-manifest.json").read_text(encoding="utf-8"))
@@ -70,16 +71,25 @@ def reference_links(root, chapters, output=None):
             raise ValueError("Refresh scripts/mathlib-sources.json for the locked Mathlib revision")
         prefix = f"https://github.com/leanprover-community/mathlib4/blob/{revision}/"
         mathlib = {name: prefix + location for name, location in catalog["declarations"].items()}
+        mathlib_statements = catalog.get("statements", {})
+        if mathlib_statements.keys() != mathlib.keys() or not all(
+            isinstance(signature, str) and signature.strip() for signature in mathlib_statements.values()
+        ):
+            raise ValueError("Refresh the pinned signatures with scripts/export_mathlib_statements.py")
 
     published = set()
     for row in rows:
         links = {}
+        statements = {}
         for label, note in row["referenceNotes"].items():
             tokens = re.findall(r"`([^`]+)`", note)
             for token in tokens:
                 # A note can quote an expression such as 'Measure ℝ'.
                 name = token.split()[0] if token.strip() else ""
-                target = local[row["leanSource"]].get(name) or mathlib.get(name)
+                target = local[row["leanSource"]].get(name)
+                if not target and name in mathlib:
+                    target = mathlib[name]
+                    statements[token] = {"name": name, "signature": mathlib_statements[name]}
                 if not target and len(library[name]) == 1:
                     target = next(iter(library[name]))
                 if target:
@@ -91,3 +101,5 @@ def reference_links(root, chapters, output=None):
             if not any(token in links for token in tokens):
                 raise ValueError(f"{row['sectionId']}: {label} needs a resolvable Lean declaration in its reference note")
         row["referenceLinks"] = links
+        if statements:
+            row["mathlibStatements"] = statements

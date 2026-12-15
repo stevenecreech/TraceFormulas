@@ -1,7 +1,15 @@
 {
   "videos": [],
-  "prerequisites": [],
-  "resources": [],
+  "prerequisites": [
+    "v1a-ch01",
+    "v1a-ch02"
+  ],
+  "resources": [
+    {
+      "title": "Don Zagier, Elliptic Modular Forms and Their Applications, §2, Proposition 8 (cusp-form coefficient growth)",
+      "url": "https://people.mpim-bonn.mpg.de/zagier/files-restricted/doi/10.1007/978-3-540-74119-0/fulltext.pdf#page=32"
+    }
+  ],
   "exercises": [],
   "explorations": [],
   "formal": {
@@ -9,5 +17,11 @@
     "url": "",
     "declarations": []
   },
-  "sectionPrerequisites": {}
+  "sectionPrerequisites": {
+    "v1a-ch03-s1": ["v1a-ch01-s1", "v1a-ch01-s3"],
+    "v1a-ch03-s2": ["v1a-ch01-s4", "v1a-ch02-s1"],
+    "v1a-ch03-s3": ["v1a-ch03-s1", "v1a-ch03-s2"],
+    "v1a-ch03-s4": ["v1a-ch03-s3", "v1a-ch01-s3"],
+    "v1a-ch03-s5": ["v1a-ch03-s4", "v1a-ch01-s5", "v1a-ch02-s4"]
+  }
 }

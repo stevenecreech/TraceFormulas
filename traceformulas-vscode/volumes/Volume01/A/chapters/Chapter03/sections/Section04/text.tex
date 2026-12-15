@@ -1,0 +1,94 @@
+The ordinary absolute value of a form changes under $\Gamma$. Multiplying it by $y^{k/2}$ compensates for that change. Bounds on the resulting function over the fundamental domain therefore give bounds over all of $\mathbb H$.
+
+\begin{lemma}[Invariant weighted absolute value]\label{modular.weighted-absolute-value}
+For any $g\in\operatorname{GL}_2^+(\mathbb R)$ and $z=x+iy\in\mathbb H$, the slash operator satisfies
+\begin{equation}\label{eq:modular-weighted-absolute-value}
+ y^{k/2}|(f|_k g)(z)|=(\operatorname{Im}(g\cdot z))^{k/2}|f(g\cdot z)|.
+\end{equation}
+In particular, if $f\in M_k$, then $z\mapsto y^{k/2}|f(z)|$ is $\Gamma$-invariant.
+\end{lemma}
+
+\begin{proof}
+The \hyperref[hyperbolic.positive-determinant]{imaginary-part formula for positive determinant} gives $\operatorname{Im}(g\cdot z)=y\det(g)/|j(g,z)|^2$. Taking absolute values in the slash formula \eqref{eq:modular-slash} therefore gives
+\[
+ y^{k/2}|(f|_k g)(z)|
+ =\left(\frac{y\det(g)}{|j(g,z)|^2}\right)^{k/2}|f(g\cdot z)|.
+\]
+For $\gamma\in\Gamma$, the defining invariance $f|_k\gamma=f$ gives the last assertion.
+\end{proof}
+
+\begin{proposition}[Decay at infinity]\label{modular.cusp-decay}
+Every $f\in M_k$ satisfies $f(x+iy)=a_0(f)+O(e^{-2\pi y})$ as $y\to\infty$, uniformly in $x$. For $f\ne0$ and $m=\operatorname{ord}_\infty(f)$, one has the more precise formula
+\begin{equation}\label{eq:modular-leading-cusp-term}
+ f(x+iy)=a_m(f)e\bigl(m(x+iy)\bigr)+O(e^{-2\pi(m+1)y})
+\end{equation}
+uniformly in $x$. In particular, every $f\in S_k$ satisfies $f(x+iy)=O(e^{-2\pi y})$.
+\end{proposition}
+
+\begin{proof}
+In the $q$-coordinate the holomorphic extension satisfies $F(0)=a_0(f)$. The quotient $(F(q)-a_0(f))/q$ extends holomorphically to $0$ by the Taylor expansion. It is bounded on any closed subdisk of $|q|<1$. This gives the first estimate since $|q|=e^{-2\pi y}$. For the sharper formula, the \hyperref[modular.order-at-infinity]{definition of the order} gives that $(F(q)-a_m(f)q^m)/q^{m+1}$ also extends holomorphically to $0$. The same boundedness argument gives a uniform error of size $|q|^{m+1}$. A nonzero cusp form has $m\geq1$, and the zero form satisfies the decay bound as well.
+\end{proof}
+
+\begin{proposition}[Growth of cusp-form coefficients]\label{modular.cusp-coefficient-growth}
+If $f\in S_k$, then $y^{k/2}|f(x+iy)|$ is bounded on $\mathbb H$, and
+\[
+ |a_n(f)|=O(n^{k/2})\qquad(n\geq1).
+\]
+\end{proposition}
+
+\begin{proof}
+On $\mathcal F$ the decay at infinity bounds $y^{k/2}|f(x+iy)|$ for large $y$. On the rest of $\mathcal F$, the strip condition $|x|\leq1/2$ and the height lower bound \eqref{eq:modular-height-lower-bound} keep the points in a compact subset of $\mathbb H$. The weighted absolute value is continuous and hence bounded on this compact part. By the \hyperref[modular.fundamental-domain]{fundamental-domain theorem}, each point has a translate in $\mathcal F$. The \hyperref[modular.weighted-absolute-value]{invariance of the weighted absolute value} gives the same bound on all of $\mathbb H$.
+
+Write $C$ for this bound. The horizontal coefficient formula \eqref{eq:modular-fourier-coefficient} gives
+\[
+ |a_n(f)|\leq e^{2\pi n y}\int_0^1 |f(x+iy)|\,dx
+ \leq C e^{2\pi n y} y^{-k/2}.
+\]
+Take $y=1/n$. Then the exponential factor is $e^{2\pi}$ and $y^{-k/2}=n^{k/2}$, proving the estimate.
+\end{proof}
+
+\begin{proposition}[Growth of general modular-form coefficients]\label{modular.form-coefficient-growth}
+For $k\geq0$ and $f\in M_k$, there is a constant $C$ such that
+\[
+ |f(x+iy)|\leq C y^{-k}\qquad(0<y\leq1).
+\]
+In particular, $|a_n(f)|=O(n^k)$ for $n\geq1$.
+\end{proposition}
+
+\begin{proof}
+The cusp limit and continuity on the compact truncation of $\mathcal F$ give a bound $|f(w)|\leq C$ for $w\in\mathcal F$. Choose $\gamma=\begin{smallpmatrix}a&b\\c&d\end{smallpmatrix}$ with $w=\gamma\cdot z\in\mathcal F$. The modular imaginary-part formula \eqref{eq:mobius-imaginary-part} gives
+\[
+ \operatorname{Im}w=\frac{y}{(cx+d)^2+c^2y^2}.
+\]
+If $c=0$, then $d=\pm1$ and $\operatorname{Im}w=y\leq1/y$. If $c\ne0$, then $|c|\geq1$, so the denominator is at least $y^2$ and again $\operatorname{Im}w\leq1/y$. Since $k\geq0$, the weighted absolute value identity \eqref{eq:modular-weighted-absolute-value} gives
+\[
+ |f(z)|=\left(\frac{\operatorname{Im}w}{y}\right)^{k/2}|f(w)|
+ \leq C y^{-k}.
+\]
+Using the horizontal coefficient formula \eqref{eq:modular-fourier-coefficient} at $y=1/n$ gives $|a_n(f)|\leq C e^{2\pi} n^k$.
+\end{proof}
+
+\begin{proposition}[Negative weights]\label{modular.negative-weights}
+For $k<0$ one has $M_k=\{0\}$.
+\end{proposition}
+
+\begin{proof}
+Suppose $f\in M_k$ is nonzero. The invariant function $y^{k/2}|f(z)|$ tends to zero uniformly at high points of $\mathcal F$, because $f$ is bounded there and $k<0$. It takes a positive value somewhere in $\mathcal F$, since every orbit meets $\mathcal F$ and $f$ is nonzero somewhere. Cutting off the part where the function is smaller than this value shows that it attains a positive maximum on the compact part. By invariance this is a global maximum on $\mathbb H$.
+
+Near a point of positive maximum the form is nonvanishing, so $\log|f|$ is harmonic there as the real part of a local holomorphic logarithm. At that point $\log(y^{k/2}|f|)$ also has a local maximum. Its Euclidean Laplacian is
+\[
+ (\partial_x^2+\partial_y^2)\left(\log|f|+\frac{k}{2}\log y\right)
+ =-\frac{k}{2y^2}>0.
+\]
+This contradicts the fact that both pure second derivatives of a smooth real function at a local maximum are nonpositive.
+\end{proof}
+
+\begin{proposition}[Weight zero]\label{modular.weight-zero}
+The space $M_0$ consists of the constant functions and $S_0=\{0\}$.
+\end{proposition}
+
+\begin{proof}
+We use the maximum modulus principle, which says that a holomorphic function on a connected domain is constant if its absolute value attains an interior maximum. See \href{https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/b1a90df19f643b974555bbbb93138a48_MIT18_04S18_topic4.pdf}{Orloff, \emph{Cauchy's Integral Formula}, \S4.6.4}.
+
+For $f\in M_0$ the function $|f|$ is invariant and converges uniformly to $|a_0(f)|$ at infinity. If $|f(z)|>|a_0(f)|$ somewhere, the compact truncation of $\mathcal F$ attains the global maximum of $|f|$ by the same compactness argument as for \hyperref[modular.negative-weights]{negative weights}. The maximum modulus principle on $\mathbb H$ then makes $f$ constant. Otherwise $|f(z)|\leq |a_0(f)|$ for all $z$. Its holomorphic extension in the $q$-disk attains its maximum modulus at the interior point $q=0$, so the same principle in the disk makes it constant. Every constant satisfies the weight-zero law, and its value at the cusp is that constant.
+\end{proof}

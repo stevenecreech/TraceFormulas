@@ -1,0 +1,46 @@
+Let $f$ be holomorphic on $\mathbb H$ and satisfy $f(z+1)=f(z)$. Use the \hyperref[modular.cusp-parameter]{width-one cusp parameter} $q=e(z)=\exp(2\pi i z)$. On the horizontal line $z=x+iy$, increasing $x$ from $0$ to $1$ traces the circle of radius $e^{-2\pi y}$ once counterclockwise. Increasing $y$ shrinks that circle toward $q=0$.
+
+\begin{proposition}[Laurent expansion of a periodic function]\label{modular.periodic-expansion}
+There is a unique holomorphic function $F$ on $0<|q|<1$ such that $f(z)=F(e(z))$. The Laurent expansion of $F$ gives the Fourier expansion of $f$,
+\[
+ f(z)=\sum_{n\in\mathbb Z} a_n(f)e(nz),
+\]
+absolutely and locally uniformly on $\mathbb H$. For every $n\in\mathbb Z$ and $y>0$, its coefficient is
+\begin{equation}\label{eq:modular-fourier-coefficient}
+ \begin{aligned}
+ a_n(f)
+ &=\int_0^1 f(x+iy)e\bigl(-n(x+iy)\bigr)\,dx\\
+ &=e^{2\pi n y}\int_0^1 f(x+iy)e(-nx)\,dx.
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For any $q$ with $0<|q|<1$, a preimage under $e$ has height $y=-\log|q|/(2\pi)>0$, and two preimages differ by an integer. Thus $F(q)=f(z)$ is independent of the preimage $z$. Since $e'(z)=2\pi i e(z)\ne0$, the holomorphic inverse function theorem supplies a local inverse at each preimage. This writes $F$ locally as a composition of holomorphic functions.
+
+The Laurent expansion theorem gives the series $\sum_{n\in\mathbb Z}a_n(f)q^n$ on the punctured disk. It converges absolutely and uniformly on compact subannuli, and its coefficients are given by
+\[
+ a_n(f)=\frac{1}{2\pi i}\int_{|q|=e^{-2\pi y}} F(q)q^{-n-1}\,dq
+\]
+on the positively oriented circle. See \href{https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/dff6a0c70eefb1e23bb87f8524361801_MIT18_04S18_topic7.pdf}{Orloff, \emph{Taylor and Laurent Series}, Theorem 7.19}. In the integral put $q=e(x+iy)$ with $0\leq x\leq1$. Then $dq=2\pi i q\,dx$ and $F(q)q^{-n}=f(x+iy)e(-n(x+iy))$. This gives the first integral in the coefficient formula \eqref{eq:modular-fourier-coefficient}. Pulling out the factor $e^{2\pi n y}$ gives the second. Finally, substituting $q=e(z)$ into the series replaces each $q^n$ by $e(nz)$. The image of every compact subset of $\mathbb H$ stays in a compact subannulus, so convergence transfers there.
+\end{proof}
+
+At height $y$, the \hyperref[fourier.circle-coefficients]{ordinary Fourier coefficient on the circle of period $1$} of $x\mapsto f(x+iy)$ is $a_n(f)e^{-2\pi n y}$. The horizontal coefficient formula \eqref{eq:modular-fourier-coefficient} removes the height dependence of this mode to recover $a_n(f)$.
+
+\begin{definition}[Holomorphy at infinity]\label{modular.holomorphy-at-infinity}
+A holomorphic $1$-periodic function is \emph{holomorphic at infinity} if its function $F$ in the $q$-coordinate extends holomorphically to $q=0$. It \emph{vanishes at infinity} if this extension has value $0$ there.
+\end{definition}
+
+\begin{proposition}[A criterion at the cusp]\label{modular.cusp-holomorphy-criterion}
+For a holomorphic $1$-periodic function $f$ on $\mathbb H$, the following conditions are equivalent.
+\begin{enumerate}
+ \item The function is holomorphic at infinity.
+ \item Its coefficients $a_n(f)$ vanish for all $n<0$.
+ \item It is bounded for all sufficiently large $y$, uniformly in $x$.
+\end{enumerate}
+When these conditions hold, $f(x+iy)$ tends uniformly in $x$ to $a_0(f)$ as $y\to\infty$. Thus vanishing at infinity is equivalent to $a_0(f)=0$.
+\end{proposition}
+
+\begin{proof}
+A holomorphic extension has a Taylor series, so uniqueness of the Laurent coefficients gives the second condition. If the negative coefficients vanish, the remaining power series converges on $|q|<1$ by the Laurent expansion theorem and extends $F$ to $q=0$. The extension is bounded on any closed subdisk, so the first condition also gives the third. Conversely, if $|f(x+iy)|\leq C$ for all large $y$, the horizontal coefficient formula \eqref{eq:modular-fourier-coefficient} gives $|a_n(f)|\leq C e^{2\pi n y}$. For $n<0$ this bound tends to zero. Continuity of the extension at $q=0$, together with $|q|=e^{-2\pi y}$ independent of $x$, gives the uniform limit.
+\end{proof}

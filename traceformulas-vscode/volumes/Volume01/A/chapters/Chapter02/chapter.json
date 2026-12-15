@@ -23,10 +23,6 @@
     {
       "title": "P. D. T. A. Elliott, Duality in Analytic Number Theory, Chapter 0 (characters, Haar measure and the Mellin transform)",
       "url": "https://assets.cambridge.org/97805215/60887/excerpt/9780521560887_excerpt.pdf"
-    },
-    {
-      "title": "W. Luo and P. Sarnak, Quantum ergodicity of eigenfunctions on PSL₂(ℤ) ∖ ℍ², §3, Proposition 3.1 (unfolding an incomplete Eisenstein series)",
-      "url": "https://www.numdam.org/article/PMIHES_1995__81__207_0.pdf"
     }
   ],
   "exercises": [],
@@ -54,13 +50,9 @@
       "v1a-app-a-s2"
     ],
     "v1a-ch02-s4": [
+      "v1a-ch01-s3",
       "v1a-ch01-s5",
       "v1a-ch02-s6"
-    ],
-    "v1a-ch02-s5": [
-      "v1a-ch02-s1",
-      "v1a-ch02-s3",
-      "v1a-ch02-s4"
     ]
   }
 }

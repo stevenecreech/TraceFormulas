@@ -1,4 +1,4 @@
-Unfolding turns the integral of a sum over translates into a single integral over a larger domain. For a function of period one on $\mathbb H$, the larger domain is the strip $0\leq x<1$, where horizontal integration extracts a Fourier coefficient.
+Unfolding turns the integral of a sum over translates into a single integral over a larger domain. For the modular group and its subgroup of integer translations, the larger domain is the strip $0\leq x<1$, $y>0$.
 
 \subsection*{Integrating over a quotient}
 
@@ -68,13 +68,13 @@ First fix $x$ and change the representative of $Hr$. Every other representative 
 \[
  \phi((hr)\cdot x)=\phi(h\cdot(r\cdot x))=\phi(r\cdot x).
 \]
-Now keep the representatives and change the input from $x$ to $\delta\cdot x$. The element $\delta$ acts first, followed by $r$, so $r\cdot(\delta\cdot x)=(r\delta)\cdot x$. On the indices this gives right multiplication, $Hr\mapsto H(r\delta)$. The map is well defined on cosets: if $r$ is replaced by $hr$, then $(hr)\delta=h(r\delta)$, which belongs to the same coset $H(r\delta)$. Right multiplication by $\delta^{-1}$ is the inverse. Thus
+Now replace the input $x$ by $\delta\cdot x$. Since $r\cdot(\delta\cdot x)=(r\delta)\cdot x$, this replaces each index $Hr$ by $H(r\delta)$. Right multiplication by $\delta$ permutes the right cosets. The image coset is independent of the representative because $(hr)\delta=h(r\delta)$ for every $h\in H$. Thus
 \[
  \sum_{Hr\in H\backslash\Gamma}\phi(r\cdot(\delta\cdot x))
  =\sum_{Hr\in H\backslash\Gamma}\phi((r\delta)\cdot x)
  =\sum_{Hr\in H\backslash\Gamma}\phi(r\cdot x).
 \]
-The last equality uses this bijection to reindex the sum. It shows that the sum takes the same value at $\delta\cdot x$ and $x$ for every $\delta\in\Gamma$. The same reindexing works for the sum of absolute values, so the set of absolute convergence is invariant as well.
+The last equality reindexes the sum by this permutation. It shows that the sum takes the same value at $\delta\cdot x$ and $x$ for every $\delta\in\Gamma$. The same reindexing works for the sum of absolute values, so the set of absolute convergence is invariant as well.
 
 For a right action, write $x\cdot\gamma$ and require $\phi(x\cdot h)=\phi(x)$ for all $h\in H$ and $x\in X$. The coset sum then uses the left cosets $rH$:
 \[
@@ -83,7 +83,7 @@ For a right action, write $x\cdot\gamma$ and require $\phi(x\cdot h)=\phi(x)$ fo
 Changing the representative from $r$ to $rh$ gives $\phi(x\cdot(rh))=\phi((x\cdot r)\cdot h)=\phi(x\cdot r)$. The whole sum takes the same value at $x\cdot\delta$ and $x$ because $(x\cdot\delta)\cdot r=x\cdot(\delta r)$ and $rH\mapsto(\delta r)H$ permutes the left cosets. Inversion takes the right coset $Hr$ of the left-action convention to the left coset $r^{-1}H$.
 
 \begin{theorem}[Unfolding a coset sum]\label{unfolding.coset-integral}
-Let $\Gamma$ act on $(X,\mu)$ as in the \hyperref[unfolding.measurable-domain]{fundamental-domain definition}, assume a fundamental domain exists, and let $H\leq\Gamma$. For nonnegative measurable $H$-invariant $\phi$ one has, allowing the value $+\infty$,
+Let $\Gamma$ act on $(X,\mu)$ on the left by $\gamma\cdot x$, with a fundamental domain modulo null sets as in the \hyperref[unfolding.measurable-domain]{fundamental-domain definition}. Let $H\leq\Gamma$. For nonnegative measurable $\phi$ satisfying $\phi(h\cdot x)=\phi(x)$ for every $h\in H$ and $x\in X$, the sum runs over the right cosets $Hr$. One has, allowing the value $+\infty$,
 \begin{equation}\label{eq:subgroup-unfolding}
  \int_{\Gamma\backslash X}\sum_{Hr\in H\backslash\Gamma}\phi(r\cdot x)\,d\mu(x)
  =\int_{H\backslash X}\phi\,d\mu.
@@ -111,6 +111,13 @@ For a complex seed, the nonnegative calculation gives
 The sum of absolute values is therefore finite almost everywhere on $D$ and bounds the absolute value of the coset sum. Its exceptional set is invariant. Its intersections with the countably many translates of $D$ are null, so the set is null in $X$. Assign zero there to obtain a measurable invariant representative. The displayed bound lets us use Fubini for the complex sum, and the same change of variables proves the identity.
 \end{proof}
 
+For a right action $x\cdot\gamma$, the corresponding condition is $\phi(x\cdot h)=\phi(x)$ for every $h\in H$ and $x\in X$. The sum uses left cosets $rH$ and the formula reads
+\[
+ \int_{X/\Gamma}\sum_{rH\in\Gamma/H}\phi(x\cdot r)\,d\mu(x)
+ =\int_{X/H}\phi\,d\mu .
+\]
+To see this, use the left action $\gamma\cdot x=x\cdot\gamma^{-1}$. It has the same orbits and translates of the domain. The term $\phi(r\cdot x)$ becomes $\phi(x\cdot r^{-1})$, and inversion sends the index $Hr$ to $r^{-1}H$. The same convergence and integrability conclusions hold.
+
 \begin{corollary}[Unfolding against an invariant function]\label{unfolding.test-function}
 Under the hypotheses of the \hyperref[unfolding.coset-integral]{unfolding theorem}, let $\phi$ be a complex $H$-invariant measurable seed integrable on $H\backslash X$. Let $u$ be a complex $\Gamma$-invariant measurable function satisfying $\int_{H\backslash X}|\phi u|\,d\mu<\infty$. Then
 \[
@@ -129,59 +136,42 @@ Both $\phi$ and $\phi\overline{u}$ satisfy the integrability hypothesis of the u
 The subgroup unfolding formula \eqref{eq:subgroup-unfolding} applied to $\phi\overline{u}$ gives the claim.
 \end{proof}
 
-\subsection*{The modular cusp as an unfolded strip}
+\subsection*{Absolute majorants and parameter derivatives}
 
-\begin{definition}[Incomplete Eisenstein series at infinity]\label{unfolding.incomplete-eisenstein}
-Let $\overline\Gamma=\operatorname{PSL}_2(\mathbb Z)$ act on $\mathbb H$, and let $\overline\Gamma_\infty=\langle\overline T\rangle$ be the \hyperref[modular.cusp-stabilizer]{effective stabilizer at infinity}. For a bounded measurable $\psi:(0,\infty)\to\mathbb C$ supported in a compact subinterval, put
+The same absolute summability bound used in unfolding also controls the error from omitting terms. A related bound justifies differentiating an integral that depends on a complex parameter.
+
+\begin{lemma}[Integrating an absolutely summable family]\label{convergence.integrated-series}
+Let $(X,\mu)$ be a measure space and $f_j:X\to\mathbb C$ measurable for $j$ in a countable set $J$. If $\sum_{j\in J}\int_X |f_j|\,d\mu<\infty$, then $\sum_j f_j$ converges absolutely almost everywhere to an integrable function $F$, and
 \[
- E_\psi(z)=\sum_{\overline\Gamma_\infty r\in
-      \overline\Gamma_\infty\backslash\overline\Gamma}
-       \psi\bigl(\operatorname{Im}(rz)\bigr).
+ \int_X F\,d\mu=\sum_{j\in J}\int_X f_j\,d\mu.
 \]
-The seed $\psi(\operatorname{Im}z)$ has period one in the real coordinate.
-\end{definition}
-
-Here the sum is locally finite. Indeed, let the support of $\psi$ lie in $[a,b]$ with $a>0$, and restrict $z=x+iy$ to a compact subset of $\mathbb H$. If a matrix representative of $r$ with bottom row $(c,d)$ contributes, the \hyperref[hyperbolic.imaginary-part]{Möbius height formula} \eqref{eq:mobius-imaginary-part} gives $|cz+d|^2\leq y/a$. Since $|cz+d|^2=(cx+d)^2+c^2y^2$, we get
-\[
- |c|\le \frac{\sqrt{y/a}}{y},
- \qquad
- |d|\le |cx+d|+|cx|\le \sqrt{y/a}+|c|\,|x|.
-\]
-These bounds are uniform on the compact set because $y$ is bounded away from zero and $x,y$ are bounded.
-
-It remains to check that each bottom row, up to simultaneous sign, determines at most one coset. After adjusting signs, let $r$ and $r'$ be matrix representatives with the same bottom row $(c,d)$. The bottom row of $r'r^{-1}$ is $(c,d)r^{-1}=(0,1)$, because $(c,d)$ is also the bottom row of $r$. Since $r'r^{-1}$ has determinant one, it must be $T^n$ for some $n\in\mathbb Z$. Thus $r'=T^n r$ and the two representatives give the same cusp coset. Only finitely many cosets can therefore contribute on the compact set.
-
-\begin{example}[The constant term on a width-one strip]\label{unfolding.cusp-average}
-Give $\mathbb H$ hyperbolic area $d\mu(z)=dx\,dy/y^2$ and its modular quotient the \hyperref[modular.quotient-measure]{geometric quotient measure}. For bounded measurable $\overline\Gamma$-invariant $u:\mathbb H\to\mathbb C$, its horizontal constant term is $u_0(y)=\int_0^1 u(x+iy)\,dx$, defined for almost every $y$. The \hyperref[unfolding.test-function]{invariant-function corollary} gives
-\begin{equation}\label{eq:incomplete-eisenstein-mean}
- \int_{\overline\Gamma\backslash\mathbb H} E_\psi(z)\,\overline{u(z)}\,d\mu(z)
- =\int_0^\infty \psi(y)\,\overline{u_0(y)}\,\frac{dy}{y^2}.
+For any finite $A\subset J$ the error satisfies
+\begin{equation}\label{eq:integrated-series-tail}
+ \int_X\left|F-\sum_{j\in A}f_j\right|d\mu
+    \le \sum_{j\notin A}\int_X |f_j|\,d\mu .
 \end{equation}
-Indeed the \hyperref[modular.tiling]{modular tiling} supplies a fundamental domain modulo null sets for $\overline\Gamma$, while $0\leq x<1$, $y>0$ is a fundamental domain for $\overline\Gamma_\infty$. On this strip both $\psi(y)$ and $\psi(y)\overline{u(x+iy)}$ are absolutely integrable, by boundedness and $\int_a^bdy/y^2<\infty$. Fubini's theorem therefore gives
+\end{lemma}
+\begin{proof}
+Monotone convergence applied to the finite sums of $|f_j|$ gives
 \[
- \begin{aligned}
- \int_0^\infty\int_0^1\psi(y)\overline{u(x+iy)}\,dx\,\frac{dy}{y^2}
- &=\int_0^\infty\psi(y)\overline{\left(\int_0^1u(x+iy)\,dx\right)}\,\frac{dy}{y^2}\\
- &=\int_0^\infty\psi(y)\overline{u_0(y)}\,\frac{dy}{y^2}.
- \end{aligned}
+ \int_X\sum_{j\in J}|f_j|\,d\mu=\sum_{j\in J}\int_X|f_j|\,d\mu .
 \]
+Thus the pointwise majorant is finite almost everywhere and integrable. On its set of finiteness, the triangle inequality bounds the error after any finite sum by the sum of the omitted absolute values. Integrating gives the tail estimate \eqref{eq:integrated-series-tail}. Along any increasing finite exhaustion of $J$ its right side tends to zero. This proves convergence in $L^1(X,\mu)$ and permits passage to the integral. Absolute convergence at almost every point makes the answer independent of the exhaustion.
+\end{proof}
 
-One can select any horizontal Fourier coefficient by inserting a character in the seed. For $m\in\mathbb Z$, let $u_m(y)=\int_0^1u(x+iy)e(-mx)\,dx$. Applying the same corollary to $\phi(x+iy)=\psi(y)e(mx)$ gives
+\begin{proposition}[Differentiation under a dominated integral]\label{convergence.parameter-derivative}
+Let $U$ be an open disk in $\mathbb C$, let $s_0\in U$, and let $f(s,x)$ be measurable in $x$ on a measure space $(X,\mu)$ for each $s\in U$. Suppose $f(s_0,\cdot)$ is integrable. Suppose also that outside one null set $s\mapsto f(s,x)$ is holomorphic on $U$ and $|\partial_s f(s,x)|\le G(x)$ for all $s\in U$, with $G$ integrable. Then $I(s)=\int_X f(s,x)\,d\mu(x)$ is holomorphic on $U$ and
 \[
- \int_{\overline\Gamma\backslash\mathbb H}
- \left(\sum_{\overline\Gamma_\infty r\in\overline\Gamma_\infty\backslash\overline\Gamma}
- \phi(r\cdot z)\right)\overline{u(z)}\,d\mu(z)
- =\int_0^\infty\psi(y)\,\overline{u_m(y)}\,\frac{dy}{y^2}.
+ I'(s)=\int_X \partial_s f(s,x)\,d\mu(x).
 \]
-The horizontal integral takes the conjugate of the coefficient:
+\end{proposition}
+\begin{proof}
+First check that $I(s)$ is defined throughout the disk. Integrating the derivative of $f(\cdot,x)$ along the segment from $s_0$ to $s$ bounds $|f(s,x)-f(s_0,x)|$ by $|s-s_0|G(x)$ and proves integrability at $s$.
+
+Fix $s\in U$. To differentiate at $s$, take a nonzero complex increment $h$ with the segment from $s$ to $s+h$ contained in $U$. Outside the common exceptional set,
 \[
- \int_0^1 e(mx)\overline{u(x+iy)}\,dx
- =\overline{\int_0^1 u(x+iy)e(-mx)\,dx}
- =\overline{u_m(y)}.
+ \frac{f(s+h,x)-f(s,x)}{h}
+ =\int_0^1\partial_s f(s+th,x)\,dt.
 \]
-This accounts for the plus sign in the seed. Absolute integrability is unchanged since the character has modulus one.
-
-For the constant mode, take $u=1$ and $\psi$ the indicator of $[1,2]$. The strip formula \eqref{eq:incomplete-eisenstein-mean} gives integral $\int_1^2dy/y^2=1/2$. If the geometric quotient is given probability measure, its \hyperref[modular.quotient-area]{area $\pi/3$} changes this integral to $3/(2\pi)$.
-\end{example}
-
-The full matrix stabilizer is $\Gamma_\infty=\{\pm T^n:n\in\mathbb Z\}$ in $\Gamma=\operatorname{SL}_2(\mathbb Z)$. Two matrix representatives $r,r'$ map to the same effective cusp coset precisely when $r'=\pm T^n r$ for some integer $n$. Both signs already lie in the full stabilizer, so $\Gamma_\infty\backslash\Gamma$ gives the same series. If we sum over $\langle T\rangle\backslash\Gamma$, the matrices $r$ and $-r$ are in distinct cosets because $-I\notin\langle T\rangle$. They act identically on $\mathbb H$, so the two equal terms for each effective coset double the integral. This factor comes entirely from the summation index.
+Its absolute value is at most $G(x)$, independently of $h$. Given any sequence of nonzero increments tending to zero in the disk, these quotients converge almost everywhere to $\partial_s f(s,x)$, which is measurable there as a limit of measurable functions. Set the derivative to zero on the common exceptional null set. Dominated convergence gives the asserted limit of the integrated quotients. Since it holds along every such sequence, the complex derivative exists at every point of $U$.
+\end{proof}

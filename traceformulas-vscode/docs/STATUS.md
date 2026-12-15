@@ -1,6 +1,38 @@
 # Project status
 
-Status updated 2026-12-14. The dated entries identify the manuscript and Lean sources covered by each check.
+Status updated 2026-12-15. The dated entries identify the manuscript and Lean sources covered by each check.
+
+## Chapter 3 natural-language draft — 2026-12-15
+
+Drafted the five outlined sections of *Holomorphic Modular Forms*. The chapter derives the determinant-normalized right slash action, relates the width-one cusp coordinate to Fourier coefficients, defines $M_k$ and $S_k$, proves growth bounds and the nonpositive-weight results, and establishes the Petersson inner product using geometric hyperbolic area. It includes the convergence condition for pairings of noncuspidal forms. The Chapter 3 Map and Appendix I entries now link to the relevant definitions and prerequisites.
+
+The chapter introduction and five section texts in reading order have SHA-256 `fc9c5657c1860a2633e92fa296fd6b6e4ea763e55a926efbd30b77a18abd518a`. The PDF and website build passed with a clean TeX log. The browser check matched 24 statement numbers and eight equation numbers with the PDF and checked 41 manuscript link occurrences and seven notation index links. Chapter 3 rendered on desktop and mobile without MathJax errors. Prose review by Steven, chapter-specific Lean formalization, and correspondence review are pending.
+
+## Mathlib statements in Compare — 2026-12-15
+
+Compare shows the elaborated types of cited Mathlib declarations alongside the manuscript and any section Lean declaration. Each Mathlib statement links to its source at the locked revision. The signatures come from Lean's `#check`, and the Pages build reads the exported catalog directly. Chapter 1 and 2 proof work and Amarel audits were deferred during Amarel maintenance.
+
+Regenerated and verified all 132 catalog entries with the pinned toolchain. The website and Volume 1A PDF rebuilt, all 51 source-pipeline tests passed, and the browser suite confirmed that the displayed signatures match the catalog and that the panels work on mobile.
+
+## Chapter 2 final prose and navigation review — 2026-12-15
+
+Steven marked the Chapter 2 prose complete. The consistency pass corrected the Formal tab’s section count and clarified the coverage summary. Appendix I now distinguishes the circle probability measure and symmetric cutoff, links the Mellin contour to inversion, and records the quotient and coset conventions used in unfolding. The Section 2.5 Map links to the closed-domain and quotient-measure prerequisites in Chapter 1.
+
+The combined build passed with a clean TeX log. All 34 Chapter 2 statement numbers and 14 equation numbers match between the PDF and website. Checked 203 internal link occurrences across Chapter 2 and Appendices A and I against the generated routes and PDF destinations, and 103 distinct Compare source paths and line anchors across Chapter 2 and Appendix A. Ten notation index links were followed in the browser. Appendix I rendered at mobile width without page overflow, and the Fourier, Mellin and unfolding index pages were inspected in the PDF. All 51 source-pipeline tests and the full desktop and mobile browser suite passed.
+
+The reviewed Chapter 2 intro and five section texts, concatenated in reading order, have SHA-256 `b2ff2050e19a49d8c0476451817f4f91e608ffe294d85d793da7838c8e7653f8`. Appendix I's source has SHA-256 `a2f7da86d4732b2c981409ab3afbc3f8e98f98fd2560b70f6322b8af6f157cf9`. The Section 2.1 Lean and configuration hashes and audit logs still match the [November 22 audit](../lean/audits/chapter02-series-extraction-2026-11-22/record.json). That audit covers the five implemented Fourier coefficient results. The rest of the chapter’s formalization and human correspondence review remain open.
+
+## Convergence results consolidated in Section 2.5 — 2026-12-15
+
+The absolute summability lemma and dominated differentiation proposition moved from Section 2.6 to the end of Section 2.5 with their semantic labels and Compare notes. They now appear as Lemma 2.5.6 and Proposition 2.5.7. Chapter 2 has five sections. The previous modular examples were removed, and the Chapter 14 outline reserves the power-growth cusp tail estimate. In the former Proposition 2.6.4, the quotient used the effective modular group PSL₂(ℤ). The PDF and website rebuilt with a clean TeX log, and the moved labels and section count were checked. All 51 source tests and the browser suite passed.
+
+## Incomplete Eisenstein series deferred to Chapter 13 — 2026-12-15
+
+Section 2.5 now ends with the general unfolding corollary, and Section 2.6 gives the first cusp cutoff application. The Chapter 13 outline reserves the compactly supported height construction, its relation to the ordinary series by Mellin inversion, and its unfolded pairings. The obsolete Chapter 2 index, resource and Compare references were removed. The PDF and website built with a clean TeX log. The full browser suite and focused Read and Compare checks passed.
+
+## Action conventions in the unfolding theorem — 2026-12-15
+
+Theorem 2.5.4 now states its left-action and seed invariance assumptions explicitly. The right-action version follows by inversion of group elements and cosets and is displayed after the proof. The PDF and website rebuilt successfully with the theorem number and its label intact.
 
 ## Subgroup unfolding exposition — 2026-12-14
 
@@ -170,14 +202,14 @@ Validation: reran the exact Section 0.2 command successfully and compiled the Ch
 | Item | Observed state |
 |---|---|
 | Source layout | Volume catalog plus separate `volumes/VolumeNN/A`, `B`, `C`; LaTeX manuscript, adjacent Lean source, JSON media metadata |
-| Outline | 31 chapters (0–30), 160 sections, nine appendices (A–I); Chapter 1 now has eight sections, retaining all five previous section IDs with their topics |
+| Outline | 31 chapters (0–30), 159 sections, nine appendices (A–I); Chapter 1 now has eight sections, retaining all five previous section IDs with their topics |
 | Initial scaffold | The original 233 manuscript Markdown files were empty before the first writing session; its subsequent draft is now preserved in the migration archive |
-| Current manuscript | Chapter 0 has three sections; Section 0.2 follows Steven's eigenfunctions → coefficients → kernel → trace outline; Section 0.3 motivates relative and weighted measurements and works through one two-matrix example from all three viewpoints; the finite Fourier section is removed. Chapter 1 has eight drafted sections; Sections 1.1–1.7 have expanded proofs following Steven’s edits and partial Lean companions. Section 1.5 separates fixed-point classification, the three normal forms, and the three translation-length arguments, with paired vector diagrams. Section 1.6 now defines a closed fundamental domain, expands the row-operation proof, separates side pairings and tiling, and includes two vector figures; Section 1.7 proves the punctured-sphere topology after the cusp and stabilizers; Steven completed its prose review on November 11 with the requested width-one remark. Section 1.8 now begins with abstract Haar measure and derives hyperbolic area from the Iwasawa quotient; Appendix A.1 contains the measure refresher, a cited Borel-measure uniqueness theorem and the real-line lemma, and Appendix A.2 gives the general Haar proofs. Chapter 2 has six drafted sections and Appendix A.3 contains its supporting Fourier proofs |
-| Notation | Appendix I contains 90 entries for Chapters 0–2 and Appendices A.1–A.3, including the Fourier and Mellin transform conventions, subgroup periodization and cusp cutoffs; all entries link to their defining passages |
+| Current manuscript | Chapter 0 has three sections; Section 0.2 follows Steven's eigenfunctions → coefficients → kernel → trace outline; Section 0.3 motivates relative and weighted measurements and works through one two-matrix example from all three viewpoints; the finite Fourier section is removed. Chapter 1 has eight drafted sections; Sections 1.1–1.7 have expanded proofs following Steven’s edits and partial Lean companions. Section 1.5 separates fixed-point classification, the three normal forms, and the three translation-length arguments, with paired vector diagrams. Section 1.6 now defines a closed fundamental domain, expands the row-operation proof, separates side pairings and tiling, and includes two vector figures; Section 1.7 proves the punctured-sphere topology after the cusp and stabilizers; Steven completed its prose review on November 11 with the requested width-one remark. Section 1.8 now begins with abstract Haar measure and derives hyperbolic area from the Iwasawa quotient; Appendix A.1 contains the measure refresher, a cited Borel-measure uniqueness theorem and the real-line lemma, and Appendix A.2 gives the general Haar proofs. Chapter 2 has five drafted sections and Appendix A.3 contains its supporting Fourier proofs |
+| Notation | Appendix I indexes Chapters 0–2 and Appendices A.1–A.3, including the Fourier and Mellin transform conventions and the subgroup fundamental domain; all entries link to their defining passages |
 | Lean | All three Chapter 0 companions and their shared library compile; their existing chapter-wide axiom audit covers 297 logical declarations. Chapter 1 Sections 1.1–1.8 and Appendices A.1–A.2 now have partial companions: the latest build and axiom audit passed for 305 logical declarations, including generated helpers. The Section 2.1 audit covers five public circle Fourier theorems and four generated helpers. Chapter 1 and Chapter 2 have open formalization work, and Steven’s correspondence review is pending |
 | Mathlib | Exact revision `39d8416ae1e1083477f7546f1fd10e460ad37936` with Lean 4.21.0-rc3; all nine dependencies populated at their locked revisions and verified clean before and after the build and axiom audit; actual linear algebra, L²/L∞, integration, projection, and trace interfaces reused |
 | Lectures | Full Chapter 0 script requested by Steven on 2026-11-05: fifteen scenes, provisional 35–40 minutes, narration and animation directions; displayed in Watch; unreviewed draft, no recording; earlier Section 0.1 script archived |
-| Compare | 153 cards pair manuscript results and definitions with project or Mathlib references in Chapters 0–2 and Appendix A, including 29 in Chapter 2 and three in Appendix A.3 |
+| Compare | 154 cards pair manuscript results and definitions with project or Mathlib references in Chapters 0–2 and Appendix A, including 30 in Chapter 2 and three in Appendix A.3 |
 | Bibliography | Source notes for the removed survey retained in the archived first draft and dated history; current finite-model arguments use the stated prerequisites; no complete theorem-level source audit or formal bibliography yet |
 | Website | Chapter 1 and Appendix A are published on GitHub Pages; the subsequent math-rendering and section-navigation update is documented above |
 | PDF | `dist/pdf/v1a.pdf` compiled from the same LaTeX introductions and sections; no TeX warnings or unresolved references reported |

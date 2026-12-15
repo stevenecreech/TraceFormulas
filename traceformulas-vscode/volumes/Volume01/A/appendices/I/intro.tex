@@ -1,4 +1,4 @@
-This index collects the notation used in Chapters 0 through 2 and Appendix A, in manuscript order. Chapter entries come first, followed by appendix entries; related notation is grouped within that order. The links in the final column lead to the relevant definition or convention. Local meanings are recorded separately when the same letter serves different purposes.
+This index collects the notation used in Chapters 0 through 3 and Appendix A, in manuscript order. Chapter entries come first, followed by appendix entries, with related notation grouped within that order. The links in the final column lead to the relevant definition or convention. Local meanings are recorded separately when the same letter serves different purposes.
 
 \subsection*{Matrices and traces}\label{v1a-notation-matrices}
 
@@ -114,19 +114,34 @@ $\Lambda$, $m$ & Finite-index subgroup of $\Gamma$; $m=2$ if $-I\in\Lambda$ and 
 \begin{longtable}{p{0.22\linewidth}p{0.58\linewidth}p{0.08\linewidth}}
 \textbf{Symbol} & \textbf{Meaning and convention} & \textbf{See} \\ \hline
 $\mathbb R/h\mathbb Z$, $e(nx/h)$ & Circle of period $h>0$ and the oscillation of frequency $n/h$, with $n\in\mathbb Z$. A function on this circle lifts to an $h$-periodic function on the line. & \hyperref[fourier.periodic-lift]{2.1} \\
-$a_n(f)$, $f_N^{\mathrm{cut}}$ & Fourier coefficient at frequency $n/h$ and \hyperref[eq:circle-fourier-series]{symmetric partial sum} of the Fourier series over $|n|\le N$. & \hyperref[fourier.circle-coefficients]{2.1} \\
+$dx/h$, $a_n(f)$ & Probability measure on the circle of period $h$ and the Fourier coefficient obtained by integrating against $e(-nx/h)$. & \hyperref[fourier.circle-coefficients]{2.1} \\
+$f_N^{\mathrm{cut}}$ & Symmetric partial sum keeping the Fourier modes with indices $|n|\le N$. & \hyperref[eq:circle-fourier-series]{2.1} \\
 $\widehat f(\xi)$, $\mathcal S(\mathbb R)$ & Real-line Fourier transform with kernel $e(-x\xi)$ and Lebesgue measure $dx$. The \hyperref[fourier.schwartz]{Schwartz class} has rapid decay with all derivatives. & \hyperref[fourier.transform]{2.2} \\
 $\theta(z)$, $\Theta(t)$ & Jacobi theta series $\sum_{m\in\mathbb Z} e(m^2z)$ and its real-variable restriction $\Theta(t)=\theta(it/2)$ for $t>0$. & \hyperref[fourier.gaussian-poisson]{2.2} \\
 $(\mathcal M f)(s)$, $dy/y$ & Mellin transform on the positive half-line with kernel $y^s=\exp(s\log y)$ and dilation-invariant measure. & \hyperref[mellin.transform]{2.3} \\
-$\Gamma(s)$, $\int_{(\sigma)}$ & Euler's Gamma function, defined here for $\operatorname{Re}s>0$. The \hyperref[mellin.inversion]{vertical contour integral} runs upwards on $\operatorname{Re}s=\sigma$. & \hyperref[mellin.gamma]{2.3} \\
+$\Gamma(s)$ & Euler's Gamma function, defined here for $\operatorname{Re}s>0$. & \hyperref[mellin.gamma]{2.3} \\
 $L(F,s)$ & Dirichlet series $\sum_{n\ge1}a_n n^{-s}$ of the positive Fourier coefficients of $F$ on a line of absolute convergence. & \hyperref[mellin.fourier-dirichlet]{2.3} \\
+$\int_{(\sigma)}$ & Contour integral running upwards on $\operatorname{Re}s=\sigma$. & \hyperref[mellin.inversion]{2.3} \\
 $\zeta(s)$ & Riemann zeta function, given by its Dirichlet series on $\operatorname{Re}s>1$. & \hyperref[mellin.theta-zeta]{2.3} \\
 $\xi(s)$ & Entire completion of the Riemann zeta function with symmetry $\xi(s)=\xi(1-s)$. & \hyperref[mellin.theta-zeta-symmetry]{2.3} \\
 $\widehat G$, $(\mathcal F_G f)(\chi)$ & Continuous unitary characters of a locally compact abelian group, and the integral against $\overline{\chi}$ for the specified Haar measure. & \hyperref[fourier.group-transform]{2.4} \\
 $\chi_t(y)$, $F_\sigma(y)$ & On the positive reals under multiplication, $\chi_t(y)=y^{it}$ and $F_\sigma(y)=y^\sigma f(y)$. Mellin at $\sigma+it$ is the transform of $F_\sigma$ at $\chi_{-t}$. & \hyperref[fourier.multiplicative-group-transform]{2.4} \\
+$D$, $\Gamma\backslash X$ & Fundamental domain modulo null sets and orbit space for a left action. Integrating over $D$ gives the quotient integral. & \hyperref[unfolding.measurable-domain]{2.5} \\
 $D_H$ & Fundamental domain for $H$ built from the tiles $rD$ of the coset representatives. & \hyperref[unfolding.subgroup-domain]{2.5} \\
-$E_\psi(z)$, $u_m(y)$ & Incomplete Eisenstein series of the compactly supported height seed $\psi$, and the \hyperref[unfolding.cusp-average]{horizontal Fourier coefficient} of a width-one test function at height $y$. & \hyperref[unfolding.incomplete-eisenstein]{2.5} \\
-$X_{\le T}$ & Part of the modular surface represented in the standard region at height at most $T$, with the induced hyperbolic area. & \hyperref[convergence.cusp-truncation]{2.6} \\
+$H\backslash\Gamma$, $\Gamma/H$ & Right cosets $Hr$ for the left-action sum and left cosets $rH$ for the right-action sum. & \hyperref[unfolding.periodization]{2.5} \\
+\end{longtable}
+
+\subsection*{Holomorphic modular forms}\label{v1a-notation-holomorphic-forms}
+
+\begin{longtable}{p{0.22\linewidth}p{0.58\linewidth}p{0.08\linewidth}}
+\textbf{Symbol} & \textbf{Meaning and convention} & \textbf{See} \\ \hline
+$\operatorname{GL}_2^+(\mathbb R)$, $j(g,z)$ & Positive-determinant real matrices and their automorphy factor $cz+d$. & \hyperref[modular.automorphy-factor]{3.1} \\
+$f|_k g$ & Right slash action with factor $(\det g)^{k/2}/j(g,z)^k$. & \hyperref[modular.slash]{3.1} \\
+$a_n(f)$ (holomorphic) & Coefficient of $q^n=e(nz)$. The horizontal Fourier coefficient at height $y$ is $a_n(f)e^{-2\pi n y}$. & \hyperref[modular.periodic-expansion]{3.2} \\
+$M_k$, $S_k$ & Complex spaces of weight-$k$ modular forms and cusp forms for $\operatorname{SL}_2(\mathbb Z)$. & \hyperref[modular.form-spaces]{3.3} \\
+$\operatorname{ord}_\infty(f)$ & First index with $a_n(f)\ne0$ for a nonzero form, giving its order in $q$ at infinity. & \hyperref[modular.order-at-infinity]{3.3} \\
+$y^{k/2}|f(z)|$ & Weight-adjusted absolute value, invariant for forms of weight $k$. & \hyperref[modular.weighted-absolute-value]{3.4} \\
+$\langle f,g\rangle_{S_k}$, $\|f\|_{S_k}$ & Petersson inner product and norm for cusp forms, using geometric area with weight $y^k$ and linearity in $f$. & \hyperref[modular.petersson-inner-product]{3.5} \\
 \end{longtable}
 
 \subsection*{Measure theory and Haar measure in Appendix A}\label{v1a-notation-appendix-measures}

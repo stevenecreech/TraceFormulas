@@ -92,6 +92,7 @@ main{max-width:1600px;margin:auto;outline:none}.page{padding:47px 50px 60px;max-
 .related-declaration>p{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;font-size:11px}
 .related-declaration>p>span{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em}
 .related-declaration pre{max-height:160px;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;line-height:1.6}
+.mathlib-statements .related-declaration a{min-width:0;overflow-wrap:anywhere}
 .comparison-notes{border-top:1px solid var(--line);padding:19px 24px;background:#f0f2e8}
 .comparison-notes>.eyebrow{margin-bottom:10px}
 .comparison-source{border-top:1px solid var(--line);padding:0 24px;background:#fbfbf5}

@@ -1,0 +1,79 @@
+The valence formula counts zeros on the modular quotient. A zero at an elliptic point contributes its order divided by the order of the effective stabilizer. We will see these fractions as the angles of the fundamental domain traversed by small arcs around the zeros.
+
+\begin{definition}[Order in the upper half-plane]\label{modular.interior-order}
+For a nonzero form $f$ and $p\in\mathbb H$, write $f(z)=(z-p)^m u(z)$ near $p$ with $u$ holomorphic and $u(p)\ne0$. The integer $\operatorname{ord}_p(f)=m$ is the order of $f$ at $p$. At the cusp we use the \hyperref[modular.order-at-infinity]{order in the coordinate $q$}.
+\end{definition}
+
+\begin{lemma}[Orders are constant on orbits]\label{modular.orders-on-orbits}
+For $f\in M_k$ nonzero and $\gamma\in\Gamma$, one has $\operatorname{ord}_{\gamma\cdot p}(f)=\operatorname{ord}_p(f)$.
+\end{lemma}
+
+\begin{proof}
+The composition of $f$ with the fractional linear map $\gamma$ has order $\operatorname{ord}_{\gamma\cdot p}(f)$ at $p$, since that map is a holomorphic change of coordinate with holomorphic inverse. The identity $f(\gamma\cdot z)=j(\gamma,z)^k f(z)$ expresses the same composition as the product of $f$ and a holomorphic nonvanishing factor. Its order is therefore $\operatorname{ord}_p(f)$.
+\end{proof}
+
+\begin{lemma}[A small arc about a zero]\label{modular.valence-small-arc}
+Let $f$ be holomorphic near $p$ with a zero of order $m$. Let an arc of the circle of radius $\varepsilon$ centered at $p$ run clockwise through an angle tending to $\alpha$ as $\varepsilon\to0$. Then
+\[
+ \lim_{\varepsilon\to0}\frac{1}{2\pi i}\int_{\text{arc}}\frac{f'(z)}{f(z)}\,dz
+ =-\frac{m\alpha}{2\pi}.
+\]
+\end{lemma}
+
+\begin{proof}
+Writing $f(z)=(z-p)^m u(z)$ gives $f'/f=m/(z-p)+u'/u$. The second term is bounded near $p$, and the arc length is at most $2\pi\varepsilon$, so its integral tends to zero. For the first term, put $z=p+\varepsilon e^{i\theta}$. Then $dz/(z-p)=i\,d\theta$ and $\theta$ decreases through an angle tending to $\alpha$. The normalized integral tends to $-m\alpha/(2\pi)$.
+\end{proof}
+
+\begin{theorem}[Valence formula]\label{modular.valence}
+Let $f\in M_k$ be nonzero and let $\rho=(-1+i\sqrt3)/2$. Then
+\begin{equation}\label{eq:modular-valence}
+ \operatorname{ord}_\infty(f)
+ +\frac12\operatorname{ord}_i(f)+\frac13\operatorname{ord}_{\rho}(f)
+ +\sum_{p\in\mathcal F_*\setminus\{i,\rho\}}\operatorname{ord}_p(f)
+ =\frac{k}{12}.
+\end{equation}
+Here the representative set $\mathcal F_*$ of \eqref{eq:modular-representative-set} meets each orbit once, and only finitely many terms are nonzero.
+\end{theorem}
+
+\begin{proof}
+Write $m=\operatorname{ord}_\infty(f)$. Near $q=0$, its expansion is $F(q)=q^m u(q)$ with $u$ holomorphic and $u(0)\ne0$. Choose $Y>1$ so large that $u$ is nonzero on $|q|\leq e^{-2\pi Y}$. Then there are no zeros of $f$ at height $y\geq Y$. The truncated domain $\mathcal F\cap\{y\leq Y\}$ is compact in $\mathbb H$, so it contains finitely many zeros.
+
+Give its boundary the positive orientation. The bottom arc runs from $\rho$ through $i$ to $\rho+1$, the right side runs upward, and the top runs from right to left. Around each boundary zero remove the part of a disk of radius $\varepsilon$ that lies in the domain, taking the disks disjoint and free of other zeros. The new boundary detours run clockwise. We use the argument principle, which identifies the normalized integral of $f'/f$ on this contour with the number of zeros strictly inside, counted with multiplicity. See \href{https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/44f1db513a6a17d655abe0b6ff7748fc_MIT18_04S18_topic11.pdf}{Orloff, \emph{Argument Principle}, Theorem 11.4}.
+
+The remaining vertical segments cancel. The \hyperref[modular.boundary-identifications]{side pairing} by $T$ sends left to right, and $f'/f$ is periodic. The deletions correspond because $T$ translates the disks, and the two sides have opposite orientations.
+
+On the top edge the coordinate $q=e(z)$ runs once clockwise on $|q|=e^{-2\pi Y}$. The chain rule gives $(f'/f)\,dz=(F'/F)\,dq$. Since $F(q)=q^m u(q)$ with $u$ nonvanishing on the disk, the top contributes $-m$ to the normalized integral.
+
+To pair the two halves of the lower arc, differentiate $f(S\cdot z)=z^k f(z)$ and divide by this transformation law. Away from zeros this gives
+\[
+ \frac{f'(S\cdot z)}{f(S\cdot z)}\,\frac{d(S\cdot z)}{dz}
+ =\frac{f'(z)}{f(z)}+\frac{k}{z}.
+\]
+On the unit circle $S\cdot z=-\overline z$. It sends the remaining left arc to the remaining right arc with the orientation reversed, and the deletions correspond because this reflection preserves distances between points of the circle. The combined contribution of the two halves is therefore
+\[
+ -\frac{k}{2\pi i}\int_{\text{remaining left arc}}\frac{dz}{z}
+ \ \longrightarrow\
+ -\frac{k}{2\pi i}\int_{2\pi/3}^{\pi/2}i\,d\theta=\frac{k}{12},
+\]
+where $z=e^{i\theta}$ on the left half.
+
+It remains to include the small clockwise detours. At a smooth point of the boundary the limiting arc angle is $\pi$. At each vertex $\rho,\rho+1$ it is $\pi/3$. For example, at $\rho$ the arc has clockwise tangent direction of angle $\pi/6$ and the vertical side has upward direction of angle $\pi/2$, giving the angle $\pi/3$ inside $\mathcal F$. The \hyperref[modular.valence-small-arc]{small-arc calculation} thus gives minus one half of the order at each smooth point and minus one sixth at each vertex. A regular boundary orbit contributes twice, once on each of the paired sides, with equal orders by the \hyperref[modular.orders-on-orbits]{orbit invariance of orders}. The two vertices represent the same orbit, and $i$ occurs once on the smooth arc. The total detour contribution is consequently minus the full order at each regular boundary orbit, minus $\operatorname{ord}_i(f)/2$, and minus $\operatorname{ord}_{\rho}(f)/3$.
+
+The normalized contour integral counted the interior zeros. It is also the sum of the vertical, top, lower-arc, and detour contributions just computed. Moving the top and detour terms to the side counting zeros gives the valence formula \eqref{eq:modular-valence}.
+\end{proof}
+
+\begin{corollary}[Zeros of $E_4$, $E_6$, and $\Delta$]\label{modular.basic-form-zeros}
+The form $E_4$ has a simple zero at $\rho$ and its translates, and $E_6$ has a simple zero at $i$ and its translates. These exhaust their zeros in $\mathbb H$. The form $\Delta$ has no zeros in $\mathbb H$.
+\end{corollary}
+
+\begin{proof}
+The \hyperref[modular.elliptic-vanishing]{transformation at the elliptic fixed points} forces $E_4(\rho)=0$ and $E_6(i)=0$. Their constant terms are both $1$. For $E_4$, the zero at $\rho$ contributes at least $1/3$, which is already the full total $4/12$ in the valence formula \eqref{eq:modular-valence}. For $E_6$, the zero at $i$ contributes at least $1/2$, which is the total $6/12$. All orders are nonnegative, so each forced zero is simple and there are no others up to the modular action. For $\Delta$, the order one at infinity from the leading Fourier terms \eqref{eq:discriminant-leading-coefficients} accounts for the full total $12/12$.
+\end{proof}
+
+\begin{corollary}[Weight two]\label{modular.weight-two}
+One has $M_2=S_2=\{0\}$.
+\end{corollary}
+
+\begin{proof}
+A nonzero form of weight $2$ would vanish at $i$ by the \hyperref[modular.elliptic-vanishing]{transformation at the fixed point of $S$}. That zero alone contributes at least $1/2$ in the valence formula \eqref{eq:modular-valence}, which exceeds the total $2/12$.
+\end{proof}

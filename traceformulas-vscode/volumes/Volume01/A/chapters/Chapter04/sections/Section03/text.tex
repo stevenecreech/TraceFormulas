@@ -1,0 +1,115 @@
+The lattice sum \eqref{eq:eisenstein-lattice} takes inverse powers of the nonzero points of a complex lattice. To construct a function of a variable $w$ with a double pole at each lattice point $\omega$, the natural terms are $(w-\omega)^{-2}$. At large $|\omega|$ these have a leading term $\omega^{-2}$, whose absolute sum diverges. Subtracting the leading term at each nonzero lattice point makes the series converge. The inverse powers of $\omega$ that remain in the Laurent expansion give the Eisenstein series.
+
+\begin{definition}[Elliptic functions for a lattice]\label{weierstrass.elliptic-function}
+For $\tau\in\mathbb H$, set $\Lambda_\tau=\mathbb Z+\mathbb Z\tau$. An elliptic function for $\Lambda_\tau$ is a meromorphic function on $\mathbb C$ satisfying $f(w+\omega)=f(w)$ for every $\omega\in\Lambda_\tau$. Equivalently, $1$ and $\tau$ are both periods, so the function descends to the complex torus $\mathbb C/\Lambda_\tau$.
+\end{definition}
+
+\begin{definition}[Weierstrass function]\label{weierstrass.function}
+For $\tau\in\mathbb H$ and $w\in\mathbb C\setminus\Lambda_\tau$, the Weierstrass function is given by the lattice series
+\begin{equation}\label{eq:weierstrass-series}
+ \wp(w;\Lambda_\tau)=\frac{1}{w^2}
+ +\sum_{\omega\in\Lambda_\tau\setminus\{0\}}
+ \left(\frac{1}{(w-\omega)^2}-\frac{1}{\omega^2}\right).
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Convergence and periodicity]\label{weierstrass.periodicity}
+The series in the Weierstrass formula \eqref{eq:weierstrass-series} converges absolutely and locally uniformly off $\Lambda_\tau$. It defines an even elliptic function with a double pole at each point of $\Lambda_\tau$ and no other poles.
+\end{proposition}
+
+\begin{proof}
+To prove convergence, fix a compact subset of $\mathbb C\setminus\Lambda_\tau$ with $|w|\leq R$. If $|\omega|>2R$, then $|w-\omega|\geq|\omega|/2$, so
+\[
+ \left|\frac{1}{(w-\omega)^2}-\frac{1}{\omega^2}\right|
+ =\frac{|2\omega w-w^2|}{|\omega|^2|w-\omega|^2}
+ \leq \frac{10R}{|\omega|^3}.
+\]
+The \hyperref[eisenstein.convergence]{absolute convergence of the lattice sum} at $k=3$ bounds this tail. At any lattice point, the same tail estimate applies on a small closed disk, and just one term has a pole there. Its principal part is $(w-\omega)^{-2}$ at the lattice point $\omega$. Replacing $w$ by $-w$ and reindexing by $\omega\mapsto-\omega$ shows that $\wp(-w;\Lambda_\tau)=\wp(w;\Lambda_\tau)$.
+
+To prove periodicity, differentiate the locally uniformly convergent series with respect to $w$. The constants $-\omega^{-2}$ disappear, leaving
+\[
+ \wp'(w;\Lambda_\tau)=-2\sum_{\omega\in\Lambda_\tau}\frac{1}{(w-\omega)^3}.
+\]
+This series is absolutely convergent and unchanged by translating $w$ by any $\omega_0\in\Lambda_\tau$, since $\omega\mapsto\omega-\omega_0$ permutes the lattice. Thus $\wp(w+\omega_0;\Lambda_\tau)-\wp(w;\Lambda_\tau)$ has derivative zero on the connected set $\mathbb C\setminus\Lambda_\tau$ and is constant there. Evaluate the difference at $-w-\omega_0$ and use evenness:
+\[
+ \begin{aligned}
+ &\wp(-w;\Lambda_\tau)-\wp(-w-\omega_0;\Lambda_\tau)\\
+ &\qquad=\wp(w;\Lambda_\tau)-\wp(w+\omega_0;\Lambda_\tau).
+ \end{aligned}
+\]
+The constant equals its negative and hence is zero.
+\end{proof}
+
+\begin{proposition}[Laurent expansion at the origin]\label{weierstrass.laurent}
+For $0<|w|<\min_{\omega\in\Lambda_\tau\setminus\{0\}}|\omega|$, one has
+\begin{equation}\label{eq:weierstrass-laurent}
+ \wp(w;\Lambda_\tau)=\frac{1}{w^2}
+   +\sum_{n\geq1}(2n+1)G_{2n+2}(\tau)w^{2n}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+When $|w|<|\omega|$, the differentiated geometric series gives
+\[
+ \frac{1}{(w-\omega)^2}-\frac{1}{\omega^2}
+ =\frac{1}{\omega^2}\left(\frac{1}{(1-w/\omega)^2}-1\right)
+ =\sum_{m\geq1}(m+1)\frac{w^m}{\omega^{m+2}}.
+\]
+If $|w|$ is at most a fixed fraction of the shortest nonzero lattice length, then all $|w/\omega|$ are bounded by that fraction. The sum of the absolute values on the right is bounded by a constant times $|w||\omega|^{-3}$. Absolute summability over $\omega$ therefore permits summing first over the lattice. When $m$ is odd, the terms for $\omega$ and $-\omega$ cancel. When $m=2n$, the sum of $\omega^{-2n-2}$ is the lattice sum \eqref{eq:eisenstein-lattice} at $z=\tau$ and $k=2n+2$. Its coefficient in the expansion is $(2n+1)w^{2n}$.
+\end{proof}
+
+\begin{proposition}[Weierstrass differential equation]\label{weierstrass.differential-equation}
+For the lattice $\Lambda_\tau$, define the invariants
+\[
+ g_2(\Lambda_\tau)=60G_4(\tau),\qquad g_3(\Lambda_\tau)=140G_6(\tau).
+\]
+Then
+\begin{equation}\label{eq:weierstrass-differential}
+ \wp'(w;\Lambda_\tau)^2
+ =4\wp(w;\Lambda_\tau)^3
+  -g_2(\Lambda_\tau)\wp(w;\Lambda_\tau)-g_3(\Lambda_\tau).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The Laurent expansion \eqref{eq:weierstrass-laurent} starts with
+$w^{-2}+3G_4(\tau)w^2+5G_6(\tau)w^4+O(w^6)$.
+In its cube, the terms through degree zero come from taking $w^{-2}$ from all three factors, or from taking $w^{-2}$ from two and a regular term from the third. In the square of the derivative, the corresponding terms come from squaring $-2w^{-3}$ and multiplying it by each of $6G_4(\tau)w$ and $20G_6(\tau)w^3$:
+\[
+ \begin{aligned}
+ 4\wp(w;\Lambda_\tau)^3
+ &=4w^{-6}+36G_4(\tau)w^{-2}+60G_6(\tau)+O(w^2),\\
+ \wp'(w;\Lambda_\tau)^2
+ &=4w^{-6}-24G_4(\tau)w^{-2}-80G_6(\tau)+O(w^2).
+ \end{aligned}
+\]
+Subtracting gives $-60G_4(\tau)w^{-2}-140G_6(\tau)+O(w^2)$. Since $\wp(w;\Lambda_\tau)=w^{-2}+O(w^2)$, adding $g_2(\Lambda_\tau)\wp(w;\Lambda_\tau)+g_3(\Lambda_\tau)$ cancels both displayed terms. The resulting function extends holomorphically through $0$ with value zero. It is $\Lambda_\tau$-periodic, so it also extends through every other lattice point. It is bounded on a closed fundamental parallelogram and hence on all of $\mathbb C$. By Liouville's theorem it is constant, and its value at $0$ makes it zero.
+\end{proof}
+
+\begin{corollary}[Lattice and modular discriminants]\label{weierstrass.discriminant}
+With the modular discriminant normalized as in \eqref{eq:modular-discriminant-form}, one has
+\begin{equation}\label{eq:weierstrass-discriminant}
+ g_2(\Lambda_\tau)^3-27g_3(\Lambda_\tau)^2=(2\pi)^{12}\Delta(\tau).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The \hyperref[eisenstein.even-zeta]{even zeta value formula} with $B_4=-1/30$ and $B_6=1/42$ gives $\zeta(4)=\pi^4/90$ and $\zeta(6)=\pi^6/945$. By the lattice normalization \eqref{eq:eisenstein-lattice-normalization},
+\[
+ \begin{aligned}
+ g_2(\Lambda_\tau)&=120\zeta(4)E_4(\tau)=\frac{4\pi^4}{3}E_4(\tau),\\
+ g_3(\Lambda_\tau)&=280\zeta(6)E_6(\tau)=\frac{8\pi^6}{27}E_6(\tau).
+ \end{aligned}
+\]
+Cubing the first expression and subtracting $27$ times the square of the second gives
+\[
+ \begin{aligned}
+ g_2(\Lambda_\tau)^3-27g_3(\Lambda_\tau)^2
+ &=\frac{64\pi^{12}}{27}\bigl(E_4(\tau)^3-E_6(\tau)^2\bigr)\\
+ &=\frac{64\cdot1728}{27}\pi^{12}\Delta(\tau)
+ =(2\pi)^{12}\Delta(\tau).
+ \end{aligned}
+\]
+\end{proof}
+
+The Weierstrass differential equation \eqref{eq:weierstrass-differential} puts the pair $(\wp(w;\Lambda_\tau),\wp'(w;\Lambda_\tau))$ on the cubic $Y^2=4X^3-g_2(\Lambda_\tau)X-g_3(\Lambda_\tau)$ for $w\notin\Lambda_\tau$. At a singular point of this affine equation, the two partial derivatives would vanish, giving $Y=0$ and $g_2(\Lambda_\tau)=12X^2$. Substituting into the equation would give $g_3(\Lambda_\tau)=-8X^3$ and hence $g_2(\Lambda_\tau)^3-27g_3(\Lambda_\tau)^2=0$. The discriminant identity \eqref{eq:weierstrass-discriminant} and the \hyperref[modular.basic-form-zeros]{zero calculation in Chapter 5} therefore show that the affine cubic is nonsingular for every $\tau\in\mathbb H$. For the identification of the complex torus with the completed cubic, see \href{https://www.jmilne.org/math/CourseNotes/MFletter.pdf\#page=40}{J. S. Milne, \emph{Modular Functions and Modular Forms}, Section~3}.

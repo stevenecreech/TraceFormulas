@@ -1,0 +1,57 @@
+The monomial basis uses orders of vanishing at $\rho$ to distinguish its terms. We can also choose a basis distinguished by order at infinity, so the leading Fourier coefficients successively determine the coordinates of a form.
+
+\begin{proposition}[A basis with distinct orders at infinity]\label{modular.cusp-order-basis}
+Let $k\geq0$ be even. A basis of $M_k$ consists of the forms
+\begin{equation}\label{eq:modular-cusp-order-basis}
+ E_4^a E_6^b\Delta^m,\qquad
+ m,a\in\mathbb Z_{\geq0},\quad b\in\{0,1\},\quad 4a+6b=k-12m.
+\end{equation}
+The form with exponent $m$ begins with $q^m$ with coefficient $1$. The terms with $m\geq1$ form a basis of $S_k$.
+\end{proposition}
+
+\begin{proof}
+For each $m$, the equation determines at most one pair $(a,b)$, since $b$ is determined by $k-12m$ modulo $4$. A pair exists for every nonnegative even $k-12m$ except $2$. In fact, if $k-12m$ is divisible by $4$ take $b=0$ and $a=(k-12m)/4$. Otherwise take $b=1$ and $a=(k-12m-6)/4$, which is nonnegative exactly when $k-12m\geq6$. The constant terms of $E_4,E_6$ are $1$ and $\Delta$ starts with $q$, so each listed form starts with $q^m$. The distinct initial powers give linear independence.
+
+For spanning, weight zero has basis $1$ and weight two is zero. For even $k\geq4$, use the form with $m=0$ to cancel the constant term of $f\in M_k$. The remainder is in $S_k$ and the discriminant isomorphism \eqref{eq:discriminant-isomorphism} writes it as $\Delta$ times a form of weight $k-12$. If this weight is negative, the remainder vanishes. Otherwise, inductively expand the lower-weight form in the stated basis. Multiplying its terms by $\Delta$ gives exactly the basis terms for $k$ with $m\geq1$. Finally, only the basis term with $m=0$ has nonzero constant term. This gives the asserted basis of $S_k$.
+\end{proof}
+
+\begin{corollary}[Dimension formulas]\label{modular.dimension-formulas}
+For even $k\geq0$,
+\begin{equation}\label{eq:modular-dimension}
+ \dim M_k=
+ \begin{cases}
+  \lfloor k/12\rfloor,& k\equiv2\pmod{12},\\
+  \lfloor k/12\rfloor+1,& k\not\equiv2\pmod{12}.
+ \end{cases}
+\end{equation}
+For negative or odd $k$, the dimension of $M_k$ is zero. For all integers $k$ one has $\dim S_k=\dim M_{k-12}$.
+\end{corollary}
+
+\begin{proof}
+In the cusp-order basis \eqref{eq:modular-cusp-order-basis}, the exponents range from $m=0$ to $m=\lfloor k/12\rfloor$. Each gives one basis vector except when $k-12m=2$. That exception occurs exactly once for $k\equiv2\pmod{12}$ and never otherwise. The negative and odd weights vanish by the \hyperref[modular.negative-weights]{negative-weight proposition} and the \hyperref[hyperbolic.central-sign]{central sign}. The cusp dimension follows from the discriminant isomorphism \eqref{eq:discriminant-isomorphism}.
+\end{proof}
+
+\begin{example}[Bases in small weights]\label{modular.small-weight-bases}
+Substituting the indicated weights into the cusp-order basis \eqref{eq:modular-cusp-order-basis} gives the following list. Each entry is normalized to have leading Fourier coefficient $1$.
+
+\begin{longtable}{p{0.10\linewidth}p{0.40\linewidth}p{0.35\linewidth}}
+\textbf{Weight} & \textbf{Basis of $M_k$} & \textbf{Basis of $S_k$}\\ \hline
+$0$ & $1$ & $\varnothing$\\
+$2$ & $\varnothing$ & $\varnothing$\\
+$4$ & $E_4$ & $\varnothing$\\
+$6$ & $E_6$ & $\varnothing$\\
+$8$ & $E_4^2$ & $\varnothing$\\
+$10$ & $E_4E_6$ & $\varnothing$\\
+$12$ & $E_4^3,\ \Delta$ & $\Delta$\\
+$14$ & $E_4^2E_6$ & $\varnothing$\\
+$16$ & $E_4^4,\ E_4\Delta$ & $E_4\Delta$\\
+$18$ & $E_4^3E_6,\ E_6\Delta$ & $E_6\Delta$\\
+$20$ & $E_4^5,\ E_4^2\Delta$ & $E_4^2\Delta$\\
+$22$ & $E_4^4E_6,\ E_4E_6\Delta$ & $E_4E_6\Delta$\\
+$24$ & $E_4^6,\ E_4^3\Delta,\ \Delta^2$ & $E_4^3\Delta,\ \Delta^2$
+\end{longtable}
+
+For instance, $M_8$ is one-dimensional and both $E_8$ and $E_4^2$ have constant term $1$, so $E_8=E_4^2$. The same argument gives $E_{10}=E_4E_6$ and $E_{14}=E_4^2E_6$.
+\end{example}
+
+These dimensions and explicit bases will be used to check the traces of the \hyperref[v1a-ch05]{Hecke operators}.

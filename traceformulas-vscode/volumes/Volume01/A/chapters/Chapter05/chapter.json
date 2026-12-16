@@ -1,7 +1,16 @@
 {
   "videos": [],
-  "prerequisites": [],
-  "resources": [],
+  "prerequisites": [
+    "v1a-ch01",
+    "v1a-ch03",
+    "v1a-ch04"
+  ],
+  "resources": [
+    {
+      "title": "Henrik Bachmann, Introduction to Modular Forms, Theorem 5.6 (valence formula)",
+      "url": "https://henrikbachmann.com/uploads/7/7/6/3/77634444/mf2018_lecturenotes_v09.pdf#page=15"
+    }
+  ],
   "exercises": [],
   "explorations": [],
   "formal": {
@@ -9,5 +18,18 @@
     "url": "",
     "declarations": []
   },
-  "sectionPrerequisites": {}
+  "sectionPrerequisites": {
+    "v1a-ch04-s3": [
+      "v1a-ch01-s3",
+      "v1a-ch01-s4",
+      "v1a-ch04-s2"
+    ],
+    "v1a-ch04-s4": [
+      "v1a-ch03-s4",
+      "v1a-ch04-s3"
+    ],
+    "v1a-ch04-s5": [
+      "v1a-ch04-s4"
+    ]
+  }
 }

@@ -382,6 +382,13 @@ function aboutView() {
 function render() {
   const r=route(), page=r[0]||'series';
   currentRecord=page==='chapter'?records.find(c=>c.id===r[1])||null:null;
+  // A section can move between chapters while its stable ID stays the same.
+  const section=page==='chapter'&&r[2]==='read'?nodes.get(r[3]):null;
+  if(currentRecord&&section?.sectionId&&section.record!==currentRecord){
+    currentRecord=section.record;
+    r[1]=currentRecord.id;
+    history.replaceState(history.state,'','#/'+r.map(encodeURIComponent).join('/'));
+  }
   renderSidebar();renderTopbar();
   if(page==='chapter'&&!currentRecord)$('#main').innerHTML='<div class="error-page"><h1>Chapter not found</h1><a class="btn" href="#/contents">Return to the contents</a></div>';
   else $('#main').innerHTML=currentRecord?chapterView(currentRecord,r[2]):({series:seriesView,overview:overviewView,contents:contentsView,paths:pathsView,map:globalMapView,about:aboutView}[page]||overviewView)();

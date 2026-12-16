@@ -180,6 +180,10 @@ def main():
                     if volume['status'] == 'planned':
                         assert 'This volume is planned' in page.locator('main').inner_text()
                 check_sidebar_sections(page, base)
+                page.goto(base + '?volume=v1a#/chapter/v1a-ch04/read/v1a-ch04-s3/modular.valence')
+                page.wait_for_url('**/v1a-ch-zeros-dimensions/read/v1a-ch04-s3/modular.valence')
+                page.locator('#v1a-ch04-s3 [id="modular.valence"]').wait_for()
+                assert page.locator('#v1a-ch04-s3 .section-number').inner_text() == 'SECTION 5.1'
                 page.goto(base + '?volume=v1a#/chapter/v1a-ch00/read')
                 page.locator('#v1a-ch00-s1 .prose').wait_for()
                 page.wait_for_function("window.MathJax?.startup?.promise !== undefined")

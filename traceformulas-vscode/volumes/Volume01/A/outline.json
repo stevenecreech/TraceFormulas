@@ -17,49 +17,49 @@
       "id": "B",
       "title": "Holomorphic forms and trace formulas",
       "start": 3,
-      "end": 10,
+      "end": 11,
       "subtitle": "Petersson and Eichler–Selberg"
     },
     {
       "id": "C",
       "title": "Maass forms and spectral theory",
-      "start": 11,
-      "end": 16,
+      "start": 12,
+      "end": 17,
       "subtitle": "Spectral decomposition and normalization"
     },
     {
       "id": "D",
       "title": "Kernels and Selberg",
-      "start": 17,
-      "end": 20,
+      "start": 18,
+      "end": 21,
       "subtitle": "Selberg and its applications"
     },
     {
       "id": "E",
       "title": "Fourier periods and Kuznetsov",
-      "start": 21,
-      "end": 23,
+      "start": 22,
+      "end": 24,
       "subtitle": "The Kuznetsov formulas and transforms"
     },
     {
       "id": "F",
       "title": "Classical relative trace formulas",
-      "start": 24,
-      "end": 25,
+      "start": 25,
+      "end": 26,
       "subtitle": "Geodesic periods and L-value moments"
     },
     {
       "id": "G",
       "title": "Weighted trace formulas",
-      "start": 26,
-      "end": 28,
+      "start": 27,
+      "end": 29,
       "subtitle": "The classical Zelditch–Biró framework"
     },
     {
       "id": "H",
       "title": "Connections and synthesis",
-      "start": 29,
-      "end": 30,
+      "start": 30,
+      "end": 31,
       "subtitle": "Proven relationships among formulas"
     }
   ],
@@ -199,8 +199,8 @@
     {
       "id": "v1a-ch04",
       "number": 4,
-      "title": "Explicit Forms, Zeros, and Dimensions",
-      "description": "Construct holomorphic Eisenstein series and calculate their Fourier expansions. Use E_4, E_6, and the modular discriminant as recurring examples. Prove the valence formula and develop the structure and dimensions of level-one spaces, including small weights.",
+      "title": "Holomorphic Eisenstein Series",
+      "description": "Construct the holomorphic Eisenstein series from cosets and primitive pairs, and calculate their Fourier expansions. Introduce the modular discriminant and show how the same lattice sums give the Weierstrass differential equation.",
       "sections": [
         {
           "id": "v1a-ch04-s1",
@@ -208,8 +208,24 @@
         },
         {
           "id": "v1a-ch04-s2",
-          "title": "E_4, E_6, and the discriminant"
+          "title": "Weights four and six and the discriminant"
         },
+        {
+          "id": "v1a-ch04-weierstrass",
+          "title": "The Weierstrass elliptic function"
+        }
+      ],
+      "endpoint": "The Fourier expansions of the Eisenstein series and the relation between the lattice and modular discriminants.",
+      "prerequisites": "Chapters 2–3.",
+      "checkpoint": "Track the sign in the primitive-pair sum and the constant relating the two discriminants.",
+      "division": "B"
+    },
+    {
+      "id": "v1a-ch-zeros-dimensions",
+      "number": 5,
+      "title": "Zeros and Dimension Formulas",
+      "description": "Prove the valence formula with its elliptic multiplicities, determine the zeros of E_4, E_6, and the modular discriminant, and derive the graded ring, dimensions, and explicit bases of level-one modular forms.",
+      "sections": [
         {
           "id": "v1a-ch04-s3",
           "title": "The valence formula, including elliptic points"
@@ -223,14 +239,14 @@
           "title": "Dimension formulas and explicit small-weight bases"
         }
       ],
-      "endpoint": "The ability to construct examples, compute dimensions, and prove a proposed basis is complete.",
-      "prerequisites": "Chapters 2–3.",
+      "endpoint": "The ability to compute the dimension in each weight and to prove that an explicit basis is complete.",
+      "prerequisites": "Chapters 1, 3, and 4; the argument principle.",
       "checkpoint": "Handle weight two and zero-dimensional cusp spaces explicitly. Keep the dimension proof independent of the later Eichler–Selberg formula so it can serve as a check.",
       "division": "B"
     },
     {
       "id": "v1a-ch05",
-      "number": 5,
+      "number": 6,
       "title": "Hecke Operators and Their Two Normalizations",
       "description": "Construct Hecke operators from determinant correspondences and calculate their action on Fourier expansions. Prove multiplication relations, adjointness, and simultaneous diagonalization. Develop the complete dictionary between arithmetic and analytic operator normalizations and between Fourier coefficients and eigenvalues.",
       "sections": [
@@ -256,13 +272,13 @@
         }
       ],
       "endpoint": "A normalization reference used consistently throughout the volume.",
-      "prerequisites": "Chapters 3–4 and the relevant coset material from Chapters 1–2.",
+      "prerequisites": "Chapters 3–5 and the relevant coset material from Chapters 1–2.",
       "checkpoint": "Retain both T_n and the normalized n^{-(k-1)/2}T_n convention. Distinguish a determinant-n correspondence from a single double coset, and Hecke normalization from orthonormality.",
       "division": "B"
     },
     {
       "id": "v1a-ch06",
-      "number": 6,
+      "number": 7,
       "title": "Poincaré Series, Kloosterman Sums, and Bessel Functions",
       "description": "Build holomorphic Poincaré series, first for even k>2, and prove convergence, automorphy, and cuspidality. Unfold their inner products against cusp forms. Compute their Fourier expansions so that Kloosterman sums and J-Bessel functions emerge from concrete calculations.",
       "sections": [
@@ -288,13 +304,13 @@
         }
       ],
       "endpoint": "Two explicit descriptions of a Poincaré series: inner products and Fourier coefficients.",
-      "prerequisites": "Chapters 2–5; Appendix B for extended special-function details.",
+      "prerequisites": "Chapters 2–6; Appendix B for extended special-function details.",
       "checkpoint": "Check the stabilizer convention, unfolding constant, phase, and every interchange. Do not skip the integral evaluation that introduces the Bessel function.",
       "division": "B"
     },
     {
       "id": "v1a-ch07",
-      "number": 7,
+      "number": 8,
       "title": "The Petersson Trace Formula",
       "description": "Expand a Poincaré series in an orthonormal basis and compare its Fourier coefficients. State Petersson first in the orthonormal Fourier-coefficient convention, then derive Hecke-normalized and harmonic-weight versions. Include first estimates and checks in small spaces.",
       "sections": [
@@ -320,13 +336,13 @@
         }
       ],
       "endpoint": "The first complete major trace formula, reached without continuous spectral theory.",
-      "prerequisites": "Chapters 3–6.",
+      "prerequisites": "Chapters 3–7.",
       "checkpoint": "Prove all constants in the chosen convention. Do not insert a norm formula involving L-values before it is established; distinguish the basic identity from applications requiring stronger arithmetic bounds.",
       "division": "B"
     },
     {
       "id": "v1a-ch08",
-      "number": 8,
+      "number": 9,
       "title": "Holomorphic Kernels and Linear Functionals",
       "description": "Begin with reproducing kernels in a finite-dimensional inner-product space. Construct the holomorphic automorphic kernel and its Hecke-twisted versions. Compare diagonal traces, Fourier-coefficient extraction, and period functionals applied in the two variables.",
       "sections": [
@@ -352,13 +368,13 @@
         }
       ],
       "endpoint": "A common holomorphic framework for Petersson, Hecke traces, and later L-value moments.",
-      "prerequisites": "Chapters 3–7; Chapter 2 for unfolding.",
+      "prerequisites": "Chapters 3–8; Chapter 2 for unfolding.",
       "checkpoint": "Prove the reproducing and convergence properties of the proposed geometric kernel. A finite spectral sum does not automatically justify every rearrangement of its infinite geometric expansion.",
       "division": "B"
     },
     {
       "id": "v1a-ch09",
-      "number": 9,
+      "number": 10,
       "title": "Quadratic Forms, Conjugacy Classes, and Class Numbers",
       "description": "Develop binary quadratic forms, discriminants, equivalence, reduction, and automorphism groups. Fix weighted class-number conventions. Connect this arithmetic to integral matrices of prescribed determinant and classify the geometric cases needed for a Hecke trace.",
       "sections": [
@@ -384,13 +400,13 @@
         }
       ],
       "endpoint": "The arithmetic dictionary explaining the class-number side of Eichler–Selberg.",
-      "prerequisites": "Chapters 1 and 5; elementary integer arithmetic developed as needed.",
+      "prerequisites": "Chapters 1 and 6; elementary integer arithmetic developed as needed.",
       "checkpoint": "State exceptional discriminant conventions and automorphism factors before the trace formula uses them. Separate split and nonsplit hyperbolic cases where needed.",
       "division": "B"
     },
     {
       "id": "v1a-ch10",
-      "number": 10,
+      "number": 11,
       "title": "The Eichler–Selberg Trace Formula",
       "description": "Develop a holomorphic Hecke-kernel proof, evaluate its geometric terms, and assemble the full level-one formula. Recover dimensions at n=1 and work through low-dimensional Hecke traces. Supply a second algebraic route through period polynomials, with the supporting material in Appendix F.",
       "sections": [
@@ -416,13 +432,13 @@
         }
       ],
       "endpoint": "A complete formula for Tr(T_n | S_k) and two ways of understanding its structure.",
-      "prerequisites": "Chapters 5 and 8–9; Chapter 4 for independent checks; Appendix F for the second proof.",
+      "prerequisites": "Chapters 6 and 9–10; Chapter 5 for independent checks; Appendix F for the second proof.",
       "checkpoint": "The kernel proof is an intended route to verify, not a substitute for actual orbital-integral calculations. State the exact weight range and every exceptional correction.",
       "division": "B"
     },
     {
       "id": "v1a-ch11",
-      "number": 11,
+      "number": 12,
       "title": "The Hyperbolic Laplacian",
       "description": "Derive the differential operator and its invariance. Develop the Hilbert-space setting, Green identities, domains, and the chosen self-adjoint realization. Use simple compact and noncompact models to explain why a symmetric differential expression is not yet a full spectral theorem.",
       "sections": [
@@ -454,7 +470,7 @@
     },
     {
       "id": "v1a-ch12",
-      "number": 12,
+      "number": 13,
       "title": "Maass Forms and Their Fourier Expansions",
       "description": "Define automorphic Laplace eigenfunctions and cusp forms. Derive Fourier expansions by separation of variables and explain the required K-Bessel solutions. Introduce the Maass Hecke action, Fourier–Hecke relations, parity, and the normalization of eigenfunctions and spectral parameters.",
       "sections": [
@@ -480,13 +496,13 @@
         }
       ],
       "endpoint": "The individual eigenfunctions used in Selberg, Kuznetsov, and weighted formulas.",
-      "prerequisites": "Chapters 2, 5 (algebraic constructions), and 11; Appendix B.",
+      "prerequisites": "Chapters 2, 6 (algebraic constructions), and 12; Appendix B.",
       "checkpoint": "Do not silently impose an eigenvalue bound or discard admissible exceptional parameters. Separate the spectral setup from a later theorem proving abundance of cusp forms.",
       "division": "C"
     },
     {
       "id": "v1a-ch13",
-      "number": 13,
+      "number": 14,
       "title": "Eisenstein Series",
       "description": "Construct the nonholomorphic Eisenstein series in a half-plane of convergence and calculate its Fourier expansion. Develop its constant term and scattering coefficient, then establish continuation, the functional equation, and residue statements. Introduce incomplete Eisenstein series from compactly supported height functions, recover them from the ordinary series by Mellin inversion, and use unfolding to compute their pairings.",
       "sections": [
@@ -512,13 +528,13 @@
         }
       ],
       "endpoint": "An explicit understanding of the objects furnishing continuous spectral data.",
-      "prerequisites": "Chapters 2 and 11–12; zeta preliminaries supplied in the appendices.",
+      "prerequisites": "Chapters 2 and 12–13; zeta preliminaries supplied in the appendices.",
       "checkpoint": "Fix the cusp stabilizer and normalization. Give precise analytic continuation arguments and distinguish generalized eigenfunctions from ordinary square-integrable ones.",
       "division": "C"
     },
     {
       "id": "v1a-ch14",
-      "number": 14,
+      "number": 15,
       "title": "Truncation and the Maass–Selberg Relations",
       "description": "Introduce geometric cusp truncation, including a power-growth estimate for the discarded tail, and analytic truncation of Eisenstein series. Derive the Maass–Selberg relations from Green identities, retaining boundary terms. Explain coincident-parameter limits and the resulting scattering identities.",
       "sections": [
@@ -544,13 +560,13 @@
         }
       ],
       "endpoint": "The mechanism for handling divergent expressions and normalizing the continuous spectrum.",
-      "prerequisites": "Chapters 11 and 13.",
+      "prerequisites": "Chapters 12 and 14.",
       "checkpoint": "Do not discard boundary terms before comparing both sides. Treat limiting parameters by justified limits rather than formal substitution into a singular expression.",
       "division": "C"
     },
     {
       "id": "v1a-ch15",
-      "number": 15,
+      "number": 16,
       "title": "The Spectral Decomposition of the Modular Surface",
       "description": "Establish the constant, cuspidal, and continuous contributions. Prove completeness and the spectral expansion, together with Parseval and Plancherel identities. Specify L2, pointwise, locally uniform, and differentiated convergence as separate assertions with their own hypotheses.",
       "sections": [
@@ -576,13 +592,13 @@
         }
       ],
       "endpoint": "A spectral theorem strong enough for the later kernel operations.",
-      "prerequisites": "Chapters 11–14 and the proved functional-analysis appendices.",
+      "prerequisites": "Chapters 12–15 and the proved functional-analysis appendices.",
       "checkpoint": "Audit for circularity: do not use the Selberg formula that this decomposition will later help prove. Establish any preliminary counting estimates independently.",
       "division": "C"
     },
     {
       "id": "v1a-ch16",
-      "number": 16,
+      "number": 17,
       "title": "L-Functions, Rankin–Selberg Integrals, and Spectral Weights",
       "description": "Develop holomorphic and Maass L-functions in analytic normalization, including Mellin representations and functional equations. Unfold Rankin–Selberg integrals and derive norm identities. Explain exactly how orthonormal basis sums become harmonic sums over Hecke-normalized forms.",
       "sections": [
@@ -608,13 +624,13 @@
         }
       ],
       "endpoint": "The origin of the L-values and Gamma factors in analytic versions of the trace formulas.",
-      "prerequisites": "Holomorphic route: Chapters 2–5 and needed Eisenstein input; full route: Chapters 12–15.",
-      "checkpoint": "Keep the holomorphic Mellin sections independently accessible for Chapter 25. Verify completed-versus-incomplete and adjoint-factor conventions rather than importing constants from a different normalization.",
+      "prerequisites": "Holomorphic route: Chapters 2–6 and needed Eisenstein input; full route: Chapters 13–16.",
+      "checkpoint": "Keep the holomorphic Mellin sections independently accessible for Chapter 26. Verify completed-versus-incomplete and adjoint-factor conventions rather than importing constants from a different normalization.",
       "division": "C"
     },
     {
       "id": "v1a-ch17",
-      "number": 17,
+      "number": 18,
       "title": "Automorphic Kernels and the Pre-Trace Formula",
       "description": "Develop point-pair invariants, radial kernels, and their transforms. Prove periodization and spectral expansion for an explicit class of smoothing kernels. Include the constant and continuous-spectrum terms from the beginning.",
       "sections": [
@@ -640,13 +656,13 @@
         }
       ],
       "endpoint": "A rigorous shared kernel identity from which several later formulas can be developed.",
-      "prerequisites": "Chapters 11–15 and the analysis of Chapter 2; Appendix D.",
+      "prerequisites": "Chapters 12–16 and the analysis of Chapter 2; Appendix D.",
       "checkpoint": "A smooth or well-defined automorphic kernel need not define an ordinary trace-class operator. State exactly which operations the estimates permit.",
       "division": "D"
     },
     {
       "id": "v1a-ch18",
-      "number": 18,
+      "number": 19,
       "title": "Conjugacy Classes, Closed Geodesics, and Orbital Integrals",
       "description": "Reorganize the kernel by conjugacy classes and unfold using centralizers. Calculate the identity, elliptic, hyperbolic, and parabolic contributions. Develop the connection between hyperbolic matrices, primitive geodesics, lengths, and iterates.",
       "sections": [
@@ -672,13 +688,13 @@
         }
       ],
       "endpoint": "Explicit geometric calculations for the ordinary trace formula.",
-      "prerequisites": "Chapters 1, 9 (relevant classification), and 17.",
+      "prerequisites": "Chapters 1, 10 (relevant classification), and 18.",
       "checkpoint": "Work out orientation, primitive/iterate conventions, stabilizer factors, and the length parameter in examples. Do not substitute a compact-surface calculation for the cusp contribution.",
       "division": "D"
     },
     {
       "id": "v1a-ch19",
-      "number": 19,
+      "number": 20,
       "title": "The Selberg Trace Formula",
       "description": "Truncate geometric and spectral expressions together and prove cancellation of their divergent terms. Assemble the complete level-one formula. State the test-function hypotheses, all geometric and scattering contributions, and the equivalence of alternative useful versions.",
       "sections": [
@@ -704,13 +720,13 @@
         }
       ],
       "endpoint": "A fully proved noncompact Selberg formula with every term accounted for.",
-      "prerequisites": "Chapters 14–15 and 17–18.",
+      "prerequisites": "Chapters 15–16 and 18–19.",
       "checkpoint": "Identify the source of each correction term. Do not write a compact trace formula and refer to unspecified “additional terms.”",
       "division": "D"
     },
     {
       "id": "v1a-ch20",
-      "number": 20,
+      "number": 21,
       "title": "Applications of Selberg’s Formula",
       "description": "Construct test functions for spectral counting and prove a first Weyl law. Develop the Selberg zeta function and its relation to the trace identity. Prove a first prime geodesic theorem with the smoothing and unsmoothing arguments supplied.",
       "sections": [
@@ -736,13 +752,13 @@
         }
       ],
       "endpoint": "The ability to turn a trace identity into an explicit quantitative theorem.",
-      "prerequisites": "Chapter 19 and the required summation/Tauberian tools in Appendix E.",
+      "prerequisites": "Chapter 20 and the required summation/Tauberian tools in Appendix E.",
       "checkpoint": "Choose a transparent first theorem, not an unsupported best-known exponent. Separate spectral counting, scattering terms, and any extra input needed for sharper errors.",
       "division": "D"
     },
     {
       "id": "v1a-ch21",
-      "number": 21,
+      "number": 22,
       "title": "Fourier Periods and the Pre-Kuznetsov Formula",
       "description": "Apply Fourier periods to both variables of a kernel and develop suitable nonholomorphic Poincaré series. Derive the spectral pairings and the double-coset expansion. Expose the Kloosterman sums before the final transform simplifications.",
       "sections": [
@@ -768,13 +784,13 @@
         }
       ],
       "endpoint": "A pre-Kuznetsov identity containing products of Fourier coefficients.",
-      "prerequisites": "Chapters 2, 12–15, and 17; comparison with Chapter 6.",
+      "prerequisites": "Chapters 2, 13–16, and 18; comparison with Chapter 7.",
       "checkpoint": "Specify the period and height integrations precisely. Include continuous spectral data and prove the necessary exchanges rather than deducing coefficients from an ordinary trace alone.",
       "division": "E"
     },
     {
       "id": "v1a-ch22",
-      "number": 22,
+      "number": 23,
       "title": "The Bessel Transforms of Kuznetsov",
       "description": "Develop same-sign and opposite-sign transforms and their inversion theorems. Prove test-function estimates, contour-shift rules, and residue calculations. Explain the source of holomorphic terms in the appropriate inverted formula.",
       "sections": [
@@ -800,13 +816,13 @@
         }
       ],
       "endpoint": "A transform theory usable in both arithmetic-to-spectral and spectral-to-arithmetic directions.",
-      "prerequisites": "Chapter 21 and Appendices A, B, and D.",
+      "prerequisites": "Chapter 22 and Appendices A, B, and D.",
       "checkpoint": "Do not conflate different versions of Kuznetsov. Holomorphic terms in an inverted formula must not be inserted into the scalar weight-zero L2 spectral decomposition.",
       "division": "E"
     },
     {
       "id": "v1a-ch23",
-      "number": 23,
+      "number": 24,
       "title": "The Kuznetsov Trace Formulas",
       "description": "Assemble the different Kuznetsov identities with their signs, parity conventions, and test-function hypotheses. Derive Hecke-normalized statements from the Fourier-coefficient version. Provide initial applications and explain which form of the formula each application needs.",
       "sections": [
@@ -832,13 +848,13 @@
         }
       ],
       "endpoint": "A reference that identifies which Kuznetsov formula to use and why.",
-      "prerequisites": "Chapters 16 and 21–22.",
+      "prerequisites": "Chapters 17 and 22–23.",
       "checkpoint": "Do not suppress Eisenstein terms or test-function restrictions. Clearly isolate arithmetic bounds added for applications from the trace identity itself.",
       "division": "E"
     },
     {
       "id": "v1a-ch24",
-      "number": 24,
+      "number": 25,
       "title": "Periods, Double Cosets, and Closed-Geodesic Trace Formulas",
       "description": "Establish the kernel identity obtained by applying a period separately in each variable. Prove the analytic hypotheses before unfolding. Revisit Fourier periods and then work out a genuinely different example involving closed-geodesic periods on the modular surface.",
       "sections": [
@@ -864,13 +880,13 @@
         }
       ],
       "endpoint": "A complete relative formula beyond Petersson and Kuznetsov.",
-      "prerequisites": "Chapters 15, 17–18, and 21–23 for the Fourier comparison.",
+      "prerequisites": "Chapters 16, 18–19, and 22–24 for the Fourier comparison.",
       "checkpoint": "Fix a primitive parametrization and justify the restriction to the geodesic. Squared geodesic periods are not geodesic integrals of squared mass. Verify the exact cofinite theorem chosen as the model.",
       "division": "F"
     },
     {
       "id": "v1a-ch25",
-      "number": 25,
+      "number": 26,
       "title": "Relative Trace Formulas for Central L-Values",
       "description": "Interpret holomorphic Mellin periods as L-values, apply them to a reproducing kernel, and insert Hecke operators. Develop the geometric decomposition and required regularization. Finish with an explicit second-moment identity and a first application.",
       "sections": [
@@ -896,13 +912,13 @@
         }
       ],
       "endpoint": "A complete passage from kernels and periods to central L-value moments.",
-      "prerequisites": "Chapters 2–8 and the holomorphic parts of Chapter 16; no entire Maass course required.",
+      "prerequisites": "Chapters 2–9 and the holomorphic parts of Chapter 17; no entire Maass course required.",
       "checkpoint": "Check the chosen weight range and root-number vanishing. A finite spectral sum does not remove all geometric convergence issues. Verify the exact classical formula and local constants before drafting it as proved.",
       "division": "F"
     },
     {
       "id": "v1a-ch26",
-      "number": 26,
+      "number": 27,
       "title": "Weighted Diagonal Integrals and Spectral Matrix Elements",
       "description": "Study the diagonal kernel integrated against a smooth compactly supported function first. Establish the spectral expansion and any operator-trace interpretation under exact hypotheses. Contrast this construction with relative pairings and use it for elementary localized spectral averages.",
       "sections": [
@@ -928,13 +944,13 @@
         }
       ],
       "endpoint": "A precise understanding of weighted matrix elements.",
-      "prerequisites": "Chapters 15 and 17–19; Chapter 24 for comparison.",
+      "prerequisites": "Chapters 16 and 18–20; Chapter 25 for comparison.",
       "checkpoint": "Distinguish first moments from quantum variance. An identity for an integrated kernel does not by itself certify that a particular operator product is trace class.",
       "division": "G"
     },
     {
       "id": "v1a-ch27",
-      "number": 27,
+      "number": 28,
       "title": "Eigenfunction Weights and Geodesic Periods",
       "description": "Specialize the weight to a cuspidal Laplace eigenfunction and calculate the weighted orbital integrals. Derive the differential equations and integral transforms through which periods of the weight enter the geometric side. Assemble the full cuspidal-weight identity.",
       "sections": [
@@ -960,13 +976,13 @@
         }
       ],
       "endpoint": "A complete weighted trace formula with explicitly evaluated geometric terms.",
-      "prerequisites": "Chapters 18–19 and 26; appropriate special-function appendices.",
+      "prerequisites": "Chapters 19–20 and 27; appropriate special-function appendices.",
       "checkpoint": "Derive the transforms and keep all elliptic/parabolic contributions required in the modular setting. Do not infer that a vanishing mean automatically eliminates every geometric term.",
       "division": "G"
     },
     {
       "id": "v1a-ch28",
-      "number": 28,
+      "number": 29,
       "title": "Regularization and the Zelditch–Biró Formulas",
       "description": "Treat weights with nonzero cusp constant terms and the associated regularization. Compare the classical specializations of Zelditch and Biró at the level of kernels, test functions, spectral matrix elements, transforms, and boundary terms.",
       "sections": [
@@ -992,13 +1008,13 @@
         }
       ],
       "endpoint": "A precisely stated and proved comparison in the sector actually developed in Volume 1a.",
-      "prerequisites": "Chapters 13–15 and 26–27; exact primary-source verification required.",
+      "prerequisites": "Chapters 14–16 and 27–28; exact primary-source verification required.",
       "checkpoint": "This is a theorem-development target, not an assumed blanket equivalence. Do not extend compact, unit-tangent-bundle, microlocal, or higher-weight statements to the modular surface without supplying the extra analysis.",
       "division": "G"
     },
     {
       "id": "v1a-ch29",
-      "number": 29,
+      "number": 30,
       "title": "Classical Weight-k Operators and Hecke-Twisted Trace Formulas",
       "description": "Develop unitary weight-k automorphy and the corresponding differential operators classically. Explain how holomorphic forms enter the appropriate weighted spectral problem and construct the Hecke-twisted kernels needed for comparisons with holomorphic traces.",
       "sections": [
@@ -1024,13 +1040,13 @@
         }
       ],
       "endpoint": "The extra classical machinery needed to connect the holomorphic and Maass settings honestly.",
-      "prerequisites": "Chapters 5, 8–10, 11–15, and 17–19 as relevant.",
+      "prerequisites": "Chapters 6, 9–11, 12–16, and 18–20 as relevant.",
       "checkpoint": "Keep this classical rather than introducing the full adelic theory. Do not treat a holomorphic form as a scalar weight-zero eigenfunction by a formal substitution.",
       "division": "H"
     },
     {
       "id": "v1a-ch30",
-      "number": 30,
+      "number": 31,
       "title": "A Dictionary Between Trace Formulas",
       "description": "For each formula identify its kernel, test functions, spectral data, geometric decomposition, and final operation. Prove the proposed comparison statements and record what extra information is needed for each passage. Explain what diagonal integration loses that a kernel or period pairing retains.",
       "sections": [
@@ -1056,7 +1072,7 @@
         }
       ],
       "endpoint": "A collection of rigorous relationships, not just a diagram claiming equivalence.",
-      "prerequisites": "The individual formulas being compared and Chapter 29 where needed.",
+      "prerequisites": "The individual formulas being compared and Chapter 30 where needed.",
       "checkpoint": "Classify every claimed arrow. Distinguish a theorem, a shared framework, and an unresolved comparison. An integrated scalar Selberg trace does not automatically supply Fourier-coefficient functionals.",
       "division": "H"
     }
@@ -1093,7 +1109,7 @@
       "id": "v1a-app-c",
       "letter": "C",
       "title": "Functional Analysis and Differential Operators",
-      "description": "Hilbert-space basics beyond the assumed background; unbounded self-adjoint operators; resolvents; compactness; Sobolev spaces; elliptic regularity; and the precise analytic results used in Chapters 11–15. Avoid relying on later trace formulas to prove their own foundations.",
+      "description": "Hilbert-space basics beyond the assumed background; unbounded self-adjoint operators; resolvents; compactness; Sobolev spaces; elliptic regularity; and the precise analytic results used in Chapters 12–16. Avoid relying on later trace formulas to prove their own foundations.",
       "sections": []
     },
     {
@@ -1135,7 +1151,7 @@
       "id": "v1a-app-i",
       "letter": "I",
       "title": "Notational Index",
-      "description": "Symbols, meanings, and conventions, with links to their definitions. Current entries cover Chapters 0 and 1 and grow as the volume develops.",
+      "description": "Symbols, meanings, and conventions in Chapters 0–5 and Appendix A, with links to their definitions.",
       "sections": []
     }
   ],
@@ -1152,7 +1168,8 @@
         4,
         5,
         6,
-        7
+        7,
+        8
       ]
     },
     {
@@ -1167,7 +1184,8 @@
         7,
         8,
         9,
-        10
+        10,
+        11
       ]
     },
     {
@@ -1177,15 +1195,15 @@
       "chapters": [
         1,
         2,
-        11,
         12,
         13,
         14,
         15,
-        17,
+        16,
         18,
         19,
-        20
+        20,
+        21
       ]
     },
     {
@@ -1193,16 +1211,16 @@
       "title": "Kuznetsov for analytic number theory",
       "description": "Use the Hecke and Fourier foundations, then the spectral theory and Fourier-period construction.",
       "chapters": [
-        11,
         12,
         13,
         14,
         15,
         16,
         17,
-        21,
+        18,
         22,
-        23
+        23,
+        24
       ]
     },
     {
@@ -1210,16 +1228,16 @@
       "title": "Closed-geodesic relative formulas",
       "description": "Use the spectral and kernel foundations, then the closed-geodesic period formula.",
       "chapters": [
-        15,
-        17,
+        16,
         18,
-        24
+        19,
+        25
       ]
     },
     {
       "id": "lvalues",
       "title": "Holomorphic central L-value moments",
-      "description": "Use the holomorphic material in Chapter 16 alongside the kernel and period construction.",
+      "description": "Use the holomorphic material in Chapter 17 alongside the kernel and period construction.",
       "chapters": [
         2,
         3,
@@ -1228,8 +1246,9 @@
         6,
         7,
         8,
-        16,
-        25
+        9,
+        17,
+        26
       ]
     },
     {
@@ -1237,12 +1256,12 @@
       "title": "Weighted formulas and mass distribution",
       "description": "Use the kernel and Selberg foundations, then weighted diagonal integrals and the Zelditch–Biró comparison.",
       "chapters": [
-        17,
         18,
         19,
-        26,
+        20,
         27,
-        28
+        28,
+        29
       ]
     },
     {
@@ -1250,17 +1269,17 @@
       "title": "Relationships among trace formulas",
       "description": "Read the individual formulas being compared, then the additional operators and synthesis.",
       "chapters": [
-        7,
-        10,
-        19,
-        23,
+        8,
+        11,
+        20,
         24,
         25,
         26,
         27,
         28,
         29,
-        30
+        30,
+        31
       ]
     }
   ]

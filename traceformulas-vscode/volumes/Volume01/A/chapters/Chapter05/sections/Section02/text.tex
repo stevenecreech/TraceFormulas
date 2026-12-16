@@ -1,0 +1,34 @@
+The discriminant vanishes simply at infinity and is nonvanishing on $\mathbb H$. Dividing by it removes one order of vanishing at infinity and lowers the weight by twelve.
+
+\begin{proposition}[Division by the discriminant]\label{modular.discriminant-isomorphism}
+For every integer $k$, multiplication by $\Delta$ gives an isomorphism of complex vector spaces
+\begin{equation}\label{eq:discriminant-isomorphism}
+ M_{k-12}\longrightarrow S_k,\qquad g\longmapsto\Delta g.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The \hyperref[modular.form-products]{product law} sends $M_{k-12}$ into $S_k$ because $\Delta\in S_{12}$. The map is injective since $\Delta$ never vanishes on $\mathbb H$ by the \hyperref[modular.basic-form-zeros]{zero calculation}.
+
+Given $f\in S_k$, put $g=f/\Delta$. The quotient is holomorphic on $\mathbb H$. Dividing the two transformation laws gives $g(\gamma\cdot z)=j(\gamma,z)^{k-12}g(z)$. In the $q$-coordinate, $f$ vanishes at least once and $\Delta=q(1+O(q))$, so cancelling $q$ makes the quotient holomorphic at $0$. Thus $g\in M_{k-12}$ and $\Delta g=f$.
+\end{proof}
+
+\begin{corollary}[Weights with no cusp forms below twelve]\label{modular.small-weight-cusp-vanishing}
+For $k<12$ one has $S_k=\{0\}$. Also $S_{12}=\mathbb C\Delta$ and $S_{14}=\{0\}$.
+\end{corollary}
+
+\begin{proof}
+In the isomorphism \eqref{eq:discriminant-isomorphism}, the source has negative weight for $k<12$ and is zero by the \hyperref[modular.negative-weights]{negative-weight vanishing}. At $k=12$ the source is the \hyperref[modular.weight-zero]{space of constants}. At $k=14$ the source is $M_2$, which is zero by the \hyperref[modular.weight-two]{weight-two calculation}.
+\end{proof}
+
+\begin{theorem}[Ring of modular forms]\label{modular.graded-ring}
+The graded algebra $\bigoplus_{k\geq0}M_k$ is the polynomial algebra $\mathbb C[E_4,E_6]$, with generators in weights $4$ and $6$. In particular, the monomials $E_4^a E_6^b$ with $a,b\in\mathbb Z_{\geq0}$ and $4a+6b=k$ form a basis of $M_k$.
+\end{theorem}
+
+\begin{proof}
+We first prove that the monomials span. At weight zero the constant $1$ is a basis, and the odd weights and weight two are zero by the \hyperref[hyperbolic.central-sign]{central sign} and the \hyperref[modular.weight-two]{weight-two calculation}. If $k\geq4$ is even, choose a monomial of weight $k$ with constant term $1$. For $k\equiv0\pmod4$ take $E_4^{k/4}$. For $k\equiv2\pmod4$ take $E_4^{(k-6)/4}E_6$, whose exponent is nonnegative because then $k\geq6$. Subtract from any $f\in M_k$ its constant term times this monomial. The difference is cuspidal by the \hyperref[modular.form-fourier-expansion]{constant-term criterion}.
+
+By the discriminant isomorphism \eqref{eq:discriminant-isomorphism}, the difference is $\Delta$ times a form of weight $k-12$. If this weight is negative, the difference is zero. Otherwise induction on $k$ writes the lower-weight form as a polynomial in $E_4,E_6$. The discriminant expression \eqref{eq:modular-discriminant-form} is already a polynomial in those forms, so $f$ lies in the desired span.
+
+For independence, fix $k$. In the \hyperref[modular.basic-form-zeros]{zero calculation}, $E_4$ has order one at $\rho$ and $E_6(\rho)\ne0$. Hence $E_4^a E_6^b$ has order $a$ there. The weight equation $4a+6b=k$ determines $b$ from $a$, so the monomials of a fixed weight have distinct orders at $\rho$. In a nonzero linear combination, the term of least order has a nonzero coefficient of that order, and every other term vanishes to higher order. The combination therefore cannot vanish identically. This proves independence in each weight and hence in the graded algebra.
+\end{proof}

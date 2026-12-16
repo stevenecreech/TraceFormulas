@@ -1,0 +1,181 @@
+\subsection*{Cosets and primitive pairs}
+
+For an even integer $k>2$, the constant function $1$ is fixed under the weight-$k$ slash operators for $\Gamma_\infty$. Indeed, the elements of the \hyperref[modular.cusp-stabilizer]{cusp stabilizer} $\Gamma_\infty=\{\pm T^n:n\in\mathbb Z\}$ have automorphy factor $\pm1$. We can therefore sum the translates of $1$ over the cosets of this subgroup, using the \hyperref[modular.slash-action]{right slash action} of Chapter 3.
+
+\begin{definition}[Holomorphic Eisenstein series]\label{eisenstein.holomorphic}
+For even $k>2$, define
+\begin{equation}\label{eq:eisenstein-coset}
+ E_k(z)=\sum_{\Gamma_\infty\gamma\in\Gamma_\infty\backslash\Gamma}
+          (1|_k\gamma)(z)
+       =\sum_{\Gamma_\infty\gamma\in\Gamma_\infty\backslash\Gamma}
+          j(\gamma,z)^{-k}.
+\end{equation}
+The term is independent of the representative since $1|_k\eta=1$ for every $\eta\in\Gamma_\infty$ and $(1|_k\eta)|_k\gamma=1|_k(\eta\gamma)$. The convergence is proved below.
+\end{definition}
+
+\begin{lemma}[Cosets and bottom rows]\label{eisenstein.primitive-cosets}
+Sending a matrix in $\Gamma$ to its bottom row gives a bijection from $\Gamma_\infty\backslash\Gamma$ to the pairs $(c,d)\in\mathbb Z^2$ with $\gcd(c,d)=1$, modulo $(c,d)\sim(-c,-d)$.
+\end{lemma}
+
+\begin{proof}
+The determinant identity $ad-bc=1$ implies $\gcd(c,d)=1$. Conversely, Bézout's identity supplies integers $a,b$ with $ad-bc=1$ whenever $\gcd(c,d)=1$. Left multiplication by $\pm T^n$ preserves the bottom row up to the indicated sign. If $\gamma$ and $\gamma'$ have the same bottom row, then $\gamma'\gamma^{-1}$ has the bottom row $(0,1)$ of $\gamma\gamma^{-1}$. Its determinant is one, so it is $T^n$ for some $n\in\mathbb Z$. If the rows differ by sign, apply this calculation to $\gamma$ and $-\gamma'$. In either case the matrices determine the same coset.
+\end{proof}
+
+\begin{corollary}[Primitive-pair sum]\label{eisenstein.primitive-sum}
+For even $k>2$, the coset sum \eqref{eq:eisenstein-coset} can be written as
+\begin{equation}\label{eq:eisenstein-primitive}
+ \begin{aligned}
+ E_k(z)&=\frac12\sum_{\substack{(c,d)\in\mathbb Z^2\\ \gcd(c,d)=1}}
+                  \frac{1}{(cz+d)^k}\\
+       &=1+\sum_{c\geq1}\sum_{\substack{d\in\mathbb Z\\ \gcd(c,d)=1}}
+                  \frac{1}{(cz+d)^k}.
+ \end{aligned}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The \hyperref[eisenstein.primitive-cosets]{bottom-row bijection} counts one term per pair of opposite primitive vectors. The two vectors contribute the same term because $k$ is even, giving the factor $1/2$. For the second expression, choose the row with $c>0$ in each pair with $c\ne0$. The only pair with $c=0$ is represented by $(0,1)$, giving the term $1$.
+\end{proof}
+
+\begin{proposition}[Convergence of the lattice sum]\label{eisenstein.convergence}
+For any integer $k>2$, the series over nonzero lattice points
+\begin{equation}\label{eq:eisenstein-lattice}
+ G_k(z)=\sum_{(c,d)\in\mathbb Z^2\setminus\{(0,0)\}}\frac{1}{(cz+d)^k}
+\end{equation}
+converges absolutely and locally uniformly on $\mathbb H$. At $k=2$ its series of absolute values diverges at every $z\in\mathbb H$.
+\end{proposition}
+
+\begin{proof}
+Let $K\subset\mathbb H$ be compact and nonempty. For $z\in K$ and real $c,d$ with $\max(|c|,|d|)=1$, the continuous function $|cz+d|$ has a positive minimum on this compact set of triples. Indeed, if $cz+d=0$, taking imaginary parts gives $c=0$ and then $d=0$. Thus for some $C_K>0$,
+\[
+ |cz+d|\geq C_K\max(|c|,|d|)\qquad(z\in K).
+\]
+There are $(2n+1)^2-(2n-1)^2=8n$ integer pairs with $\max(|c|,|d|)=n$. The series of absolute values on $K$ is bounded by $8C_K^{-k}\sum_{n\geq1} n^{1-k}$, which converges for $k>2$.
+
+For fixed $z$, the reverse estimate $|cz+d|\leq(|z|+1)\max(|c|,|d|)$ bounds the contribution of the $n$th shell at weight two from below by $8/(n(|z|+1)^2)$. The harmonic series diverges.
+\end{proof}
+
+\begin{corollary}[Removing the common divisor]\label{eisenstein.lattice-normalization}
+For even $k>2$ one has
+\begin{equation}\label{eq:eisenstein-lattice-normalization}
+ G_k(z)=2\zeta(k)E_k(z).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Every nonzero pair has a unique expression $(c,d)=r(c_0,d_0)$ with $r=\gcd(c,d)>0$ and $(c_0,d_0)$ primitive. The term in the lattice sum \eqref{eq:eisenstein-lattice} is then $r^{-k}(c_0z+d_0)^{-k}$. Absolute convergence allows the regrouping. Summing over $r$ gives $\zeta(k)=\sum_{r\geq1} r^{-k}$, and summing over the primitive pairs gives $2E_k(z)$ by the primitive-pair formula \eqref{eq:eisenstein-primitive}.
+\end{proof}
+
+At $k=2$, the same regrouping of absolute values gives a factor of $\zeta(2)$ times the series of absolute values over the primitive pairs. Since $\zeta(2)$ is finite and the \hyperref[eisenstein.convergence]{absolute lattice sum diverges}, the primitive-pair sum at weight two also fails to converge absolutely.
+
+\begin{proposition}[Holomorphy and automorphy on $\mathbb H$]\label{eisenstein.automorphy}
+For even $k>2$, the function $E_k$ is holomorphic on $\mathbb H$ and $E_k|_k\gamma'=E_k$ for every $\gamma'\in\Gamma$.
+\end{proposition}
+
+\begin{proof}
+The summands are holomorphic because $cz+d$ never vanishes on $\mathbb H$. The \hyperref[eisenstein.convergence]{compact convergence bound} also bounds the primitive subseries, so its sum is holomorphic. By the right action law, slashing by $\gamma'$ replaces $1|_k\gamma$ with $1|_k(\gamma\gamma')$. Right multiplication by $\gamma'$ permutes the cosets $\Gamma_\infty\gamma$, as in the \hyperref[unfolding.periodization]{coset sum reindexing}. Absolute convergence permits this permutation, giving $E_k|_k\gamma'=E_k$.
+\end{proof}
+
+\subsection*{The Fourier expansion}
+
+The lattice sum separates the terms with $c=0$ from the rows with $c\ne0$. For each nonzero $c$, the sum over $d$ is a periodized reciprocal power at $cz$. We compute this periodization first.
+
+\begin{lemma}[Fourier expansion of a periodized reciprocal power]\label{eisenstein.periodized-power}
+For every integer $k\geq2$ and $z\in\mathbb H$,
+\begin{equation}\label{eq:eisenstein-periodized-power}
+ \sum_{d\in\mathbb Z}\frac{1}{(z+d)^k}
+ =\frac{(-2\pi i)^k}{(k-1)!}\sum_{n\geq1}n^{k-1}e(nz).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The sum on the left converges locally uniformly, since for $z$ in a compact set and $|d|$ large one has $|z+d|\geq |d|/2$. It is holomorphic and has period one by reindexing. The horizontal coefficient formula \eqref{eq:modular-fourier-coefficient} expresses its $n$th coefficient at any height $y>0$ as
+\[
+ \begin{aligned}
+ \int_0^1 \sum_{d\in\mathbb Z}(x+iy+d)^{-k} e(-n(x+iy))\,dx
+ &=\sum_{d\in\mathbb Z}\int_d^{d+1}(u+iy)^{-k}e(-n(u+iy))\,du\\
+ &=\int_{\mathbb R+iy}w^{-k}e(-nw)\,dw .
+ \end{aligned}
+\]
+Uniform absolute convergence on the segment permits the first exchange. The substitution $u=x+d$ preserves the exponential because $n,d\in\mathbb Z$, and the adjacent intervals partition $\mathbb R$. The last horizontal line is oriented from left to right.
+
+We use the residue theorem on rectangles, with the contour integral for positive orientation equal to $2\pi i$ times the sum of the enclosed residues. See \href{https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/3c58ce71ec6f7573804221d76158a0bd_MIT18_04S18_topic8.pdf}{Orloff, \emph{Residue Theorem}}. For $n>0$, start with the segment from $-R+iy$ to $R+iy$ and close it below at height $-R$. On the other three sides $|w|\geq R$ and $|e(-nw)|\leq e^{2\pi n y}$, so their integrals are $O(R^{1-k})$. The contour runs clockwise around $0$. Expanding $e(-nw)$ at $w=0$ gives the residue $(-2\pi i n)^{k-1}/(k-1)!$. In the limit the line integral is therefore
+\[
+ -2\pi i\,\frac{(-2\pi i n)^{k-1}}{(k-1)!}
+ =\frac{(-2\pi i)^k n^{k-1}}{(k-1)!}.
+\]
+For $n\leq0$, close above at height $R>y$. The same decay estimate holds there, since $|e(-nw)|\leq1$ for $\operatorname{Im}w\geq y$. This rectangle encloses no pole, so the line integral is zero. The \hyperref[modular.periodic-expansion]{Laurent expansion of a periodic function} now gives the formula from these coefficients.
+\end{proof}
+
+\begin{definition}[Divisor sums]\label{eisenstein.divisor-sums}
+For $n\geq1$ and an integer $r\geq0$, set $\sigma_r(n)=\sum_{d\mid n,\ d>0}d^r$.
+\end{definition}
+
+\begin{theorem}[Fourier expansion of $E_k$]\label{eisenstein.fourier-expansion}
+For even $k>2$ the Eisenstein series belongs to $M_k$. With $q=e(z)$ its expansion is
+\begin{equation}\label{eq:eisenstein-fourier}
+ E_k(z)=1+\frac{(-2\pi i)^k}{(k-1)!\,\zeta(k)}
+                    \sum_{n\geq1}\sigma_{k-1}(n)q^n .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In the lattice sum \eqref{eq:eisenstein-lattice}, the terms $c=0$ give $2\zeta(k)$. Since $k$ is even, the terms for $c<0$ can be paired with those for $c>0$ by $(c,d)\mapsto(-c,-d)$. The periodized reciprocal-power formula \eqref{eq:eisenstein-periodized-power} at $cz$ then gives
+\[
+ \begin{aligned}
+ G_k(z)
+ &=2\zeta(k)+2\sum_{c\geq1}\sum_{d\in\mathbb Z}(cz+d)^{-k}\\
+ &=2\zeta(k)+\frac{2(-2\pi i)^k}{(k-1)!}
+                   \sum_{c\geq1}\sum_{m\geq1}m^{k-1}q^{cm}.
+ \end{aligned}
+\]
+For $|q|<1$, the double series of absolute values is bounded by
+$(1-|q|)^{-1}\sum_{m\geq1}m^{k-1}|q|^m$. In fact, the sum over $c$ of $|q|^{cm}$ is $|q|^m/(1-|q|^m)$. The bound is uniform on each closed subdisk of the unit disk. We can therefore collect the terms with $cm=n$, whose coefficient is $\sum_{m\mid n}m^{k-1}=\sigma_{k-1}(n)$. Divide by $2\zeta(k)$ using the lattice normalization \eqref{eq:eisenstein-lattice-normalization}. The resulting power series is holomorphic at $q=0$ with constant term $1$, so the \hyperref[eisenstein.automorphy]{automorphy on $\mathbb H$} gives $E_k\in M_k$.
+\end{proof}
+
+\subsection*{Bernoulli normalization}
+
+\begin{definition}[Bernoulli numbers]\label{eisenstein.bernoulli}
+The Bernoulli numbers $B_m$ are the Taylor coefficients specified by
+\begin{equation}\label{eq:bernoulli-generating-series}
+ \frac{t}{\exp(t)-1}=\sum_{m\geq0} B_m\frac{t^m}{m!}
+\end{equation}
+near $t=0$, where the left side has its removable value $1$. In this convention $B_1=-1/2$.
+\end{definition}
+
+\begin{lemma}[Even values of the zeta function]\label{eisenstein.even-zeta}
+For even $k\geq2$,
+\[
+ \zeta(k)=-\frac{(2\pi i)^k B_k}{2k!}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take $k=2$ in the periodized reciprocal-power formula \eqref{eq:eisenstein-periodized-power}. Since $\sum_{n\geq1}nq^n=q/(1-q)^2$, the formula can be written as
+\[
+ \sum_{d\in\mathbb Z}(z+d)^{-2}
+ =-\frac{d}{dz}\left(\frac{2\pi i}{e(z)-1}\right).
+\]
+Both sides are holomorphic on $0<|z|<1$, so the identity on its upper half extends to the punctured disk. On the left, the $d=0$ term is $z^{-2}$. For $d\ne0$, differentiation of the geometric series gives
+\[
+ (d+z)^{-2}=d^{-2}\sum_{\ell\geq0}(-1)^\ell(\ell+1)(z/d)^\ell .
+\]
+The coefficient of $z^{k-2}$ is $(-1)^{k-2}(k-1)d^{-k}$. Summing these coefficients gives $2(k-1)\zeta(k)$ for even $k$. Coefficient extraction commutes with the sum over $d\ne0$ by uniform absolute convergence on any circle $|z|=r<1$.
+
+On the right, substitute $t=2\pi i z$ into the Bernoulli generating series \eqref{eq:bernoulli-generating-series} and divide by $z$. This gives
+\[
+ \frac{2\pi i}{e(z)-1}=\sum_{m\geq0}\frac{B_m(2\pi i)^m}{m!}z^{m-1}.
+\]
+After negative differentiation, the coefficient of $z^{k-2}$ is $-(k-1)B_k(2\pi i)^k/k!$. Equating the two coefficients and dividing by $2(k-1)$ gives the claim.
+\end{proof}
+
+\begin{corollary}[Arithmetic Fourier coefficients]\label{eisenstein.bernoulli-expansion}
+For even $k>2$,
+\begin{equation}\label{eq:eisenstein-bernoulli}
+ E_k(z)=1-\frac{2k}{B_k}\sum_{n\geq1}\sigma_{k-1}(n)q^n .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Insert the \hyperref[eisenstein.even-zeta]{even zeta value} into the Fourier expansion \eqref{eq:eisenstein-fourier}. Since $k$ is even, $(-2\pi i)^k=(2\pi i)^k$, and the factorial ratio is $k!/(k-1)!=k$.
+\end{proof}

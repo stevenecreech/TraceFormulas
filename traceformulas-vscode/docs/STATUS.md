@@ -2,6 +2,28 @@
 
 Status updated 2026-12-15. The dated entries identify the manuscript and Lean sources covered by each check.
 
+## Holomorphic Eisenstein series and zeros and dimension formulas — 2026-12-15
+
+Chapter 4, *Holomorphic Eisenstein Series*, ends with a section defining the Weierstrass function, proving convergence and periodicity, and deriving its Laurent expansion and differential equation from the Eisenstein lattice sums. The section relates the lattice discriminant to $(2\pi)^{12}\Delta(\tau)$ and points to Milne for the identification of the complex torus with the completed cubic. Chapter 5, *Zeros and Dimension Formulas*, contains the existing valence, ring, and dimension sections. The moved sections retain their semantic IDs, and the website routes bookmarks to their new chapter. Hecke operators begin Chapter 6. The reading routes, prerequisites, and notation index use the revised organization.
+
+The introduction and section texts in reading order have SHA-256 hashes:
+
+- Chapter 4: `ecfbe08d3b393ff92230e2cf6fb394dac3c3840559c15c3caa4dcad29aa1293b`.
+- Chapter 5: `4414157731af0ab3ca5f71a38f190c3c95d576621198f38cfb7ffefa72a4a752`.
+- Chapter 3, after revising the forward links in its introduction: `fa3cace8bccf8d03578a5d9702fc458288300d19ad72608d5de78c700a5bbe09`.
+
+The PDF and website rebuilt. All 51 source tests and the full browser suite passed. The chapter browser check matched 33 statement numbers and 19 equation numbers with the PDF, checked 64 internal link occurrences and nine notation-index entries, and verified the old valence bookmark and both chapters at 360px and 390px widths. Chapters 4 and 5 are prose drafts. Chapter-specific Lean formalization and human correspondence review remain pending.
+
+## Chapter 4 natural-language draft — 2026-12-15
+
+The five sections of *Explicit Forms, Zeros, and Dimensions* are drafted. The chapter proves the bijection between cusp-stabilizer cosets and primitive bottom rows modulo sign, derives the Fourier series through the periodized reciprocal-power calculation, and obtains the Bernoulli normalization. It constructs $E_4$, $E_6$, and $\Delta$, proves the valence formula including boundary and elliptic zeros, and gives the graded ring, dimensions, and small-weight bases. Appendix I and the Chapter 4 Map link to the new definitions and prerequisites.
+
+The chapter introduction and five section texts in reading order have SHA-256 `8cd552c53a29c2f4c8bb26f69d1312114c21d3f9e9e3877b7c69f1938362a41d`. The PDF and website built, and the Chapter 4 browser check matched 27 statement numbers and 15 equation numbers with the PDF. It checked 53 manuscript link occurrences, six notation index links, and the small-weight basis table on desktop and mobile. Numerical spot checks compared the Fourier, primitive-pair, and lattice sums at weights four and six. Prose review by Steven, chapter-specific Lean formalization, and correspondence review are pending.
+
+## Chapter 3 prose complete — 2026-12-15
+
+Steven marked the writing of Chapter 3 complete. The chapter introduction and five section texts in reading order have SHA-256 `aa06dcbda090d8ccbb5a00c591846cd937cc2fcb381595a5742c461ba87ce830`. Chapter-specific Lean formalization and correspondence review are pending.
+
 ## Petersson norm as a weighted $L^2$ norm — 2026-12-15
 
 Definition 3.5.3 and the notation index express the Petersson norm using $L^2(\mathcal F,y^k\,d\mu)$, and the definition displays its square as the self-pairing. The chapter introduction and five section texts in reading order have SHA-256 `aa06dcbda090d8ccbb5a00c591846cd937cc2fcb381595a5742c461ba87ce830`. The PDF and website rebuilt, and the Chapter 3 desktop and mobile browser check passed.
@@ -232,10 +254,10 @@ Validation: reran the exact Section 0.2 command successfully and compiled the Ch
 | Item | Observed state |
 |---|---|
 | Source layout | Volume catalog plus separate `volumes/VolumeNN/A`, `B`, `C`; LaTeX manuscript, adjacent Lean source, JSON media metadata |
-| Outline | 31 chapters (0–30), 159 sections, nine appendices (A–I); Chapter 1 now has eight sections, retaining all five previous section IDs with their topics |
+| Outline | 32 chapters (0–31), 160 sections, and nine appendices (A–I). Holomorphic Eisenstein series and zeros and dimension formulas occupy Chapters 4 and 5, respectively |
 | Initial scaffold | The original 233 manuscript Markdown files were empty before the first writing session; its subsequent draft is now preserved in the migration archive |
 | Current manuscript | Chapter 0 has three sections; Section 0.2 follows Steven's eigenfunctions → coefficients → kernel → trace outline; Section 0.3 motivates relative and weighted measurements and works through one two-matrix example from all three viewpoints; the finite Fourier section is removed. Chapter 1 has eight drafted sections; Sections 1.1–1.7 have expanded proofs following Steven’s edits and partial Lean companions. Section 1.5 separates fixed-point classification, the three normal forms, and the three translation-length arguments, with paired vector diagrams. Section 1.6 now defines a closed fundamental domain, expands the row-operation proof, separates side pairings and tiling, and includes two vector figures; Section 1.7 proves the punctured-sphere topology after the cusp and stabilizers; Steven completed its prose review on November 11 with the requested width-one remark. Section 1.8 now begins with abstract Haar measure and derives hyperbolic area from the Iwasawa quotient; Appendix A.1 contains the measure refresher, a cited Borel-measure uniqueness theorem and the real-line lemma, and Appendix A.2 gives the general Haar proofs. Chapter 2 has five drafted sections and Appendix A.3 contains its supporting Fourier proofs |
-| Notation | Appendix I indexes Chapters 0–2 and Appendices A.1–A.3, including the Fourier and Mellin transform conventions and the subgroup fundamental domain; all entries link to their defining passages |
+| Notation | Appendix I indexes Chapters 0–5 and Appendix A, with links to defining passages |
 | Lean | All three Chapter 0 companions and their shared library compile; their existing chapter-wide axiom audit covers 297 logical declarations. Chapter 1 Sections 1.1–1.8 and Appendices A.1–A.2 now have partial companions: the latest build and axiom audit passed for 305 logical declarations, including generated helpers. The Section 2.1 audit covers five public circle Fourier theorems and four generated helpers. Chapter 1 and Chapter 2 have open formalization work, and Steven’s correspondence review is pending |
 | Mathlib | Exact revision `39d8416ae1e1083477f7546f1fd10e460ad37936` with Lean 4.21.0-rc3; all nine dependencies populated at their locked revisions and verified clean before and after the build and axiom audit; actual linear algebra, L²/L∞, integration, projection, and trace interfaces reused |
 | Lectures | Full Chapter 0 script requested by Steven on 2026-11-05: fifteen scenes, provisional 35–40 minutes, narration and animation directions; displayed in Watch; unreviewed draft, no recording; earlier Section 0.1 script archived |

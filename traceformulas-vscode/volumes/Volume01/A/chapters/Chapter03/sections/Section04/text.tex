@@ -1,18 +1,21 @@
 The ordinary absolute value of a form changes under $\Gamma$. Multiplying it by $y^{k/2}$ compensates for that change. Bounds on the resulting function over the fundamental domain therefore give bounds over all of $\mathbb H$.
 
 \begin{lemma}[Invariant weighted absolute value]\label{modular.weighted-absolute-value}
-For any $g\in\operatorname{GL}_2^+(\mathbb R)$ and $z=x+iy\in\mathbb H$, the slash operator satisfies
+For any $\gamma\in\operatorname{GL}_2^+(\mathbb R)$ and $z=x+iy\in\mathbb H$, the slash operator satisfies
 \begin{equation}\label{eq:modular-weighted-absolute-value}
- y^{k/2}|(f|_k g)(z)|=(\operatorname{Im}(g\cdot z))^{k/2}|f(g\cdot z)|.
+ y^{k/2}|(f|_k\gamma)(z)|=(\operatorname{Im}(\gamma\cdot z))^{k/2}|f(\gamma\cdot z)|.
 \end{equation}
 In particular, if $f\in M_k$, then $z\mapsto y^{k/2}|f(z)|$ is $\Gamma$-invariant.
 \end{lemma}
 
 \begin{proof}
-The \hyperref[hyperbolic.positive-determinant]{imaginary-part formula for positive determinant} gives $\operatorname{Im}(g\cdot z)=y\det(g)/|j(g,z)|^2$. Taking absolute values in the slash formula \eqref{eq:modular-slash} therefore gives
+The \hyperref[hyperbolic.positive-determinant]{imaginary-part formula for positive determinant} gives $\operatorname{Im}(\gamma\cdot z)=y\det\gamma/|j(\gamma,z)|^2$. Taking absolute values in the slash formula \eqref{eq:modular-slash} therefore gives
 \[
- y^{k/2}|(f|_k g)(z)|
- =\left(\frac{y\det(g)}{|j(g,z)|^2}\right)^{k/2}|f(g\cdot z)|.
+ \begin{aligned}
+ y^{k/2}|(f|_k\gamma)(z)|
+ &=\left(\frac{y\det\gamma}{|j(\gamma,z)|^2}\right)^{k/2}|f(\gamma\cdot z)|\\
+ &=\bigl(\operatorname{Im}(\gamma\cdot z)\bigr)^{k/2}|f(\gamma\cdot z)|.
+ \end{aligned}
 \]
 For $\gamma\in\Gamma$, the defining invariance $f|_k\gamma=f$ gives the last assertion.
 \end{proof}
@@ -56,16 +59,30 @@ In particular, $|a_n(f)|=O(n^k)$ for $n\geq1$.
 \end{proposition}
 
 \begin{proof}
-The cusp limit and continuity on the compact truncation of $\mathcal F$ give a bound $|f(w)|\leq C$ for $w\in\mathcal F$. Choose $\gamma=\begin{smallpmatrix}a&b\\c&d\end{smallpmatrix}$ with $w=\gamma\cdot z\in\mathcal F$. The modular imaginary-part formula \eqref{eq:mobius-imaginary-part} gives
+The cusp limit bounds $|f|$ above a fixed height, and continuity bounds it on the compact part of $\mathcal F$ below that height. Thus $|f(w)|\leq C$ for all $w\in\mathcal F$.
+
+Fix $z=x+iy$ with $0<y\leq1$. By the \hyperref[modular.fundamental-domain]{fundamental-domain theorem}, choose $\gamma=\begin{smallpmatrix}a&b\\c&d\end{smallpmatrix}\in\Gamma$ such that $w=\gamma\cdot z$ lies in $\mathcal F$. The modular imaginary-part formula \eqref{eq:mobius-imaginary-part} gives
 \[
  \operatorname{Im}w=\frac{y}{(cx+d)^2+c^2y^2}.
 \]
-If $c=0$, then $d=\pm1$ and $\operatorname{Im}w=y\leq1/y$. If $c\ne0$, then $|c|\geq1$, so the denominator is at least $y^2$ and again $\operatorname{Im}w\leq1/y$. Since $k\geq0$, the weighted absolute value identity \eqref{eq:modular-weighted-absolute-value} gives
+If $c=0$, then $ad=1$ with $a,d\in\mathbb Z$, so $d=\pm1$ and $\operatorname{Im}w=y$. Since $0<y\leq1$, we have $y^2\leq1$, and dividing by $y$ gives $y\leq1/y$. Equality holds at $y=1$.
+
+If $c\ne0$, then $|c|\geq1$ because $c$ is an integer. Keeping only $c^2y^2$ in the denominator gives
+\[
+ \operatorname{Im}w\leq\frac{y}{c^2y^2}=\frac1{c^2y}\leq\frac1y.
+\]
+In both cases $\operatorname{Im}w/y\leq y^{-2}$. Since $f|_k\gamma=f$, the weighted absolute value identity \eqref{eq:modular-weighted-absolute-value} gives
 \[
  |f(z)|=\left(\frac{\operatorname{Im}w}{y}\right)^{k/2}|f(w)|
- \leq C y^{-k}.
+ \leq C(y^{-2})^{k/2}=C y^{-k},
 \]
-Using the horizontal coefficient formula \eqref{eq:modular-fourier-coefficient} at $y=1/n$ gives $|a_n(f)|\leq C e^{2\pi} n^k$.
+where $k\geq0$ allows us to raise the height ratio bound to the power $k/2$.
+
+For $n\geq1$, the height $y=1/n$ lies in $(0,1]$, so we can use this bound in the horizontal coefficient formula \eqref{eq:modular-fourier-coefficient}. This gives
+\[
+ |a_n(f)|\leq e^{2\pi}\int_0^1 |f(x+i/n)|\,dx
+ \leq C e^{2\pi}n^k.
+\]
 \end{proof}
 
 \begin{proposition}[Negative weights]\label{modular.negative-weights}
@@ -75,12 +92,20 @@ For $k<0$ one has $M_k=\{0\}$.
 \begin{proof}
 Suppose $f\in M_k$ is nonzero. The invariant function $y^{k/2}|f(z)|$ tends to zero uniformly at high points of $\mathcal F$, because $f$ is bounded there and $k<0$. It takes a positive value somewhere in $\mathcal F$, since every orbit meets $\mathcal F$ and $f$ is nonzero somewhere. Cutting off the part where the function is smaller than this value shows that it attains a positive maximum on the compact part. By invariance this is a global maximum on $\mathbb H$.
 
-Near a point of positive maximum the form is nonvanishing, so $\log|f|$ is harmonic there as the real part of a local holomorphic logarithm. At that point $\log(y^{k/2}|f|)$ also has a local maximum. Its Euclidean Laplacian is
+Near a point of positive maximum the form is nonvanishing, so $\log|f|$ is harmonic there as the real part of a local holomorphic logarithm. Since $\log$ is increasing, $\log(y^{k/2}|f|)=\log|f|+\frac{k}{2}\log y$ has a local maximum at the same point.
+
+To compute the Euclidean Laplacian, the $\log|f|$ term contributes zero by harmonicity. The function $\log y$ is independent of $x$, so its $x$-derivatives vanish. In the $y$ direction,
+\[
+ \partial_y\log y=\frac{1}{y},\qquad
+ \partial_y^2\log y=\partial_y\!\left(\frac{1}{y}\right)=-\frac{1}{y^2}.
+\]
+Thus
 \[
  (\partial_x^2+\partial_y^2)\left(\log|f|+\frac{k}{2}\log y\right)
- =-\frac{k}{2y^2}>0.
+ =0+\frac{k}{2}\left(0-\frac{1}{y^2}\right)
+ =-\frac{k}{2y^2}.
 \]
-This contradicts the fact that both pure second derivatives of a smooth real function at a local maximum are nonpositive.
+This is positive because $k<0$. At a local maximum both pure second derivatives of a smooth real function are nonpositive, giving a contradiction.
 \end{proof}
 
 \begin{proposition}[Weight zero]\label{modular.weight-zero}

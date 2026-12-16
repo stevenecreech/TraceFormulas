@@ -1,47 +1,69 @@
-For a matrix $g=\begin{smallpmatrix}a&b\\c&d\end{smallpmatrix}$ in its modular group, a form of weight $k$ will satisfy $f(g\cdot z)=(cz+d)^k f(z)$. Applying this rule successively to $h$ and $g$ gives two factors, one at $z$ and one at $h\cdot z$. Applying it directly to $gh$ must give their product. This compatibility comes from matrix multiplication.
+For $\gamma=\begin{smallpmatrix}a&b\\c&d\end{smallpmatrix}\in\Gamma$, a form of weight $k$ will satisfy $f(\gamma\cdot z)=(cz+d)^k f(z)$. The denominator of the fractional linear action supplies the factor in this transformation law.
 
 \begin{definition}[Automorphy factor]\label{modular.automorphy-factor}
-Let $\operatorname{GL}_2^+(\mathbb R)$ denote the real two-by-two matrices of positive determinant, acting on $\mathbb H$ by the \hyperref[hyperbolic.positive-determinant]{fractional linear action}. For $g=\begin{smallpmatrix}a&b\\ c&d\end{smallpmatrix}$ in this group and $z\in\mathbb H$, define
+For $\gamma=\begin{smallpmatrix}a&b\\ c&d\end{smallpmatrix}\in\Gamma$ and $z\in\mathbb H$, define
 \[
- j(g,z)=cz+d.
+ j(\gamma,z)=cz+d.
 \]
+This is the denominator in $\gamma\cdot z=(az+b)/(cz+d)$.
 \end{definition}
 
-The denominator $j(g,z)$ is nonzero. When $c\ne0$, its only possible zero is real, and when $c=0$, invertibility gives $d\ne0$.
+The same formula defines $j(\gamma,z)$ for $\gamma\in\operatorname{GL}_2^+(\mathbb R)$, the group of real two-by-two matrices of positive determinant, with its \hyperref[hyperbolic.positive-determinant]{fractional linear action} on $\mathbb H$. If $c\ne0$, then $cz+d=0$ would give $z=-d/c\in\mathbb R$. If $c=0$, then $ad=\det\gamma\ne0$, so $d\ne0$. In either case, $j(\gamma,z)\ne0$ for $z\in\mathbb H$.
+
+Suppose a function satisfies $f(\gamma\cdot z)=j(\gamma,z)^k f(z)$ for every $\gamma\in\Gamma$. For $\gamma,\gamma'\in\Gamma$, we can apply the law successively to $\gamma$ at $\gamma'\cdot z$ and to $\gamma'$ at $z$, or apply it directly to the product.
+\[
+ \begin{aligned}
+ f\bigl(\gamma\cdot(\gamma'\cdot z)\bigr)
+ &=j(\gamma,\gamma'\cdot z)^k f(\gamma'\cdot z)\\
+ &=j(\gamma,\gamma'\cdot z)^k j(\gamma',z)^k f(z),\\[3pt]
+ f((\gamma\gamma')\cdot z)&=j(\gamma\gamma',z)^k f(z).
+ \end{aligned}
+\]
+The left sides agree because $\gamma\cdot(\gamma'\cdot z)=(\gamma\gamma')\cdot z$. Wherever $f(z)\ne0$, cancelling $f(z)$ gives the cocycle identity raised to the $k$th power. Matrix multiplication proves the identity for $j$ itself at every point.
 
 \begin{lemma}[Cocycle identity]\label{modular.automorphy-cocycle}
-For $g,h\in\operatorname{GL}_2^+(\mathbb R)$ and $z\in\mathbb H$,
+For $\gamma,\gamma'\in\operatorname{GL}_2^+(\mathbb R)$ and $z\in\mathbb H$,
 \begin{equation}\label{eq:modular-automorphy-cocycle}
- j(gh,z)=j(g,h\cdot z)\,j(h,z).
+ j(\gamma\gamma',z)=j(\gamma,\gamma'\cdot z)\,j(\gamma',z).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Write the bottom row of $g$ as $(c,d)$ and write $h=\begin{smallpmatrix}a'&b'\\c'&d'\end{smallpmatrix}$. Multiplying by the denominator of $h\cdot z$ gives
+The matrix product is
+\[
+ \gamma\gamma'
+ =\begin{pmatrix}a&b\\c&d\end{pmatrix}
+  \begin{pmatrix}a'&b'\\c'&d'\end{pmatrix}
+ =\begin{pmatrix}
+   aa'+bc' & ab'+bd'\\
+   ca'+dc' & cb'+dd'
+  \end{pmatrix}.
+\]
+Its bottom row gives $j(\gamma\gamma',z)=(ca'+dc')z+(cb'+dd')$. On the other side, multiplying by the denominator of $\gamma'\cdot z$ gives
 \[
  \begin{aligned}
- j(g,h\cdot z)\,j(h,z)
+ j(\gamma,\gamma'\cdot z)\,j(\gamma',z)
  &=\left(c\,\frac{a'z+b'}{c'z+d'}+d\right)(c'z+d')\\
- &=(ca'+dc')z+(cb'+dd').
+ &=(ca'+dc')z+(cb'+dd')\\
+ &=j(\gamma\gamma',z).
  \end{aligned}
 \]
-The coefficients in the last expression are the two entries of the bottom row of $gh$.
 \end{proof}
 
-Dividing a positive-determinant matrix $g$ by $\sqrt{\det g}$ gives a determinant-one matrix with the same fractional linear action. Its automorphy factor is $j(g,z)/\sqrt{\det g}$. This explains the determinant power in the following extension of the weight-$k$ action.
+For $\gamma\in\operatorname{GL}_2^+(\mathbb R)$, the determinant has a positive real square root. Since $\gamma$ is a two-by-two matrix, $\gamma/\sqrt{\det\gamma}$ has determinant $(\det\gamma)^{-1}\det\gamma=1$. This rescaling preserves the fractional linear action and changes the automorphy factor to $j(\gamma,z)/\sqrt{\det\gamma}$. Taking the inverse $k$th power of this factor gives the determinant power in the slash operator.
 
 \begin{definition}[Weight-$k$ slash operator]\label{modular.slash}
-For $k\in\mathbb Z$, $g\in\operatorname{GL}_2^+(\mathbb R)$, and a complex-valued function $f$ on $\mathbb H$, put
+For $k\in\mathbb Z$, $\gamma\in\operatorname{GL}_2^+(\mathbb R)$, and a complex-valued function $f$ on $\mathbb H$, put
 \begin{equation}\label{eq:modular-slash}
- (f|_k g)(z)=(\det g)^{k/2}\,j(g,z)^{-k} f(g\cdot z).
+ (f|_k\gamma)(z)=(\det\gamma)^{k/2}\,j(\gamma,z)^{-k} f(\gamma\cdot z).
 \end{equation}
-The determinant power is the $k$th power of the positive square root of $\det g$. For $g\in\operatorname{SL}_2(\mathbb R)$ it is $1$.
+The determinant power is the $k$th power of the positive square root of $\det\gamma$. For $\gamma\in\operatorname{SL}_2(\mathbb R)$ it is $1$.
 \end{definition}
 
 \begin{proposition}[The slash operators form a right action]\label{modular.slash-action}
-The slash operators give a right action of $\operatorname{GL}_2^+(\mathbb R)$ on the complex vector space of holomorphic functions on $\mathbb H$ by complex-linear operators. More explicitly, for $g,h\in\operatorname{GL}_2^+(\mathbb R)$,
+The slash operators give a right action of $\operatorname{GL}_2^+(\mathbb R)$ on the complex vector space of holomorphic functions on $\mathbb H$ by complex-linear operators. For $\gamma,\gamma'\in\operatorname{GL}_2^+(\mathbb R)$,
 \[
- (f|_k g)|_k h=f|_k(gh),\qquad f|_k I=f.
+ (f|_k\gamma)|_k\gamma'=f|_k(\gamma\gamma'),\qquad f|_k I=f.
 \]
 \end{proposition}
 
@@ -49,21 +71,23 @@ The slash operators give a right action of $\operatorname{GL}_2^+(\mathbb R)$ on
 The fractional linear map is holomorphic on $\mathbb H$, and the integer power of the nonvanishing holomorphic factor is holomorphic. The formula is linear in $f$. Expanding the two slash operators in order gives
 \[
  \begin{aligned}
- ((f|_k g)|_k h)(z)
- &= (\det h)^{k/2} j(h,z)^{-k}
-    (\det g)^{k/2} j(g,h\cdot z)^{-k} f(g\cdot(h\cdot z))\\
- &= (\det(gh))^{k/2}j(gh,z)^{-k} f((gh)\cdot z).
+ ((f|_k\gamma)|_k\gamma')(z)
+ &= (\det\gamma')^{k/2} j(\gamma',z)^{-k}(f|_k\gamma)(\gamma'\cdot z)\\
+ &= \bigl(\det(\gamma\gamma')\bigr)^{k/2}
+    \bigl(j(\gamma,\gamma'\cdot z)j(\gamma',z)\bigr)^{-k}
+    f\bigl(\gamma\cdot(\gamma'\cdot z)\bigr)\\
+ &= \bigl(\det(\gamma\gamma')\bigr)^{k/2}j(\gamma\gamma',z)^{-k} f((\gamma\gamma')\cdot z).
  \end{aligned}
 \]
-Here the \hyperref[hyperbolic.sphere-action]{left action on points} combines the arguments of $f$, and the cocycle identity \eqref{eq:modular-automorphy-cocycle} combines the two factors. The identity matrix fixes every point and has determinant and automorphy factor both equal to $1$.
+The determinants multiply. The \hyperref[hyperbolic.sphere-action]{left action on points} combines the arguments of $f$, and the cocycle identity \eqref{eq:modular-automorphy-cocycle} combines the two automorphy factors. The identity matrix fixes every point and has determinant and automorphy factor both equal to $1$.
 \end{proof}
 
 \begin{corollary}[The central sign]\label{hyperbolic.central-sign}
-For $\lambda>0$ one has $f|_k(\lambda g)=f|_k g$, and $f|_k(-g)=(-1)^k(f|_k g)$. In even weight the slash action on $\operatorname{SL}_2(\mathbb R)$ therefore descends to $\operatorname{PSL}_2(\mathbb R)$. A function fixed by every slash operator for $\Gamma$ is zero in odd weight.
+For $\gamma\in\operatorname{GL}_2^+(\mathbb R)$ and $\lambda>0$, one has $f|_k(\lambda\gamma)=f|_k\gamma$ and $f|_k(-\gamma)=(-1)^k(f|_k\gamma)$. In even weight the slash action on $\operatorname{SL}_2(\mathbb R)$ therefore descends to $\operatorname{PSL}_2(\mathbb R)$. A function fixed by every slash operator for $\Gamma$ is zero in odd weight.
 \end{corollary}
 
 \begin{proof}
-Scalar multiplication preserves the fractional linear map, multiplies $j(g,z)$ by the scalar, and multiplies $\det g$ by its square. For $\lambda>0$, the contributions $\lambda^k$ and $\lambda^{-k}$ in the slash formula \eqref{eq:modular-slash} cancel. At scalar $-1$ the determinant is unchanged and the automorphy factor changes sign. In particular, $f|_k(-I)=(-1)^k f$. Since $-I\in\Gamma$, invariance in odd weight gives $f=-f$.
+Scalar multiplication preserves the fractional linear map, multiplies $j(\gamma,z)$ by the scalar, and multiplies $\det\gamma$ by its square. For $\lambda>0$, the contributions $\lambda^k$ and $\lambda^{-k}$ in the slash formula \eqref{eq:modular-slash} cancel. The scalar $-1$ contributes the sign $(-1)^k$ through the automorphy factor. In particular, $f|_k(-I)=(-1)^k f$. Since $-I\in\Gamma$, invariance in odd weight gives $f=-f$.
 \end{proof}
 
 \begin{corollary}[Testing the modular transformation law]\label{modular.slash-generators}

@@ -2,6 +2,36 @@
 
 Status updated 2026-12-15. The dated entries identify the manuscript and Lean sources covered by each check.
 
+## Petersson norm as a weighted $L^2$ norm — 2026-12-15
+
+Definition 3.5.3 and the notation index express the Petersson norm using $L^2(\mathcal F,y^k\,d\mu)$, and the definition displays its square as the self-pairing. The chapter introduction and five section texts in reading order have SHA-256 `aa06dcbda090d8ccbb5a00c591846cd937cc2fcb381595a5742c461ba87ce830`. The PDF and website rebuilt, and the Chapter 3 desktop and mobile browser check passed.
+
+## Laplacian in the negative-weight proof — 2026-12-15
+
+Proposition 3.4.5 now writes out the two $y$-derivatives of $\log y$ and shows which terms vanish in the Euclidean Laplacian. The chapter introduction and five section texts in reading order have SHA-256 `b81c64a0d823e95001b59f869a0bab018a99fca152a57bf188a65bf0df031203`. The PDF and website rebuilt cleanly, and the Chapter 3 desktop and mobile browser check passed.
+
+## Height bound for modular-form coefficients — 2026-12-15
+
+Proposition 3.4.4's proof fixes $0<y\leq1$, derives the height bound in the two cases for $c$, and checks that the coefficient estimate uses the admissible height $y=1/n$. The chapter introduction and five section texts in reading order have SHA-256 `9d71abdb921f5c29228fb9bd5fd64ac17b1d8f82ea050833bd9534ddf53f5066`. The PDF and website rebuilt cleanly, and the Chapter 3 desktop and mobile browser check passed.
+
+## Weighted absolute-value calculation — 2026-12-15
+
+Lemma 3.4.1's proof now ends its calculation with $(\operatorname{Im}(\gamma\cdot z))^{k/2}|f(\gamma\cdot z)|$. The chapter introduction and five section texts in reading order have SHA-256 `f7dc8b0bd812976be691c6451dbd1bcf98c23be986ecb535d052dfc38d7c7a7e`. The PDF and website rebuilt cleanly, and the Chapter 3 desktop and mobile browser check passed.
+
+## Matrix notation from Chapter 3 onward — 2026-12-15
+
+Section 3.4 uses $\gamma\in\operatorname{GL}_2^+(\mathbb R)$ throughout the weighted absolute-value identity and its proof. `AGENTS.md` applies the same convention to generic matrices in group actions from Chapter 3 onward. The chapter introduction and five section texts in reading order have SHA-256 `cadb5c2dce4001ca957be17371422c2ccb6345c6c5d7afbd55ca2c1c9c4d8d34`. The PDF and website rebuilt with a clean TeX log, and the Chapter 3 desktop and mobile browser check passed.
+
+## Chapter 3 form spaces and elliptic example — 2026-12-15
+
+Definition 3.3.1 records $M_k=M_k(\Gamma)$ and $S_k=S_k(\Gamma)$, and Appendix I gives the same convention. Example 3.3.5 now computes $j(S,i)$ from the bottom row of $S$. The chapter introduction and five section texts in reading order have SHA-256 `6ad00ad346906a151c6443085b0d997266f92072674ab2318604a048fe786ece`. The PDF and website rebuilt with a clean TeX log, and the Chapter 3 desktop and mobile browser check passed.
+
+## Chapter 3 introduction and slash action revision — 2026-12-15
+
+The introduction sets $\Gamma$ and $\overline\Gamma$ for the remainder of Volume 1A. Section 3.1 uses $\gamma,\gamma'$ and identifies the nonvanishing denominator in the fractional linear formula. The transformation law applied twice motivates the powered cocycle, and the full matrix product proves the identity for $j$ on $\operatorname{GL}_2^+(\mathbb R)$. The rescaling calculation explains the positive square root in the slash operator. Updated the notation index and recorded the matrix-letter preference in `AGENTS.md`.
+
+The revised chapter introduction and five section texts in reading order have SHA-256 `646b7ac5f69eef7f6b22fafeb4d86aa54033a01e67dcaa28169b8fefff5441fb`. The PDF and website rebuilt with a clean TeX log. The Chapter 3 browser check passed on desktop and mobile, with all 24 statements and eight equations matching the PDF. Chapter-specific Lean formalization and correspondence review remain pending.
+
 ## Chapter 3 natural-language draft — 2026-12-15
 
 Drafted the five outlined sections of *Holomorphic Modular Forms*. The chapter derives the determinant-normalized right slash action, relates the width-one cusp coordinate to Fourier coefficients, defines $M_k$ and $S_k$, proves growth bounds and the nonpositive-weight results, and establishes the Petersson inner product using geometric hyperbolic area. It includes the convergence condition for pairings of noncuspidal forms. The Chapter 3 Map and Appendix I entries now link to the relevant definitions and prerequisites.

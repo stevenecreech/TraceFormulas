@@ -36,7 +36,12 @@ On $S_k$, define
  &=\int_{\mathcal F} f(z)\overline{g(z)}y^{k-2}\,dx\,dy .
  \end{aligned}
 \end{equation}
-This is linear in its first argument. The corresponding norm is $\|f\|_{S_k}=\langle f,f\rangle_{S_k}^{1/2}$.
+This is linear in its first argument. The squared Petersson norm is the squared $L^2$ norm of $f$ on $\mathcal F$ with the measure $y^k\,d\mu=y^{k-2}\,dx\,dy$,
+\[
+ \langle f,f\rangle_{S_k}
+ =\|f\|_{L^2(\mathcal F,y^k\,d\mu)}^2
+ =\int_{\mathcal F}|f(z)|^2 y^{k-2}\,dx\,dy .
+\]
 \end{definition}
 
 The normalization in the Petersson formula \eqref{eq:modular-petersson-pairing} is that of geometric hyperbolic area, for which the \hyperref[modular.quotient-area]{modular quotient has area $\pi/3$}. The two matrix lifts $\gamma$ and $-\gamma$ determine one translate in the effective tiling, so the region integral occurs once. The same formula for the integral pairs a cusp form with a modular form of the same weight, by the \hyperref[modular.petersson-convergence]{absolute convergence proposition}. As a normalization check, the weight-zero integral of the pair $1,1$ equals $\pi/3$.

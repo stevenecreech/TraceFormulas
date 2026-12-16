@@ -1,7 +1,7 @@
 The transformation law and the condition at infinity define the spaces on which the holomorphic trace formulas act. The \hyperref[modular.cusp-stabilizer]{single-cusp theorem} makes one cusp expansion sufficient at level one.
 
 \begin{definition}[Modular forms and cusp forms]\label{modular.form-spaces}
-For $k\in\mathbb Z$, let $M_k$ be the complex vector space of holomorphic functions $f$ on $\mathbb H$ such that $f|_k\gamma=f$ for every $\gamma\in\Gamma$ and $f$ is holomorphic at infinity. Its subspace $S_k$ consists of those $f$ that vanish at infinity. The elements of $M_k$ and $S_k$ are called \emph{modular forms} and \emph{cusp forms} of weight $k$, respectively.
+For $k\in\mathbb Z$, let $M_k=M_k(\Gamma)$ be the complex vector space of holomorphic functions $f$ on $\mathbb H$ such that $f|_k\gamma=f$ for every $\gamma\in\Gamma$ and $f$ is holomorphic at infinity. Its subspace $S_k=S_k(\Gamma)$ consists of those $f$ that vanish at infinity. The elements of $M_k$ and $S_k$ are called \emph{modular forms} and \emph{cusp forms} of weight $k$, respectively.
 \end{definition}
 
 The $S$ and $T$ transformation laws \eqref{eq:modular-ST-transformations} suffice to test slash invariance. The \hyperref[hyperbolic.central-sign]{central sign} forces $M_k=S_k=\{0\}$ for odd $k$.
@@ -36,5 +36,5 @@ The product is holomorphic on $\mathbb H$, and its extension at the cusp is the 
 \end{proof}
 
 \begin{example}[Vanishing forced by elliptic stabilizers]\label{modular.elliptic-vanishing}
-The \hyperref[modular.elliptic-stabilizers]{elliptic stabilizers} give two useful tests for $f\in M_k$. At $i$, the fixed point of $S$, the transformation law gives $f(i)=i^k f(i)$, so $f(i)=0$ if $4\nmid k$. At $\rho=(-1+i\sqrt3)/2$, the fixed point of $ST$, the factor is $j(ST,\rho)=\rho+1=\exp(\pi i/3)$. Hence $f(\rho)=0$ if $6\nmid k$. These forced zeros will enter the \hyperref[v1a-ch04-s3]{valence formula}.
+The \hyperref[modular.elliptic-stabilizers]{elliptic stabilizers} give two useful tests for $f\in M_k$. At $i$, the fixed point of $S$, the bottom row $(1,0)$ gives $j(S,i)=1\cdot i+0=i$. The transformation law then gives $f(i)=i^k f(i)$, so $f(i)=0$ if $4\nmid k$. At $\rho=(-1+i\sqrt3)/2$, the fixed point of $ST$, the factor is $j(ST,\rho)=\rho+1=\exp(\pi i/3)$. Hence $f(\rho)=0$ if $6\nmid k$. These forced zeros will enter the \hyperref[v1a-ch04-s3]{valence formula}.
 \end{example}
